@@ -89,7 +89,7 @@
         <InArgument x:TypeArguments="x:TimeSpan">[io_CurrentTimestamp - io_BeforeStartTimestamp]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;From the BeforeStartTimestamp to the currentTimestamp is passed 'timeoutRemins': &quot; + io_timeoutRemains.ToString]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;From the BeforeStartTimestamp to the currentTimestamp is passed &quot; + io_timeoutRemains.ToString]" />
     <Assign DisplayName="Get remaining milliseconds from last calculation." sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_21">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[io_milliTimeoutRemains]</OutArgument>
