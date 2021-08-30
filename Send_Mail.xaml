@@ -163,7 +163,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[in_mailContext.Contains(&quot;error&quot;)]" sap:VirtualizedContainerService.HintSize="623,1726" sap2010:WorkflowViewState.IdRef="Switch`1_1">
-              <Sequence x:Key="True" sap:VirtualizedContainerService.HintSize="336,959" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <Sequence x:Key="True" sap:VirtualizedContainerService.HintSize="336,962" sap2010:WorkflowViewState.IdRef="Sequence_7">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="ToMail" />
                   <Variable x:TypeArguments="x:String" Name="SubjectMail" />
@@ -188,7 +188,7 @@
                     <OutArgument x:TypeArguments="x:String">[SubjectMail]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.subject")+in_mailContext]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.subject")]</InArgument>
                   </Assign.Value>
                 </Assign>
                 <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
@@ -232,7 +232,7 @@
                     <OutArgument x:TypeArguments="x:String">[SubjectMail]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.subject") + in_mailContext]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.subject")]</InArgument>
                   </Assign.Value>
                 </Assign>
                 <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="581,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
@@ -241,7 +241,7 @@
                     <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.body")+in_mailContext]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.body")]</InArgument>
                   </Assign.Value>
                 </Assign>
                 <If Condition="[in_blankJobsList IsNot Nothing]" DisplayName="If BlankJobList has content" sap:VirtualizedContainerService.HintSize="581,239" sap2010:WorkflowViewState.IdRef="If_1">
