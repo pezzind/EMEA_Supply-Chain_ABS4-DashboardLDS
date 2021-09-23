@@ -2,6 +2,15 @@
   "Packages": [
     {
       "Package": {
+        "Id": "UiPath",
+        "Version": "21.4.25.3292"
+      },
+      "Assemblies": [
+        "C:\\Users\\uipath_28\\.nuget\\packages\\uipath/21.4.25.3292\\lib/net45/UiPath.Interop.dll"
+      ]
+    },
+    {
+      "Package": {
         "Id": "UiPath.Excel.Activities",
         "Version": "2.10.4"
       },
@@ -136,15 +145,6 @@
         "C:\\Users\\uipath_28\\.nuget\\packages\\uipath.vision/3.0.1\\lib/net461/UiPath.Vision.Microsoft.dll",
         "C:\\Users\\uipath_28\\.nuget\\packages\\uipath.vision/3.0.1\\lib/net461/UiPath.Vision.Tesseract.dll",
         "C:\\Users\\uipath_28\\.nuget\\packages\\uipath.vision/3.0.1\\lib/net461/UiPath.Vision.dll"
-      ]
-    },
-    {
-      "Package": {
-        "Id": "UiPath",
-        "Version": "21.4.25.3292"
-      },
-      "Assemblies": [
-        "C:\\Users\\uipath_28\\.nuget\\packages\\uipath/21.4.25.3292\\lib/net45/UiPath.Interop.dll"
       ]
     },
     {
