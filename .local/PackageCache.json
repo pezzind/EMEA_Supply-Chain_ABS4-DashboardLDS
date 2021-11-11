@@ -160,6 +160,15 @@
         "C:\\Users\\uipath_28\\.nuget\\packages\\uipath.webapi.activities/1.7.0\\lib/net461/UiPath.Web.Activities.dll",
         "C:\\Users\\uipath_28\\.nuget\\packages\\uipath.webapi.activities/1.7.0\\lib/net461/UiPath.Web.dll"
       ]
+    },
+    {
+      "Package": {
+        "Id": "ConvertDateTimeToSpecificTimezone.Activities",
+        "Version": "1.0.0"
+      },
+      "Assemblies": [
+        "C:\\Users\\uipath_28\\.nuget\\packages\\convertdatetimetospecifictimezone.activities/1.0.0\\lib/GetDateTimeInSpecificTimeZone.dll"
+      ]
     }
   ],
   "Conflicts": [],
@@ -178,6 +187,11 @@
           "Item2": "[2.5.0, )"
         }
       ]
+    },
+    "ConvertDateTimeToSpecificTimezone.Activities": {
+      "Id": "ConvertDateTimeToSpecificTimezone.Activities",
+      "Version": "1.0.0",
+      "Dependencies": []
     },
     "CsvHelper": {
       "Id": "CsvHelper",

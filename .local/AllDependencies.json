@@ -26,6 +26,15 @@
           "lib/net40/ClosedXML.dll": {}
         }
       },
+      "ConvertDateTimeToSpecificTimezone.Activities/1.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/_._": {}
+        },
+        "runtime": {
+          "lib/GetDateTimeInSpecificTimeZone.dll": {}
+        }
+      },
       "CsvHelper/16.0.0": {
         "type": "package",
         "dependencies": {
@@ -1718,6 +1727,17 @@
         "lib/net40/ClosedXML.dll",
         "lib/net40/ClosedXML.pdb",
         "lib/net40/ClosedXML.xml"
+      ]
+    },
+    "ConvertDateTimeToSpecificTimezone.Activities/1.0.0": {
+      "sha512": "oczYVXPsGNwUXNSFrdP+Y4Eda1YydJGHp0LGhwCFoT0uQzpgSGfFWU8zLei386T+UOZvBBc/BK+r93YK6Dfhlw==",
+      "type": "package",
+      "path": "convertdatetimetospecifictimezone.activities/1.0.0",
+      "files": [
+        ".nupkg.metadata",
+        "convertdatetimetospecifictimezone.activities.1.0.0.nupkg.sha512",
+        "convertdatetimetospecifictimezone.activities.nuspec",
+        "lib/GetDateTimeInSpecificTimeZone.dll"
       ]
     },
     "CsvHelper/16.0.0": {
@@ -3614,6 +3634,7 @@
   "projectFileDependencyGroups": {
     "": [],
     ".NETFramework,Version=v4.6.1": [
+      "ConvertDateTimeToSpecificTimezone.Activities >= 1.0.0 <= 1.0.0",
       "UiPath >= 21.4.25.3292 <= 21.4.25.3292",
       "UiPath.Excel.Activities >= 2.10.4 <= 2.10.4",
       "UiPath.Mail.Activities >= 1.10.5 <= 1.10.5",
@@ -3636,6 +3657,11 @@
     "frameworks": {
       "net461": {
         "dependencies": {
+          "ConvertDateTimeToSpecificTimezone.Activities": {
+            "include": "Runtime",
+            "target": "Package",
+            "version": "[1.0.0, 1.0.0]"
+          },
           "UiPath": {
             "include": "Runtime",
             "target": "Package",
