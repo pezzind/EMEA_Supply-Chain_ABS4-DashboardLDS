@@ -7,7 +7,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1107,3454</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1107,3759</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>RetrieveConfigMap_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -64,7 +64,7 @@
       <AssemblyReference>UiPath.Mail</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="RetrieveConfigMap" sap:VirtualizedContainerService.HintSize="1067,3334" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="RetrieveConfigMap" sap:VirtualizedContainerService.HintSize="1067,3679" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Default="1" Name="testFlag" />
       <Variable x:TypeArguments="x:String" Default="mea1.sapl.config.test" Name="configAssetName" />
@@ -79,7 +79,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Retrieving configuration map&quot;]" />
-    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_testFlagAssetName]" DisplayName="Get test flag" sap:VirtualizedContainerService.HintSize="1045,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_testFlagAssetName]" DisplayName="Get test flag" sap:VirtualizedContainerService.HintSize="1045,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
       <ui:GetRobotAsset.Value>
         <OutArgument x:TypeArguments="x:Int32">[testFlag]</OutArgument>
       </ui:GetRobotAsset.Value>
@@ -108,7 +108,7 @@
       </If.Else>
     </If>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Retrieving config asset &quot;+configAssetName]" />
-    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_configAssetName+&quot;.parts&quot;]" DisplayName="Get number of JSON strings" sap:VirtualizedContainerService.HintSize="1045,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_configAssetName+&quot;.parts&quot;]" DisplayName="Get number of JSON strings" sap:VirtualizedContainerService.HintSize="1045,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
       <ui:GetRobotAsset.Value>
         <OutArgument x:TypeArguments="x:Int32">[jsonParts]</OutArgument>
       </ui:GetRobotAsset.Value>
@@ -122,9 +122,9 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new Dictionary(Of String, String)]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[jsonParts = 1]" sap:VirtualizedContainerService.HintSize="1045,1626" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[jsonParts = 1]" sap:VirtualizedContainerService.HintSize="1045,1741" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="486,608" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence sap:VirtualizedContainerService.HintSize="486,723" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <Sequence.Variables>
             <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="partialDict" />
           </Sequence.Variables>
@@ -134,7 +134,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <ui:Comment sap:VirtualizedContainerService.HintSize="464,74" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// If JSON is just 1, read configAssetName value and translate into a dictionary" />
-          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName]" DisplayName="Get JSON config" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName]" DisplayName="Get JSON config" sap:VirtualizedContainerService.HintSize="464,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
             <ui:GetRobotAsset.Value>
               <OutArgument x:TypeArguments="x:String">[jsonConfig]</OutArgument>
             </ui:GetRobotAsset.Value>
@@ -148,7 +148,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="534,1478" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence sap:VirtualizedContainerService.HintSize="534,1593" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -163,8 +163,8 @@
               <InArgument x:TypeArguments="x:Int32">0</InArgument>
             </Assign.Value>
           </Assign>
-          <While sap:VirtualizedContainerService.HintSize="512,1083" sap2010:WorkflowViewState.IdRef="While_1" Condition="[counter &lt; jsonParts]">
-            <Sequence sap:VirtualizedContainerService.HintSize="486,925" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <While sap:VirtualizedContainerService.HintSize="512,1198" sap2010:WorkflowViewState.IdRef="While_1" Condition="[counter &lt; jsonParts]">
+            <Sequence sap:VirtualizedContainerService.HintSize="486,1040" sap2010:WorkflowViewState.IdRef="Sequence_4">
               <Sequence.Variables>
                 <Variable x:TypeArguments="ui:GenericValue" Name="partialJsonConfig" />
               </Sequence.Variables>
@@ -182,7 +182,7 @@
                 </Assign.Value>
               </Assign>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="464,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Reading JSON block from asset &quot;+configAssetName+&quot;.&quot;+counter.ToString]" />
-              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName+&quot;.&quot;+counter.ToString]" DisplayName="Get JSON i-th block" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
+              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName+&quot;.&quot;+counter.ToString]" DisplayName="Get JSON i-th block" sap:VirtualizedContainerService.HintSize="464,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
                 <ui:GetRobotAsset.Value>
                   <OutArgument x:TypeArguments="ui:GenericValue">[partialJsonConfig]</OutArgument>
                 </ui:GetRobotAsset.Value>
