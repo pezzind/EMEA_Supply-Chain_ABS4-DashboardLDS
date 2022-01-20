@@ -279,7 +279,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Throw DisplayName="Throw a generic error" Exception="[New Exception(&quot;An unknown error occurred while logging in&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_4" />
+                    <Throw DisplayName="Throw an error" Exception="[New Exception(&quot;An unknown error occurred while logging in: an blank error appeared&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_4" />
                   </If.Else>
                 </If>
               </Sequence>
