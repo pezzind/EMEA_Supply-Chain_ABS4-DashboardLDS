@@ -8,7 +8,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1167,4852</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1182,4840</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Initialization_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -70,10 +70,9 @@
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.MicrosoftOffice365.Activities.Design</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Description: Open and initialize application as needed.&#xA;&#xA;Pre Condition: Applications closed&#xA;Post Condtion: Applications opened" DisplayName="Initialization Sequence" sap:VirtualizedContainerService.HintSize="1127,4772" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Description: Open and initialize application as needed.&#xA;&#xA;Pre Condition: Applications closed&#xA;Post Condtion: Applications opened" DisplayName="Initialization Sequence" sap:VirtualizedContainerService.HintSize="1147,4775" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="SAPUser" />
       <Variable x:TypeArguments="ss:SecureString" Name="SAPPwd" />
@@ -106,26 +105,26 @@
       </Assign.Value>
     </Assign>
     <ui:PathExists DisplayName="Path Exists" Exists="[excelDirectoryExist]" sap:VirtualizedContainerService.HintSize="1105,89" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[excelDirectory]" PathType="File" />
-    <If Condition="[excelDirectoryExist]" DisplayName="If path exist" sap:VirtualizedContainerService.HintSize="1105,208" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[excelDirectoryExist]" DisplayName="If path exist" sap:VirtualizedContainerService.HintSize="1105,218" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Else>
         <Throw Exception="[New ApplicationException(&quot;Sorry, we're not able to find the excel workbook where we can get the list of the jobs to execute (&quot; + excelDirectory + &quot;). Please check and try again.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
       </If.Else>
     </If>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1105,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;input excel file for this run is &quot; + excelDirectory]" />
     <ui:LogMessage DisplayName="Log App Initialization message" sap:VirtualizedContainerService.HintSize="1105,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Opening SAP...&quot;]" />
-    <ui:OpenApplication ApplicationWindow="{x:Null}" Arguments="{x:Null}" TimeoutMS="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Open SAP" FileName="[in_ConfigMap(&quot;abs4.dlds.sapgui.path&quot;)]" sap:VirtualizedContainerService.HintSize="1105,404" sap2010:WorkflowViewState.IdRef="OpenApplication_1" InformativeScreenshot="4be40852faae7d9646777613523cb85e" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 760' /&gt;">
+    <ui:OpenApplication ApplicationWindow="{x:Null}" Arguments="{x:Null}" TimeoutMS="{x:Null}" WorkingDirectory="{x:Null}" DisplayName="Open SAP" FileName="[in_ConfigMap(&quot;abs4.dlds.sapgui.path&quot;)]" sap:VirtualizedContainerService.HintSize="1105,372" sap2010:WorkflowViewState.IdRef="OpenApplication_1" InformativeScreenshot="4be40852faae7d9646777613523cb85e" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon *' /&gt;">
       <ui:OpenApplication.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="336,258" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,226" sap2010:WorkflowViewState.IdRef="Sequence_12">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ClickText ContinueOnError="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_DOUBLE" DisplayName="Click SAP system" FormattedText="False" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="ClickText_1" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="[in_configMap(&quot;abs4.dlds.sapgui.system&quot;)]">
+            <ui:ClickText ContinueOnError="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_DOUBLE" DisplayName="Click SAP system" FormattedText="False" sap:VirtualizedContainerService.HintSize="334,134" sap2010:WorkflowViewState.IdRef="ClickText_1" KeyModifiers="None" MouseButton="BTN_LEFT" Occurrence="1" SendWindowMessages="False" Text="[in_configMap(&quot;abs4.dlds.sapgui.system&quot;)]">
               <ui:ClickText.CursorPosition>
                 <ui:CursorPosition Position="Center">
                   <ui:CursorPosition.OffsetX>
@@ -148,7 +147,7 @@
         </ActivityAction>
       </ui:OpenApplication.Body>
     </ui:OpenApplication>
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs4.dlds.SAPCredentials" DisplayName="Get SAP credentials" sap:VirtualizedContainerService.HintSize="1105,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[SAPPwd]" Username="[SAPUser]" />
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs4.dlds.SAPCredentials" DisplayName="Get SAP credentials" sap:VirtualizedContainerService.HintSize="1105,79" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[SAPPwd]" Username="[SAPUser]" />
     <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Enter username" sap:VirtualizedContainerService.HintSize="1105,134" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[SAPUser]">
       <ui:TypeInto.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="dd1237fd-f1d0-4a9b-9b7b-3a05c5f60cb6" InformativeScreenshot="4dff5564fe2b2e352a63451dafb2f7c4" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-BNAME' /&gt;" WaitForReady="INTERACTIVE">
