@@ -55,9 +55,17 @@
       <AssemblyReference>System.Memory</AssemblyReference>
       <AssemblyReference>UiPath.Web</AssemblyReference>
       <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="304,406" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence sap:VirtualizedContainerService.HintSize="304,507" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="demo" />
       <Variable x:TypeArguments="x:String" Name="json" />
@@ -72,9 +80,10 @@
         <OutArgument x:TypeArguments="x:String">[json]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">{Enabled: true,Name: 'ABS4-DashboardLDS',ReleaseId: 132,ReleaseName: 'ABS4-DashboardLDS',StartProcessCron: '0 0 16 25 1 ? 2021',StartStrategy: null,ExecutorRobots:[{Id: 100}],StopProcessExpression: '',StopStrategy: null,TimeZoneId: 'GMT Standard Time'}</InArgument>
+        <InArgument x:TypeArguments="x:String">{Name: 'test',InputArguments: '{}',Enabled: true,UseCalendar: false,StartProcessCronDetails: '{\'type\':1,\'minutely\':{},\'hourly\':{\'frequencyInHours\':1,\'atMinute\':0},\'daily\':{},\'weekly\':{\'weekdays\':[]},\'monthly\':{\'weekdays\':[]},\'advancedCronExpression\':\'\'}',StartProcessCron: ''0 0 16 25 1 ? 2021',ExecutorRobots: [{'Id': 100}],StopProcessExpression: '',ReleaseId: 132,ReleaseName: 'ABS4-DashboardLDS',TimeZoneId: 'GMT Standard Time',StartStrategy: 1,StopProcessDate: null,ExternalJobKey: '',JobPriority: 'Normal',RuntimeType: 'NonProduction',MachineRobots: [{RobotId: 100, MachineId: null}],ResumeOnSameContext: false}</InArgument>
       </Assign.Value>
     </Assign>
+    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[json]" />
     <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_2">
@@ -110,7 +119,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" FolderPath="Abstract/Supply Chain" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_1" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[demo]" />
+    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" FolderPath="Abstract/Supply Chain" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_1" JSONPayload="{}{&#xD;&#xA;  'Name': 'test',&#xD;&#xA;  'InputArguments': '{}',&#xD;&#xA;  'Enabled': true,&#xD;&#xA;  'UseCalendar': false,&#xD;&#xA;  'StartProcessCronDetails': '{\'type\':1,\'minutely\':{},\'hourly\':{\'frequencyInHours\':1,\'atMinute\':0},\'daily\':{},\'weekly\':{\'weekdays\':[]},\'monthly\':{\'weekdays\':[]},\'advancedCronExpression\':\'\'}',&#xD;&#xA;  'StartProcessCron': '0 0 16 27 1 ? 2021',&#xD;&#xA;  'ExecutorRobots': [{'Id': 100}],&#xD;&#xA;  'StopProcessExpression': '',&#xD;&#xA;  'ReleaseId': 132,&#xD;&#xA;  'ReleaseName': 'ABS4-DashboardLDS',&#xD;&#xA;  'TimeZoneId': 'GMT Standard Time',&#xD;&#xA;  'StartStrategy': 1,&#xD;&#xA;  'StopProcessDate': null,&#xD;&#xA;  'ExternalJobKey': '',&#xD;&#xA;  'JobPriority': 'Normal',&#xD;&#xA;  'RuntimeType': 'NonProduction',&#xD;&#xA;  'MachineRobots': [{'RobotId': 100, 'MachineId': null}],&#xD;&#xA;  'ResumeOnSameContext': false&#xD;&#xA;}" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[demo]" />
     <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[demo]" />
   </Sequence>
 </Activity>
