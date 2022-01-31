@@ -2,7 +2,7 @@
   <x:Members>
     <x:Property Name="in_excelDirectory" Type="InArgument(x:String)" />
     <x:Property Name="in_excelSheet" Type="InArgument(x:String)" />
-    <x:Property Name="out_DT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="out_DT" Type="OutArgument(sd:DataTable)" />
   </x:Members>
   <this:Get_DataTable.in_excelDirectory>
     <InArgument x:TypeArguments="x:String" />
@@ -10,9 +10,6 @@
   <this:Get_DataTable.in_excelSheet>
     <InArgument x:TypeArguments="x:String" />
   </this:Get_DataTable.in_excelSheet>
-  <this:Get_DataTable.out_DT>
-    <InArgument x:TypeArguments="sd:DataTable" />
-  </this:Get_DataTable.out_DT>
   <sap:VirtualizedContainerService.HintSize>1182,827</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -76,7 +73,6 @@
       <AssemblyReference>System.Memory</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="EstrazioniSpool" sap:VirtualizedContainerService.HintSize="526,697" sap2010:WorkflowViewState.IdRef="Sequence_2">
