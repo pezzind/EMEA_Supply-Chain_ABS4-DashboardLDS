@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ProcessSAPLoop" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="ProcessSAPLoop" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_configMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="out_blankJobList" Type="OutArgument(scg:List(x:String))" />
@@ -7,10 +7,10 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1413,16003</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1413,16250</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
-    <sco:Collection x:TypeArguments="x:String">
+    <scg:List x:TypeArguments="x:String" Capacity="27">
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
       <x:String>System.Activities.Expressions</x:String>
@@ -37,10 +37,11 @@
       <x:String>System.Globalization</x:String>
       <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
       <x:String>System.Runtime.Serialization</x:String>
-    </sco:Collection>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+    </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="29">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -70,9 +71,9 @@
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
       <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
-    </sco:Collection>
+    </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ProcessSAPLoop" sap:VirtualizedContainerService.HintSize="1423,15898" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="ProcessSAPLoop" sap:VirtualizedContainerService.HintSize="1423,16185" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="SpoolDT" />
       <Variable x:TypeArguments="s:DateTime" Name="DateToCheck" />
@@ -103,13 +104,13 @@
     </Assign>
     <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[SpoolDT]" DisplayName="Get Excel file" sap:VirtualizedContainerService.HintSize="1381,87" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[excelSheet]" WorkbookPath="[excelDirectory]" />
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1381,91" sap2010:WorkflowViewState.IdRef="LogMessage_47" Level="Info" Message="[&quot;Got DataTable from &quot; + excelDirectory + &quot;, sheet: &quot; + excelSheet]" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[SpoolDT]" DisplayName="Loop over job names" sap:VirtualizedContainerService.HintSize="1381,15348" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[SpoolDT]" DisplayName="Loop over job names" sap:VirtualizedContainerService.HintSize="1381,15635" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1347,15228" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1347,15515" sap2010:WorkflowViewState.IdRef="Sequence_1">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Int32" Name="filterHour" />
               <Variable x:TypeArguments="s:DateTime" Name="SaveDate" />
@@ -117,6 +118,7 @@
               <Variable x:TypeArguments="x:String" Name="jobName" />
               <Variable x:TypeArguments="x:String" Name="DateToCheckString" />
               <Variable x:TypeArguments="ui:GenericValue" Name="jobOwnerName" />
+              <Variable x:TypeArguments="x:Boolean" Name="runNow" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -131,10 +133,21 @@
                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_inputDT">
                   <mva:VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="SpoolDT" />
                 </InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="in_currentTime">
+                  <mva:VisualBasicValue x:TypeArguments="s:DateTime" ExpressionText="in_CurrentTime" />
+                </InArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="out_runNow">
+                  <mva:VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="runNow" />
+                </OutArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
+            <If Condition="[runNow = True]" sap:VirtualizedContainerService.HintSize="1305,218" sap2010:WorkflowViewState.IdRef="If_14">
+              <If.Else>
+                <ui:Continue sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Continue_6" />
+              </If.Else>
+            </If>
             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1305,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[String.Format(&quot;Content of the row: data: {0}, salva: {1}, filtra: {2}, Job name: {3}, folder: {4}, file name: {5}&quot;, row(&quot;data &quot;), row(&quot;salva&quot;), row(&quot;filtra&quot;), row(&quot;Nome job&quot;), row(&quot;Percorso&quot;), row(&quot;nome file&quot;))]" />
-            <Sequence DisplayName="Check if it's Sunday" sap:VirtualizedContainerService.HintSize="1305,1947" sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Sequence DisplayName="Check if it's Sunday" sap:VirtualizedContainerService.HintSize="1305,1976" sap2010:WorkflowViewState.IdRef="Sequence_9">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -154,7 +167,7 @@
                   </Sequence>
                 </If.Then>
               </If>
-              <If Condition="[row(&quot;data &quot;).ToString = &quot;ieri&quot; And row(&quot;salva&quot;).ToString = &quot;oggi&quot; And in_CurrentTime. DayOfWeek.ToString = &quot;Monday&quot;]" sap:VirtualizedContainerService.HintSize="464,425" sap2010:WorkflowViewState.IdRef="If_5">
+              <If Condition="[row(&quot;data &quot;).ToString = &quot;ieri&quot; And row(&quot;salva&quot;).ToString = &quot;oggi&quot; And in_CurrentTime. DayOfWeek.ToString = &quot;Monday&quot;]" sap:VirtualizedContainerService.HintSize="484,454" sap2010:WorkflowViewState.IdRef="If_5">
                 <If.Then>
                   <Sequence sap:VirtualizedContainerService.HintSize="336,277" sap2010:WorkflowViewState.IdRef="Sequence_11">
                     <sap:WorkflowViewStateService.ViewState>
