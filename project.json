@@ -13,7 +13,7 @@
   },
   "schemaVersion": "3.2",
   "studioVersion": "19.4.5.0",
-  "projectVersion": "1.4.2",
+  "projectVersion": "1.4.2.1",
   "runtimeOptions": {
     "autoDispose": false,
     "isPausable": true,
