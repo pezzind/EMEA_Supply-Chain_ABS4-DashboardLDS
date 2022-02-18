@@ -1,6 +1,14 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="APITest" mva:VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1182,827" sap2010:WorkflowViewState.IdRef="APITest_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="APITest" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_cronText" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1180,1010</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>APITest_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
-    <sco:Collection x:TypeArguments="x:String">
+    <scg:List x:TypeArguments="x:String" Capacity="30">
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
       <x:String>System.Activities.Expressions</x:String>
@@ -31,10 +39,10 @@
       <x:String>System.Activities.DynamicUpdate</x:String>
       <x:String>UiPath.Core.Activities.Orchestrator</x:String>
       <x:String>UiPath.Web.Activities</x:String>
-    </sco:Collection>
+    </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="28">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -63,63 +71,78 @@
       <AssemblyReference>UiPath.Mail</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
-    </sco:Collection>
+    </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="304,507" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence sap:VirtualizedContainerService.HintSize="1168,945" sap2010:WorkflowViewState.IdRef="Sequence_4">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" Name="demo" />
+      <Variable x:TypeArguments="x:String" Name="resp" />
       <Variable x:TypeArguments="x:String" Name="json" />
+      <Variable x:TypeArguments="x:String" Name="goodAnswerTemplate" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Create JSON payload" sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_6">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[json]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">{Name: 'test',InputArguments: '{}',Enabled: true,UseCalendar: false,StartProcessCronDetails: '{\'type\':1,\'minutely\':{},\'hourly\':{\'frequencyInHours\':1,\'atMinute\':0},\'daily\':{},\'weekly\':{\'weekdays\':[]},\'monthly\':{\'weekdays\':[]},\'advancedCronExpression\':\'\'}',StartProcessCron: ''0 0 16 25 1 ? 2021',ExecutorRobots: [{'Id': 100}],StopProcessExpression: '',ReleaseId: 132,ReleaseName: 'ABS4-DashboardLDS',TimeZoneId: 'GMT Standard Time',StartStrategy: 1,StopProcessDate: null,ExternalJobKey: '',JobPriority: 'Normal',RuntimeType: 'NonProduction',MachineRobots: [{RobotId: 100, MachineId: null}],ResumeOnSameContext: false}</InArgument>
+        <InArgument x:TypeArguments="x:String">["{'Name': 'DLDS-" + in_cronText + "','InputArguments': '{}','Enabled': true,'UseCalendar': false,'StartProcessCronDetails': '{\'type\':5,\'minutely\':{},\'hourly\':{},\'daily\':{},\'weekly\':{\'weekdays\':[]},\'monthly\':{\'weekdays\':[]},\'advancedCronExpression\':\'" + in_cronText + "\'}','StartProcessCron': '" + in_cronText + "','ExecutorRobots': [{'Id': 128}],'StopProcessExpression': '','ReleaseId': 132,'ReleaseName': 'ABS4-DashboardLDS','TimeZoneId': 'W. Europe Standard Time','StartStrategy': 1,'StopProcessDate': null,'ExternalJobKey': '','JobPriority': null,'RuntimeType': 'NonProduction','MachineRobots': [{'RobotId': 128,'MachineId': 25}],'ResumeOnSameContext': false}"]</InArgument>
       </Assign.Value>
     </Assign>
-    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[json]" />
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="CommentOut_1">
-      <ui:CommentOut.Body>
-        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Assign DisplayName="Template Good Answer" sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[goodAnswerTemplate]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["{""@odata.context"":""https://orch-rpa-test.luxottica.com/odata/$metadata#ProcessSchedules/$entity"",""Enabled"":true,""Name"":""DLDS-" + in_cronText + ""","]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="1126,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[resp]" />
+    <If Condition="[resp.Contains(goodAnswerTemplate)]" sap:VirtualizedContainerService.HintSize="1126,591" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" StatusCode="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" Body="{}{password: '&amp;@57^7v&amp;&amp;^X@^$Z!#%1g6q$wdG6yvL',usernameOrEmailAddress: 'abstract_api',tenancyName:'Default'}" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="HTTP Request (Authenticate)" EndPoint="https://orch-rpa-test.luxottica.com/api/Account/Authenticate" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[demo]" TimeoutMS="6000">
-            <ui:HttpClient.Attachments>
-              <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
-            </ui:HttpClient.Attachments>
-            <ui:HttpClient.Cookies>
-              <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
-            </ui:HttpClient.Cookies>
-            <ui:HttpClient.Headers>
-              <InArgument x:TypeArguments="x:String" x:Key="X-UIPATH-TenantName">Default</InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="Authorization">Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg5OEFDQ0ZCRUYyRDk3RkVGRjE1MTc3QUI2RTc3RjJFNjZCRDRGM0UiLCJ0eXAiOiJKV1QiLCJ4NXQiOiJpWXJNLS04dGxfN19GUmQ2dHVkX0xtYTlUejQifQ.eyJuYmYiOjE2NDI3NzIxMDAsImV4cCI6MTY0Mjc3NjAwMCwiaXNzIjoiaHR0cHM6Ly9vcmNoLXJwYS10ZXN0Lmx1eG90dGljYS5jb20vaWRlbnRpdHkiLCJhdWQiOiJPcmNoZXN0cmF0b3JBcGlVc2VyQWNjZXNzIiwiY2xpZW50X2lkIjoiNGQ3ZjJiZjItOTA5My00OTU5LTlkNTItYjRhNjYwZjE0ODVmIiwic3ViIjoiZDBlOWRmMmYtMjM4My00NTI4LTg5YTAtZDBhNDFhY2EzNzc1IiwiYXV0aF90aW1lIjoxNjQyNzcyNDAwLCJpZHAiOiJsb2NhbCIsIkFzcE5ldC5JZGVudGl0eS5TZWN1cml0eVN0YW1wIjoiN09TQkNBVUtWTURYS1pOTzVCU0ZCUzJFVks2WVNQNk4iLCJwcnRfaWQiOiI0NzE5MGMzMS1iOTA1LTQ0ZWEtOTAwMC05ZDFmZmVmMmMxMWIiLCJob3N0IjoiRmFsc2UiLCJmaXJzdF9uYW1lIjoiTWF0dGVvIiwibGFzdF9uYW1lIjoiU3BpcmFuZGVsbGkiLCJwcnRfYWRtIjoiRmFsc2UiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJhYnN0cmFjdF9hcGkiLCJuYW1lIjoiYWJzdHJhY3RfYXBpIiwiZW1haWwiOiJtYXR0ZW8uc3BpcmFuZGVsbGlAYWJzdHJhY3QuaXQiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInNjb3BlIjpbImVtYWlsIiwib3BlbmlkIiwicHJvZmlsZSIsInRlbmFudCIsIk9yY2hlc3RyYXRvckFwaVVzZXJBY2Nlc3MiXSwiYW1yIjpbInB3ZCJdfQ.C59SXBfAYjQUfJ67orSaiQVDyL80qkSKFbU9YeN9EFmrLmYH4ofKUyTLqVl8JGRqkB1Bexf3GJCbo7sQvPzYsxEvk5yvDyhJ4P_7SGIFt02jJsCDvYGZSwfd4Qc_1yplrQxleNUI2v2rg33XhPB3kwMYVmZN0NmXzxFL3iy-5qrYvmj_UYFyDibh9fVK0TLoVMcXV2VdM56O_vzV9OZ608bACHbA6oL6rw_UXABYeLkbjxp2VNh7DWnpR7eQALoidZ_XJkUChY8A08yUnTNsawhad62WfhGeEpCupQYEQrkjTowvUCzxw8mAHkfybcU16PDRYzg5PApRejPJ8zypVg</InArgument>
-            </ui:HttpClient.Headers>
-            <ui:HttpClient.Parameters>
-              <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
-            </ui:HttpClient.Parameters>
-            <ui:HttpClient.UrlSegments>
-              <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
-            </ui:HttpClient.UrlSegments>
-          </ui:HttpClient>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;DLDS-&quot; + in_cronText + &quot; scheduled successfully&quot;]" />
         </Sequence>
-      </ui:CommentOut.Body>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ui:CommentOut>
-    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" FolderPath="Abstract/Supply Chain" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_1" JSONPayload="{}{&#xD;&#xA;  'Name': 'test',&#xD;&#xA;  'InputArguments': '{}',&#xD;&#xA;  'Enabled': true,&#xD;&#xA;  'UseCalendar': false,&#xD;&#xA;  'StartProcessCronDetails': '{\'type\':1,\'minutely\':{},\'hourly\':{\'frequencyInHours\':1,\'atMinute\':0},\'daily\':{},\'weekly\':{\'weekdays\':[]},\'monthly\':{\'weekdays\':[]},\'advancedCronExpression\':\'\'}',&#xD;&#xA;  'StartProcessCron': '0 0 16 27 1 ? 2021',&#xD;&#xA;  'ExecutorRobots': [{'Id': 100}],&#xD;&#xA;  'StopProcessExpression': '',&#xD;&#xA;  'ReleaseId': 132,&#xD;&#xA;  'ReleaseName': 'ABS4-DashboardLDS',&#xD;&#xA;  'TimeZoneId': 'GMT Standard Time',&#xD;&#xA;  'StartStrategy': 1,&#xD;&#xA;  'StopProcessDate': null,&#xD;&#xA;  'ExternalJobKey': '',&#xD;&#xA;  'JobPriority': 'Normal',&#xD;&#xA;  'RuntimeType': 'NonProduction',&#xD;&#xA;  'MachineRobots': [{'RobotId': 100, 'MachineId': null}],&#xD;&#xA;  'ResumeOnSameContext': false&#xD;&#xA;}" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[demo]" />
-    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[demo]" />
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="705,433" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[resp.Contains(&quot;Trigger will not run based on the current schedule.&quot;)]" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;This trigger is late. It's not possible to schedule it for today.&quot;]" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New ApplicationException(&quot;Something went wrong. Error details: &quot; + resp)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
   </Sequence>
 </Activity>
