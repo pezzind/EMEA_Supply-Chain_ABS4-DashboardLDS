@@ -4,7 +4,7 @@
     <x:Property Name="in_inputDT" Type="InArgument(sd:DataTable)" />
     <x:Property Name="io_scheduleHours" Type="InOutArgument(scg:List(x:String))" />
   </x:Members>
-  <sap:VirtualizedContainerService.HintSize>1180,6412</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1180,6502</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="50">
@@ -71,13 +71,13 @@
       <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_inputDT]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="1137,6347" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_inputDT]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="1072,6397" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
     <ui:ForEachRow.Body>
       <ActivityAction x:TypeArguments="sd:DataRow">
         <ActivityAction.Argument>
           <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
         </ActivityAction.Argument>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1103,6227" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1038,6237" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:Int32" Default="1" Name="count" />
           </Sequence.Variables>
@@ -86,9 +86,9 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InterruptibleWhile DisplayName="Loop until no others Run column exist" sap:VirtualizedContainerService.HintSize="1061,6135" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+          <ui:InterruptibleWhile DisplayName="Loop until no others Run column exist" sap:VirtualizedContainerService.HintSize="996,6145" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
             <ui:InterruptibleWhile.Body>
-              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1025,5970" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="960,5980" sap2010:WorkflowViewState.IdRef="Sequence_5">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="DaysRaw" />
                   <Variable x:TypeArguments="x:String" Name="HoursRaw" />
@@ -101,8 +101,8 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="983,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;Content of the cell in the column Run&quot; + count.ToString + &quot; is: &quot; + row(&quot;Run&quot; + count.ToString).ToString]" />
-                <If Condition="[row(&quot;Run&quot; + count.ToString).ToString.Contains(&quot;@&quot;)]" DisplayName="If cell contains @" sap:VirtualizedContainerService.HintSize="983,751" sap2010:WorkflowViewState.IdRef="If_7">
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="918,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;Content of the cell in the column Run&quot; + count.ToString + &quot; is: &quot; + row(&quot;Run&quot; + count.ToString).ToString]" />
+                <If Condition="[row(&quot;Run&quot; + count.ToString).ToString.Contains(&quot;|&quot;)]" DisplayName="If cell contains @" sap:VirtualizedContainerService.HintSize="918,751" sap2010:WorkflowViewState.IdRef="If_7">
                   <If.Else>
                     <Sequence sap:VirtualizedContainerService.HintSize="773,594" sap2010:WorkflowViewState.IdRef="Sequence_15">
                       <sap:WorkflowViewStateService.ViewState>
@@ -143,25 +143,25 @@
                     </Sequence>
                   </If.Else>
                 </If>
-                <Assign DisplayName="Get days in String format" sap:VirtualizedContainerService.HintSize="983,60" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign DisplayName="Get days in String format" sap:VirtualizedContainerService.HintSize="918,60" sap2010:WorkflowViewState.IdRef="Assign_1">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:String">[DaysRaw]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[row("Run" + count.ToString).ToString.Split("@"c)(0).ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[row("Run" + count.ToString).ToString.Split("|"c)(0).ToString]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="983,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;DaysRaw is &quot; + DaysRaw]" />
-                <Assign DisplayName="Get hours in String format" sap:VirtualizedContainerService.HintSize="983,60" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="918,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;DaysRaw is &quot; + DaysRaw]" />
+                <Assign DisplayName="Get hours in String format" sap:VirtualizedContainerService.HintSize="918,60" sap2010:WorkflowViewState.IdRef="Assign_2">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:String">[HoursRaw]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[row("Run" + count.ToString).ToString.Split("@"c)(1).ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[row("Run" + count.ToString).ToString.Split("|"c)(1).ToString]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="983,91" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;HoursRaw is &quot; + HoursRaw]" />
-                <If Condition="[DaysRaw = &quot;&quot; Or HoursRaw = &quot;&quot;]" DisplayName="If days and hours raw text are not blank" sap:VirtualizedContainerService.HintSize="983,521" sap2010:WorkflowViewState.IdRef="If_8">
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="918,91" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;HoursRaw is &quot; + HoursRaw]" />
+                <If Condition="[DaysRaw = &quot;&quot; Or HoursRaw = &quot;&quot;]" DisplayName="If days and hours raw text are not blank" sap:VirtualizedContainerService.HintSize="918,531" sap2010:WorkflowViewState.IdRef="If_8">
                   <If.Then>
                     <Sequence sap:VirtualizedContainerService.HintSize="376,345" sap2010:WorkflowViewState.IdRef="Sequence_17">
                       <sap:WorkflowViewStateService.ViewState>
@@ -182,7 +182,7 @@
                     </Sequence>
                   </If.Then>
                 </If>
-                <Assign DisplayName="Convert days from String format to a List" sap:VirtualizedContainerService.HintSize="983,60" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign DisplayName="Convert days from String format to a List" sap:VirtualizedContainerService.HintSize="918,60" sap2010:WorkflowViewState.IdRef="Assign_3">
                   <Assign.To>
                     <OutArgument x:TypeArguments="s:String[]">[Days]</OutArgument>
                   </Assign.To>
@@ -190,7 +190,7 @@
                     <InArgument x:TypeArguments="s:String[]">[DaysRaw.Split(","c)]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each Day" sap:VirtualizedContainerService.HintSize="983,1800" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Days]">
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each Day" sap:VirtualizedContainerService.HintSize="918,1790" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Days]">
                   <ui:ForEach.Body>
                     <ActivityAction x:TypeArguments="x:String">
                       <ActivityAction.Argument>
@@ -301,7 +301,7 @@
                     </ActivityAction>
                   </ui:ForEach.Body>
                 </ui:ForEach>
-                <If Condition="[foundDay = False]" DisplayName="If we're not in the range" sap:VirtualizedContainerService.HintSize="983,390" sap2010:WorkflowViewState.IdRef="If_3">
+                <If Condition="[foundDay = False]" DisplayName="If we're not in the range" sap:VirtualizedContainerService.HintSize="918,400" sap2010:WorkflowViewState.IdRef="If_3">
                   <If.Then>
                     <Sequence sap:VirtualizedContainerService.HintSize="304,214" sap2010:WorkflowViewState.IdRef="Sequence_14">
                       <sap:WorkflowViewStateService.ViewState>
@@ -321,7 +321,7 @@
                     </Sequence>
                   </If.Then>
                 </If>
-                <Assign DisplayName="Convert hours from String format to a List" sap:VirtualizedContainerService.HintSize="983,60" sap2010:WorkflowViewState.IdRef="Assign_10">
+                <Assign DisplayName="Convert hours from String format to a List" sap:VirtualizedContainerService.HintSize="918,60" sap2010:WorkflowViewState.IdRef="Assign_10">
                   <Assign.To>
                     <OutArgument x:TypeArguments="s:String[]">[Hours]</OutArgument>
                   </Assign.To>
@@ -329,13 +329,13 @@
                     <InArgument x:TypeArguments="s:String[]">[HoursRaw.Split(","c)]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="983,1363" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[Hours]">
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="918,1363" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[Hours]">
                   <ui:ForEach.Body>
                     <ActivityAction x:TypeArguments="x:String">
                       <ActivityAction.Argument>
                         <DelegateInArgument x:TypeArguments="x:String" Name="item" />
                       </ActivityAction.Argument>
-                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="797,1230" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="797,1240" sap2010:WorkflowViewState.IdRef="Sequence_11">
                         <Sequence.Variables>
                           <Variable x:TypeArguments="x:Boolean" Name="hourNotValid" />
                         </Sequence.Variables>
@@ -372,7 +372,7 @@
                             </If.Then>
                           </If>
                         </Sequence>
-                        <If Condition="[io_scheduleHours is Nothing]" DisplayName="initialize io_scheduleHour if not initialized." sap:VirtualizedContainerService.HintSize="755,459" sap2010:WorkflowViewState.IdRef="If_4">
+                        <If Condition="[io_scheduleHours is Nothing]" DisplayName="initialize io_scheduleHour if not initialized." sap:VirtualizedContainerService.HintSize="755,469" sap2010:WorkflowViewState.IdRef="If_4">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -418,7 +418,7 @@
                     </ActivityAction>
                   </ui:ForEach.Body>
                 </ui:ForEach>
-                <Assign DisplayName="Update count" sap:VirtualizedContainerService.HintSize="983,60" sap2010:WorkflowViewState.IdRef="Assign_12">
+                <Assign DisplayName="Update count" sap:VirtualizedContainerService.HintSize="918,60" sap2010:WorkflowViewState.IdRef="Assign_12">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Int32">[count]</OutArgument>
                   </Assign.To>
