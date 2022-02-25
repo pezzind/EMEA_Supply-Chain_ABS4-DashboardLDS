@@ -103,7 +103,7 @@
       </Assign.Value>
     </Assign>
     <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="1126,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[resp]" />
-    <If Condition="[resp.Contains(goodAnswerTemplate)]" sap:VirtualizedContainerService.HintSize="1126,591" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[resp.Contains(goodAnswerTemplate)]" DisplayName="If we receive the answer that confirm the correct creation of the trigger" sap:VirtualizedContainerService.HintSize="1126,591" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
@@ -121,7 +121,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[resp.Contains(&quot;Trigger will not run based on the current schedule.&quot;)]" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[resp.Contains(&quot;Trigger will not run based on the current schedule.&quot;)]" DisplayName="If we get an error that says that the timestamp is already passed" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
               <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_8">
                 <sap:WorkflowViewStateService.ViewState>
@@ -139,7 +139,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Throw Exception="[New ApplicationException(&quot;Something went wrong. Error details: &quot; + resp)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                <Throw DisplayName="Throw the error" Exception="[New ApplicationException(&quot;Something went wrong. Error details: &quot; + resp)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Else>
           </If>

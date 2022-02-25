@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Clean_old_triggers" mva:VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1236,1228" sap2010:WorkflowViewState.IdRef="Clean_old_triggers_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Clean_old_triggers" mva:VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1236,1188" sap2010:WorkflowViewState.IdRef="Clean_old_triggers_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="74">
       <x:String>System.Activities</x:String>
@@ -71,7 +71,6 @@
       <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
       <AssemblyReference>UiPath.Excel</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="cleanOldTriggers" sap:VirtualizedContainerService.HintSize="1246,1123" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -99,7 +98,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If Condition="[item(&quot;Name&quot;).ToString.StartsWith(&quot;DLDS-&quot;)]" sap:VirtualizedContainerService.HintSize="1126,653" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[item(&quot;Name&quot;).ToString.StartsWith(&quot;DLDS-&quot;)]" DisplayName="If the name of the trigger starts with DLDS" sap:VirtualizedContainerService.HintSize="1126,653" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="705,495" sap2010:WorkflowViewState.IdRef="Sequence_14">
                   <sap:WorkflowViewStateService.ViewState>
@@ -108,7 +107,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:OrchestratorHttpRequest JSONPayload="{x:Null}" ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="663,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" Method="DELETE" RelativeEndpoint="[&quot;odata/ProcessSchedules(&quot; + item(&quot;Id&quot;).ToString + &quot;)&quot;]" Result="[answer]" />
-                  <If Condition="[answer = &quot;&quot;]" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If Condition="[answer = &quot;&quot;]" DisplayName="If is correctly deleted" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
                     <If.Then>
                       <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_16">
                         <sap:WorkflowViewStateService.ViewState>
