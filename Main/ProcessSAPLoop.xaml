@@ -7,7 +7,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1413,16561</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1413,16430</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="54">
@@ -71,10 +71,9 @@
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ProcessSAPLoop" sap:VirtualizedContainerService.HintSize="1423,16496" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="ProcessSAPLoop" sap:VirtualizedContainerService.HintSize="1423,16365" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="SpoolDT" />
       <Variable x:TypeArguments="s:DateTime" Name="DateToCheck" />
@@ -105,13 +104,13 @@
     </Assign>
     <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[SpoolDT]" DisplayName="Get Excel file" sap:VirtualizedContainerService.HintSize="1381,87" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[excelSheet]" WorkbookPath="[excelDirectory]" />
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1381,91" sap2010:WorkflowViewState.IdRef="LogMessage_47" Level="Info" Message="[&quot;Got DataTable from &quot; + excelDirectory + &quot;, sheet: &quot; + excelSheet]" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[SpoolDT]" DisplayName="Loop over job names" sap:VirtualizedContainerService.HintSize="1381,15946" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[SpoolDT]" DisplayName="Loop over job names" sap:VirtualizedContainerService.HintSize="1381,15815" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1347,15826" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1347,15695" sap2010:WorkflowViewState.IdRef="Sequence_1">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Int32" Name="filterHour" />
               <Variable x:TypeArguments="s:DateTime" Name="SaveDate" />
@@ -135,19 +134,15 @@
                 <OutArgument x:TypeArguments="x:Boolean" x:Key="out_runNow">[runNow]</OutArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
-            <If Condition="[runNow = True]" sap:VirtualizedContainerService.HintSize="1305,403" sap2010:WorkflowViewState.IdRef="If_14">
-              <If.Then>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_62" Message="[&quot;This is planned for now.&quot;]" />
-              </If.Then>
+            <If Condition="[runNow = True]" sap:VirtualizedContainerService.HintSize="1305,272" sap2010:WorkflowViewState.IdRef="If_14">
               <If.Else>
-                <Sequence sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                <Sequence sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_39">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_63" Message="[&quot;This is not planned for now.&quot;]" />
-                  <ui:Continue sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Continue_6" />
+                  <ui:Continue sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Continue_6" />
                 </Sequence>
               </If.Else>
             </If>
