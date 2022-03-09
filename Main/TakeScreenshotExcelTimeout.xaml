@@ -103,7 +103,7 @@
         <OutArgument x:TypeArguments="x:String">[screenshotDirectory]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["C:\Test\RPA\uipath_28\ABS4-DashboardLDS\Screenshots\excelTimeout" + Today.ToString("dd") + "-" + Today.ToString("MM") + "-" + Today.Year.ToString + "-" + Now.Hour.ToString + "-" + Now.Minute.ToString + "-" + Now.Second.ToString + ".png"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["C:\Test\RPA\uipath_28\ABS4-DashboardLDS\Screenshots\excelTimeout\" + Today.ToString("dd") + "-" + Today.ToString("MM") + "-" + Today.Year.ToString + "-" + Now.Hour.ToString + "-" + Now.Minute.ToString + "-" + Now.Second.ToString + ".png"]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:SaveImage DisplayName="Save Image" FileName="[screenshotDirectory]" sap:VirtualizedContainerService.HintSize="334,132" sap2010:WorkflowViewState.IdRef="SaveImage_1" Image="[screenshotExcelTimeout]" />
