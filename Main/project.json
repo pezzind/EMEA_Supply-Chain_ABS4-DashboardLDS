@@ -46,14 +46,7 @@
     "modernBehavior": false
   },
   "arguments": {
-    "input": [
-      {
-        "name": "in_runDate",
-        "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
-        "required": false,
-        "hasDefault": false
-      }
-    ],
+    "input": [],
     "output": []
   },
   "expressionLanguage": "VisualBasic",
@@ -61,14 +54,7 @@
     {
       "filePath": "Main.xaml",
       "uniqueId": "6067efe1-95f6-426c-8c68-1f158e5f12fe",
-      "input": [
-        {
-          "name": "in_runDate",
-          "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
-          "required": false,
-          "hasDefault": false
-        }
-      ],
+      "input": [],
       "output": []
     }
   ],
