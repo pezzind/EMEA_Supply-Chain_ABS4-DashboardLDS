@@ -73,7 +73,6 @@
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
       <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="498,3640" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -167,15 +166,9 @@
           </ui:InvokeWorkflowFile>
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Get italian time via the OS" sap:VirtualizedContainerService.HintSize="376,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_16" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="GetItalianTimeOS.xaml">
             <ui:InvokeWorkflowFile.Arguments>
-              <OutArgument x:TypeArguments="s:DateTime" x:Key="out_CurrentTime">
-                <mva:VisualBasicReference x:TypeArguments="s:DateTime" ExpressionText="CurrentTime" />
-              </OutArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="in_runDate">
-                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_runDate" />
-              </InArgument>
-              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_runAll">
-                <mva:VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="runAll" />
-              </OutArgument>
+              <OutArgument x:TypeArguments="s:DateTime" x:Key="out_CurrentTime">[CurrentTime]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_runDate">[in_runDate]</InArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_runAll">[runAll]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="376,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Italian time has been obtained: &quot; + CurrentTime.ToString]" />
