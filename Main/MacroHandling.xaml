@@ -12,7 +12,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,11599</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1179,11619</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="52">
@@ -79,10 +79,9 @@
       <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="MacroHandling" sap:VirtualizedContainerService.HintSize="1045,11534" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence DisplayName="MacroHandling" sap:VirtualizedContainerService.HintSize="1045,11554" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="excelCompletePath" />
       <Variable x:TypeArguments="sd:DataTable" Name="macroDT" />
@@ -240,7 +239,7 @@
                 <InArgument x:TypeArguments="x:String">[row("Nome macro").ToString]</InArgument>
               </Assign.Value>
             </Assign>
-            <If Condition="[MacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the MacroDictionary" sap:VirtualizedContainerService.HintSize="755,218" sap2010:WorkflowViewState.IdRef="If_7">
+            <If Condition="[MacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the MacroDictionary" sap:VirtualizedContainerService.HintSize="797,218" sap2010:WorkflowViewState.IdRef="If_7">
               <If.Else>
                 <Assign DisplayName="Initialize list with file path as key" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_20">
                   <Assign.To>
@@ -252,8 +251,8 @@
                 </Assign>
               </If.Else>
             </If>
-            <AddToCollection x:TypeArguments="x:String" Collection="[MacroDictionary(FileMacroDirectory)]" DisplayName="Add macro name To List" sap:VirtualizedContainerService.HintSize="755,22" sap2010:WorkflowViewState.IdRef="AddToCollection`1_1" Item="[macroName]" />
-            <Assign sap:VirtualizedContainerService.HintSize="755,60" sap2010:WorkflowViewState.IdRef="Assign_15">
+            <AddToCollection x:TypeArguments="x:String" Collection="[MacroDictionary(FileMacroDirectory)]" DisplayName="Add macro name To List" sap:VirtualizedContainerService.HintSize="797,22" sap2010:WorkflowViewState.IdRef="AddToCollection`1_1" Item="[macroName]" />
+            <Assign sap:VirtualizedContainerService.HintSize="797,60" sap2010:WorkflowViewState.IdRef="Assign_15">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[timeoutMacro]</OutArgument>
               </Assign.To>
@@ -261,7 +260,7 @@
                 <InArgument x:TypeArguments="x:String">[row("Tempo massimo di esecuzione").ToString]</InArgument>
               </Assign.Value>
             </Assign>
-            <If Condition="[TimeoutMacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the timeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="755,218" sap2010:WorkflowViewState.IdRef="If_10">
+            <If Condition="[TimeoutMacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the timeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="797,218" sap2010:WorkflowViewState.IdRef="If_10">
               <If.Else>
                 <Assign DisplayName="Initialize list with file path as key" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_21">
                   <Assign.To>
@@ -273,18 +272,18 @@
                 </Assign>
               </If.Else>
             </If>
-            <AddToCollection x:TypeArguments="x:String" Collection="[TimeoutMacroDictionary(FileMacroDirectory)]" DisplayName="Add timeout time to List" sap:VirtualizedContainerService.HintSize="755,22" sap2010:WorkflowViewState.IdRef="AddToCollection`1_2" Item="[timeoutMacro]" />
+            <AddToCollection x:TypeArguments="x:String" Collection="[TimeoutMacroDictionary(FileMacroDirectory)]" DisplayName="Add timeout time to List" sap:VirtualizedContainerService.HintSize="797,22" sap2010:WorkflowViewState.IdRef="AddToCollection`1_2" Item="[timeoutMacro]" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" CurrentIndex="{x:Null}" DisplayName="For Each macro File in MacroDictionary" sap:VirtualizedContainerService.HintSize="1003,8361" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[MacroDictionary]">
+    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" CurrentIndex="{x:Null}" DisplayName="For Each macro File in MacroDictionary" sap:VirtualizedContainerService.HintSize="1003,8381" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[MacroDictionary]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" Name="item" />
           </ActivityAction.Argument>
-          <Sequence sap:VirtualizedContainerService.HintSize="967,8237" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <Sequence sap:VirtualizedContainerService.HintSize="967,8257" sap2010:WorkflowViewState.IdRef="Sequence_8">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Boolean" Name="FileExist" />
               <Variable x:TypeArguments="x:Boolean" Name="NoLinkUpdatePossible" />
@@ -300,7 +299,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="925,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Working on macro file &quot; + item.Key]" />
             <ui:PathExists DisplayName="Path Exists" Exists="[FileExist]" sap:VirtualizedContainerService.HintSize="925,89" sap2010:WorkflowViewState.IdRef="PathExists_2" Path="[item.Key]" PathType="File" />
-            <If Condition="[FileExist = False]" DisplayName="If  file doesn't exist" sap:VirtualizedContainerService.HintSize="925,422" sap2010:WorkflowViewState.IdRef="If_8">
+            <If Condition="[FileExist = False]" DisplayName="If  file doesn't exist" sap:VirtualizedContainerService.HintSize="925,432" sap2010:WorkflowViewState.IdRef="If_8">
               <If.Then>
                 <Sequence sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
@@ -337,13 +336,13 @@
                 <InArgument x:TypeArguments="scg:List(x:String)">[timeoutMacroDictionary(item.Key)]</InArgument>
               </Assign.Value>
             </Assign>
-            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Excel" sap:VirtualizedContainerService.HintSize="925,6551" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Always" ScopeGuid="1c58add7-2d16-424f-9647-a3536695f26c" Timeout="60000" Version="V1">
+            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Excel" sap:VirtualizedContainerService.HintSize="925,6561" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Always" ScopeGuid="1c58add7-2d16-424f-9647-a3536695f26c" Timeout="600" Version="V1">
               <uix:NApplicationCard.Body>
                 <ActivityAction x:TypeArguments="x:Object">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                   </ActivityAction.Argument>
-                  <Sequence sap:VirtualizedContainerService.HintSize="891,6262" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                  <Sequence sap:VirtualizedContainerService.HintSize="891,6272" sap2010:WorkflowViewState.IdRef="Sequence_14">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:Boolean" Name="UpdateLinksPopupAppeared" />
                     </Sequence.Variables>
@@ -361,7 +360,7 @@
                         </ui:Target>
                       </ui:UiElementExists.Target>
                     </ui:UiElementExists>
-                    <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links popup appeared" sap:VirtualizedContainerService.HintSize="849,640" sap2010:WorkflowViewState.IdRef="If_16">
+                    <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links popup appeared" sap:VirtualizedContainerService.HintSize="849,650" sap2010:WorkflowViewState.IdRef="If_16">
                       <If.Then>
                         <Sequence sap:VirtualizedContainerService.HintSize="376,462" sap2010:WorkflowViewState.IdRef="Sequence_21">
                           <sap:WorkflowViewStateService.ViewState>

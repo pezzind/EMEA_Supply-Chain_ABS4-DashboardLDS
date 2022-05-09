@@ -2,12 +2,12 @@
   <x:Members>
     <x:Property Name="out_CurrentTime" Type="OutArgument(s:DateTime)" />
     <x:Property Name="in_runDate" Type="InArgument(x:String)" />
-    <x:Property Name="out_runAll" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="io_runAll" Type="InOutArgument(x:Boolean)" />
   </x:Members>
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,827</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1179,827</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>GetItalianTimeOS_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="44">
@@ -71,7 +71,6 @@
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
-      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="GetItalianTimeOS" sap:VirtualizedContainerService.HintSize="767,733" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -119,7 +118,7 @@
           </Assign>
           <Assign DisplayName="Make runAll as True" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_4">
             <Assign.To>
-              <OutArgument x:TypeArguments="x:Boolean">[out_runAll]</OutArgument>
+              <OutArgument x:TypeArguments="x:Boolean">[io_runAll]</OutArgument>
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Boolean">True</InArgument>

@@ -5,7 +5,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,3705</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1179,3705</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="29">
@@ -168,7 +168,7 @@
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="s:DateTime" x:Key="out_CurrentTime">[CurrentTime]</OutArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_runDate">[in_runDate]</InArgument>
-              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_runAll">[runAll]</OutArgument>
+              <InOutArgument x:TypeArguments="x:Boolean" x:Key="io_runAll">[runAll]</InOutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="376,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Italian time has been obtained: &quot; + CurrentTime.ToString]" />
