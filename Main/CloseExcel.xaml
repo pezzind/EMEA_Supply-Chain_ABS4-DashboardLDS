@@ -6,7 +6,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,2846</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1179,2559</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="50">
@@ -70,7 +70,7 @@
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CloseExcel" sap:VirtualizedContainerService.HintSize="621,2781" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CloseExcel" sap:VirtualizedContainerService.HintSize="621,2494" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="PopupPersonalDataAppears" />
       <Variable x:TypeArguments="x:Boolean" Default="True" Name="ExcelStillOpen" />
@@ -126,7 +126,7 @@
         <Throw Exception="[New ApplicationException(&quot;Sorry, save changes pop-up not appeared.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
       </If.Else>
     </If>
-    <Switch x:TypeArguments="x:Boolean" DisplayName="Should I choose to don't save the file?" Expression="[in_DoNotSave]" sap:VirtualizedContainerService.HintSize="579,264" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+    <Switch x:TypeArguments="x:Boolean" DisplayName="Should I choose to don't save the file?" Expression="[in_DoNotSave]" sap:VirtualizedContainerService.HintSize="579,160" sap2010:WorkflowViewState.IdRef="Switch`1_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -198,7 +198,7 @@
             </ui:Target>
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <If Condition="[PopupPersonalDataAppears]" DisplayName="If personal data popup appears" sap:VirtualizedContainerService.HintSize="484,637" sap2010:WorkflowViewState.IdRef="If_1">
+        <If Condition="[PopupPersonalDataAppears]" DisplayName="If personal data popup appears" sap:VirtualizedContainerService.HintSize="484,647" sap2010:WorkflowViewState.IdRef="If_1">
           <If.Then>
             <Sequence sap:VirtualizedContainerService.HintSize="376,460" sap2010:WorkflowViewState.IdRef="Sequence_2">
               <sap:WorkflowViewStateService.ViewState>
@@ -207,7 +207,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Popup personal data appeared&quot;]" />
-              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click OK" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click OK" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
                 <ui:Click.CursorPosition>
                   <ui:CursorPosition Position="Center">
                     <ui:CursorPosition.OffsetX>
@@ -226,11 +226,11 @@
                   </ui:Target>
                 </ui:Click.Target>
               </ui:Click>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;OK button clicked&quot;]" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;OK button clicked&quot;]" />
             </Sequence>
           </If.Then>
         </If>
-        <ui:UiElementExists DisplayName="Check if &quot;Update links&quot; in the file appears" Exists="[UpdateLinksPopupAppeared]" sap:VirtualizedContainerService.HintSize="464,68" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+        <ui:UiElementExists DisplayName="Check if &quot;Update links&quot; in the file appears" Exists="[UpdateLinksPopupAppeared]" sap:VirtualizedContainerService.HintSize="484,68" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
           <ui:UiElementExists.Target>
             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3062d159-6952-4627-af90-5e0a38b841c6" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;&lt;wnd ctrlid='4001' aaname='La cartella di lavoro contiene collegamenti a una o più origini esterne che potrebbero non essere sicure.  Se i collegamenti sono considerati attendibili, aggiornarli per ottenere i dati più recenti. In caso contrario, continuare a usare i dati correnti.' /&gt;" WaitForReady="INTERACTIVE">
               <ui:Target.TimeoutMS>
@@ -239,16 +239,16 @@
             </ui:Target>
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links popup appeared" sap:VirtualizedContainerService.HintSize="464,640" sap2010:WorkflowViewState.IdRef="If_2">
+        <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links popup appeared" sap:VirtualizedContainerService.HintSize="484,640" sap2010:WorkflowViewState.IdRef="If_2">
           <If.Then>
-            <Sequence sap:VirtualizedContainerService.HintSize="336,492" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Sequence sap:VirtualizedContainerService.HintSize="376,460" sap2010:WorkflowViewState.IdRef="Sequence_8">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;update links popup appeared&quot;]" />
-              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Non aggiornare" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT">
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;update links popup appeared&quot;]" />
+              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Non aggiornare" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT">
                 <ui:Click.CursorPosition>
                   <ui:CursorPosition Position="Center">
                     <ui:CursorPosition.OffsetX>
@@ -267,7 +267,7 @@
                   </ui:Target>
                 </ui:Click.Target>
               </ui:Click>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Non aggiornare button clicked&quot;]" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Non aggiornare button clicked&quot;]" />
             </Sequence>
           </If.Then>
         </If>
@@ -285,7 +285,7 @@
         </ui:Target>
       </ui:UiElementExists.Target>
     </ui:UiElementExists>
-    <If Condition="[IsThereDocumentCacheMessage = True]" sap:VirtualizedContainerService.HintSize="579,245" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[IsThereDocumentCacheMessage = True]" sap:VirtualizedContainerService.HintSize="579,255" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
         <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click &quot;OK&quot;" sap:VirtualizedContainerService.HintSize="334,68" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT">
           <ui:Click.CursorPosition>
@@ -344,7 +344,7 @@
             </ui:Target>
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <Assign DisplayName="Assign timespan" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_5">
+        <Assign DisplayName="Assign timespan" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_5">
           <Assign.To>
             <OutArgument x:TypeArguments="x:TimeSpan">[ExcelTimePassed]</OutArgument>
           </Assign.To>
@@ -354,11 +354,9 @@
         </Assign>
       </Sequence>
     </While>
-    <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[timeoutClosingExcel &gt; ExcelTimePassed.TotalMilliseconds]" sap:VirtualizedContainerService.HintSize="539,160" sap2010:WorkflowViewState.IdRef="Switch`1_2">
-      <ui:LogMessage x:Key="True" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Macro excel file is closed&quot;]" />
-      <ui:LogMessage x:Key="False" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;The timeout is passed, but Excel is still open. Excel will be killed.&quot;]" />
+    <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[timeoutClosingExcel &gt; ExcelTimePassed.TotalMilliseconds]" sap:VirtualizedContainerService.HintSize="579,160" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+      <ui:LogMessage x:Key="True" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Macro excel file is closed&quot;]" />
+      <ui:LogMessage x:Key="False" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;The timeout is passed, but Excel is still open. Excel will be killed.&quot;]" />
     </Switch>
-    <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Excel" sap:VirtualizedContainerService.HintSize="539,22" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="EXCEL" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="539,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Excel is killed&quot;]" />
   </Sequence>
 </Activity>
