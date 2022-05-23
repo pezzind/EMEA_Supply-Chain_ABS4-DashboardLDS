@@ -1,11 +1,12 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="APITest" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_cronText" Type="InArgument(x:String)" />
+    <x:Property Name="in_timeoutTrigger" Type="InArgument(x:Int32)" />
   </x:Members>
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,1010</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1183,1110</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>APITest_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="30">
@@ -42,7 +43,7 @@
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference" Capacity="56">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="30">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -75,23 +76,32 @@
       <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="1168,945" sap2010:WorkflowViewState.IdRef="Sequence_4">
+  <Sequence sap:VirtualizedContainerService.HintSize="1168,1045" sap2010:WorkflowViewState.IdRef="Sequence_4">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="resp" />
       <Variable x:TypeArguments="x:String" Name="json" />
       <Variable x:TypeArguments="x:String" Name="goodAnswerTemplate" />
+      <Variable x:TypeArguments="x:Int32" Name="timeoutTrigger" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[timeoutTrigger]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[in_timeoutTrigger * 3600]</InArgument>
+      </Assign.Value>
+    </Assign>
     <Assign DisplayName="Create JSON payload" sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_6">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[json]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["{""Name"": ""DLDS-" + in_cronText + """,""InputArguments"": ""{}"",""Enabled"": true,""UseCalendar"": false,""StartProcessCronDetails"": ""{\""type\"":5,\""minutely\"":{},\""hourly\"":{},\""daily\"":{},\""weekly\"":{\""weekdays\"":[]},\""monthly\"":{\""weekdays\"":[]},\""advancedCronExpression\"":\""" + in_cronText + "\""}"",""StartProcessCron"": """ + in_cronText + """,""ExecutorRobots"": [{""Id"": 129}],""StopProcessExpression"": """",""ReleaseId"": 132,""ReleaseName"": ""ABS4-DashboardLDS"",""TimeZoneId"": ""W. Europe Standard Time"",""StartStrategy"": 1,""StopProcessDate"": null,""ExternalJobKey"": """",""JobPriority"": null,""RuntimeType"": ""NonProduction"",""MachineRobots"": [{""RobotId"": 129,""MachineId"": 25}],""ResumeOnSameContext"": false}"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["{""Name"": ""DLDS-" + in_cronText + """,""InputArguments"": ""{}"",""Enabled"": true,""UseCalendar"": false,""StartProcessCronDetails"": ""{\""type\"":5,\""minutely\"":{},\""hourly\"":{},\""daily\"":{},\""weekly\"":{\""weekdays\"":[]},\""monthly\"":{\""weekdays\"":[]},\""advancedCronExpression\"":\""" + in_cronText + "\""}"",""StartProcessCron"": """ + in_cronText + """,""ExecutorRobots"": [{""Id"": 129}],""StopProcessExpression"": """ + timeoutTrigger.ToString + """,""StopStrategy"":""Kill"",""ReleaseId"": 132,""ReleaseName"": ""ABS4-DashboardLDS"",""TimeZoneId"": ""W. Europe Standard Time"",""StartStrategy"": 1,""StopProcessDate"": null,""ExternalJobKey"": """",""JobPriority"": null,""RuntimeType"": ""NonProduction"",""MachineRobots"": [{""RobotId"": 129,""MachineId"": 25}],""ResumeOnSameContext"": false}"]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Template Good Answer" sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_7">

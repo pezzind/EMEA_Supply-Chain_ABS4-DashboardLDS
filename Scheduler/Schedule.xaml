@@ -2,11 +2,12 @@
   <x:Members>
     <x:Property Name="in_scheduleHours" Type="InArgument(scg:List(x:String))" />
     <x:Property Name="in_currentTime" Type="InArgument(s:DateTime)" />
+    <x:Property Name="in_configMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
   </x:Members>
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,1118</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1183,1078</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Schedule_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="26">
@@ -114,6 +115,9 @@
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_cronText">
                   <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="CronTime" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:Int32" x:Key="in_timeoutTrigger">
+                  <mva:VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="cint(in_configMap(&quot;abs4.dlds.orchTriggerTimeoutHours&quot;))" />
                 </InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
