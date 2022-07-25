@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Tax_Mail" this:Tax_Mail.in_mailContext="ok" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sns="clr-namespace:System.Net.Sockets;assembly=System" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Tax_Mail" this:Tax_Mail.in_mailContext="ok" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sns="clr-namespace:System.Net.Sockets;assembly=System" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_configMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_mailContext" Type="InArgument(x:String)" />
@@ -24,10 +24,10 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,827</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1183,3505</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Tax_Mail_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
-    <sco:Collection x:TypeArguments="x:String">
+    <scg:List x:TypeArguments="x:String" Capacity="63">
       <x:String>System.Activities</x:String>
       <x:String>System.Activities.Statements</x:String>
       <x:String>System.Activities.Expressions</x:String>
@@ -91,10 +91,10 @@
       <x:String>System.Net.Sockets</x:String>
       <x:String>System.ComponentModel</x:String>
       <x:String>UiPath.Mail</x:String>
-    </sco:Collection>
+    </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="40">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -135,17 +135,17 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
-    </sco:Collection>
+    </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="476,414" sap2010:WorkflowViewState.IdRef="Sequence_10">
+  <Sequence sap:VirtualizedContainerService.HintSize="925,3440" sap2010:WorkflowViewState.IdRef="Sequence_10">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="434,322" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="883,3348" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <TryCatch.Try>
-        <Sequence sap:VirtualizedContainerService.HintSize="618,1044" sap2010:WorkflowViewState.IdRef="Sequence_6">
+        <Sequence sap:VirtualizedContainerService.HintSize="845,3121" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:String" Name="mailServer" />
             <Variable x:TypeArguments="x:Int32" Name="mailPort" />
@@ -157,31 +157,32 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server" DisplayName="Get mail server" sap:VirtualizedContainerService.HintSize="576,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server" DisplayName="Get mail server" sap:VirtualizedContainerService.HintSize="803,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
             <ui:GetRobotAsset.Value>
               <OutArgument x:TypeArguments="x:String">[mailServer]</OutArgument>
             </ui:GetRobotAsset.Value>
           </ui:GetRobotAsset>
-          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server.port" DisplayName="Get mail port" sap:VirtualizedContainerService.HintSize="576,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="emea.mail.server.port" DisplayName="Get mail port" sap:VirtualizedContainerService.HintSize="803,137" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
             <ui:GetRobotAsset.Value>
               <OutArgument x:TypeArguments="x:Int32">[mailPort]</OutArgument>
             </ui:GetRobotAsset.Value>
           </ui:GetRobotAsset>
-          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="emea.mail.server.credentials" DisplayName="Get mail credentials" sap:VirtualizedContainerService.HintSize="576,79" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[mailPwd]" Username="[mailUser]" />
-          <TryCatch DisplayName="Try catch" sap:VirtualizedContainerService.HintSize="576,479" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="emea.mail.server.credentials" DisplayName="Get mail credentials" sap:VirtualizedContainerService.HintSize="803,79" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[mailPwd]" Username="[mailUser]" />
+          <TryCatch DisplayName="Try catch" sap:VirtualizedContainerService.HintSize="803,2556" sap2010:WorkflowViewState.IdRef="TryCatch_1">
             <TryCatch.Try>
-              <Sequence sap:VirtualizedContainerService.HintSize="538,252" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <Sequence sap:VirtualizedContainerService.HintSize="765,2329" sap2010:WorkflowViewState.IdRef="Sequence_4">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[in_mailContext.Contains(&quot;error&quot;)]" sap:VirtualizedContainerService.HintSize="496,160" sap2010:WorkflowViewState.IdRef="Switch`1_1">
-                  <Sequence x:Key="True" sap:VirtualizedContainerService.HintSize="376,927" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Switch x:TypeArguments="x:Boolean" DisplayName="Switch" Expression="[in_mailContext.Contains(&quot;error&quot;)]" sap:VirtualizedContainerService.HintSize="723,2237" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                  <Sequence x:Key="True" sap:VirtualizedContainerService.HintSize="376,1164" sap2010:WorkflowViewState.IdRef="Sequence_7">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="ToMail" />
                       <Variable x:TypeArguments="x:String" Name="SubjectMail" />
                       <Variable x:TypeArguments="x:String" Name="TextMail" />
+                      <Variable x:TypeArguments="x:String" Name="CCMail" />
                     </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -197,6 +198,15 @@
                       </Assign.Value>
                     </Assign>
                     <ui:LogMessage DisplayName="Log Address" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;To &quot; + ToMail]" />
+                    <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_11">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[CCMail]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.recipientsCC")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_13" Message="[&quot;CC: &quot; + CCMail]" />
                     <Assign DisplayName="Assign Mail Subject" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_6">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[SubjectMail]</OutArgument>
@@ -206,7 +216,7 @@
                       </Assign.Value>
                     </Assign>
                     <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
-                    <Assign DisplayName="Assign Mail Text" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_7">
+                    <Assign DisplayName="Assign Mail Text" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_7">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                       </Assign.To>
@@ -214,25 +224,26 @@
                         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.body") + vbCrLf + "An error has been generated " + in_exceptionMessage + " at " + in_exceptionSource]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Text: &quot; + TextMail]" />
-                    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" Body="[TextMail]" DisplayName="Send SMTP Mail Message - Failed" Email="[mailUser]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="314,145" sap2010:WorkflowViewState.IdRef="SendMail_1" IsBodyHtml="False" Password="[new System.Net.NetworkCredential(string.Empty, mailPwd).Password]" Port="[mailPort]" SecureConnection="StartTls" Server="[mailServer]" Subject="[SubjectMail]" To="[ToMail]">
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Text: &quot; + TextMail]" />
+                    <ui:SendMail Bcc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" Body="[TextMail]" Cc="[CCMail]" DisplayName="Send SMTP Mail Message - Failed" Email="[mailUser]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="334,148" sap2010:WorkflowViewState.IdRef="SendMail_1" IsBodyHtml="False" Password="[new System.Net.NetworkCredential(string.Empty, mailPwd).Password]" Port="[mailPort]" SecureConnection="StartTls" Server="[mailServer]" Subject="[SubjectMail]" To="[ToMail]">
                       <ui:SendMail.Files>
                         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
                       </ui:SendMail.Files>
                     </ui:SendMail>
                   </Sequence>
-                  <Sequence x:Key="False" sap:VirtualizedContainerService.HintSize="623,1764" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <Sequence x:Key="False" sap:VirtualizedContainerService.HintSize="683,2031" sap2010:WorkflowViewState.IdRef="Sequence_8">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="ToMail" />
                       <Variable x:TypeArguments="x:String" Name="SubjectMail" />
                       <Variable x:TypeArguments="x:String" Name="TextMail" />
+                      <Variable x:TypeArguments="x:String" Name="CCMail" />
                     </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign DisplayName="Assign To" sap:VirtualizedContainerService.HintSize="581,60" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign DisplayName="Assign To" sap:VirtualizedContainerService.HintSize="641,60" sap2010:WorkflowViewState.IdRef="Assign_1">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[ToMail]</OutArgument>
                       </Assign.To>
@@ -240,8 +251,17 @@
                         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.recipientsTo")]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log Address" sap:VirtualizedContainerService.HintSize="581,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;To: &quot; + ToMail]" />
-                    <Assign DisplayName="Assign Subject" sap:VirtualizedContainerService.HintSize="581,60" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <ui:LogMessage DisplayName="Log Address" sap:VirtualizedContainerService.HintSize="641,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;To: &quot; + ToMail]" />
+                    <Assign sap:VirtualizedContainerService.HintSize="641,60" sap2010:WorkflowViewState.IdRef="Assign_10">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[CCMail]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.recipientsCC")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="641,91" sap2010:WorkflowViewState.IdRef="LogMessage_12" Message="[&quot;CC: &quot; + CCMail]" />
+                    <Assign DisplayName="Assign Subject" sap:VirtualizedContainerService.HintSize="641,60" sap2010:WorkflowViewState.IdRef="Assign_2">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[SubjectMail]</OutArgument>
                       </Assign.To>
@@ -249,8 +269,8 @@
                         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.subject")]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="581,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
-                    <Assign DisplayName="Assign Text" sap:VirtualizedContainerService.HintSize="581,60" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="641,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
+                    <Assign DisplayName="Assign Text" sap:VirtualizedContainerService.HintSize="641,60" sap2010:WorkflowViewState.IdRef="Assign_3">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                       </Assign.To>
@@ -258,9 +278,9 @@
                         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.mail.body")]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <If Condition="[in_blankJobsList IsNot Nothing]" DisplayName="If BlankJobList has content" sap:VirtualizedContainerService.HintSize="581,239" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If Condition="[in_blankJobsList IsNot Nothing]" DisplayName="If BlankJobList has content" sap:VirtualizedContainerService.HintSize="641,249" sap2010:WorkflowViewState.IdRef="If_1">
                       <If.Then>
-                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="242,60" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_4">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                           </Assign.To>
@@ -270,12 +290,12 @@
                         </Assign>
                       </If.Then>
                       <If.Else>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;The blankJobsList is blank.&quot;]" />
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;The blankJobsList is blank.&quot;]" />
                       </If.Else>
                     </If>
-                    <If Condition="[in_TimeoutMacroList IsNot Nothing]" DisplayName="If BlankJobList has content" sap:VirtualizedContainerService.HintSize="581,239" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If Condition="[in_TimeoutMacroList IsNot Nothing]" DisplayName="If BlankJobList has content" sap:VirtualizedContainerService.HintSize="641,249" sap2010:WorkflowViewState.IdRef="If_2">
                       <If.Then>
-                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="242,60" sap2010:WorkflowViewState.IdRef="Assign_8">
+                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_8">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                           </Assign.To>
@@ -285,12 +305,12 @@
                         </Assign>
                       </If.Then>
                       <If.Else>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;The TimeoutMacroList is blank.&quot;]" />
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;The TimeoutMacroList is blank.&quot;]" />
                       </If.Else>
                     </If>
-                    <If Condition="[in_AlreadyExistMessageList isNot Nothing]" DisplayName="If AlreadyExistMessageList has content" sap:VirtualizedContainerService.HintSize="581,239" sap2010:WorkflowViewState.IdRef="If_3">
+                    <If Condition="[in_AlreadyExistMessageList isNot Nothing]" DisplayName="If AlreadyExistMessageList has content" sap:VirtualizedContainerService.HintSize="641,249" sap2010:WorkflowViewState.IdRef="If_3">
                       <If.Then>
-                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="242,60" sap2010:WorkflowViewState.IdRef="Assign_9">
+                        <Assign DisplayName="Assign strings to the text" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_9">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
                           </Assign.To>
@@ -300,11 +320,11 @@
                         </Assign>
                       </If.Then>
                       <If.Else>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;The AlreadyExistMessageList is blank.&quot;]" />
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;The AlreadyExistMessageList is blank.&quot;]" />
                       </If.Else>
                     </If>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="581,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Text: &quot; + TextMail]" />
-                    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" Body="[TextMail]" DisplayName="Send SMTP Mail Message - Success" Email="[mailUser]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="581,145" sap2010:WorkflowViewState.IdRef="SendMail_2" IsBodyHtml="False" Password="[new System.Net.NetworkCredential(string.Empty, mailPwd).Password]" Port="[mailPort]" SecureConnection="StartTls" Server="[mailServer]" Subject="[SubjectMail]" To="[ToMail]">
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="641,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Text: &quot; + TextMail]" />
+                    <ui:SendMail Bcc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" Body="[TextMail]" Cc="[CCMail]" DisplayName="Send SMTP Mail Message - Success" Email="[mailUser]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="641,148" sap2010:WorkflowViewState.IdRef="SendMail_2" IsBodyHtml="False" Password="[new System.Net.NetworkCredential(string.Empty, mailPwd).Password]" Port="[mailPort]" SecureConnection="StartTls" Server="[mailServer]" Subject="[SubjectMail]" To="[ToMail]">
                       <ui:SendMail.Files>
                         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
                       </ui:SendMail.Files>
@@ -314,7 +334,7 @@
               </Sequence>
             </TryCatch.Try>
             <TryCatch.Catches>
-              <Catch x:TypeArguments="sns:SocketException" sap:VirtualizedContainerService.HintSize="542,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+              <Catch x:TypeArguments="sns:SocketException" sap:VirtualizedContainerService.HintSize="769,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -340,10 +360,10 @@
         </Sequence>
       </TryCatch.Try>
       <TryCatch.Catches>
-        <Catch x:TypeArguments="ui:OrchestratorHttpException" sap:VirtualizedContainerService.HintSize="400,160" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+        <Catch x:TypeArguments="ui:OrchestratorHttpException" sap:VirtualizedContainerService.HintSize="849,21" sap2010:WorkflowViewState.IdRef="Catch`1_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>

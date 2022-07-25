@@ -5,7 +5,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1180,827</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1183,827</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>GetItalianTimeOS_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="44">
@@ -65,11 +65,16 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="GetItalianTimeOS" sap:VirtualizedContainerService.HintSize="304,343" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="s:TimeZoneInfo" Default="[TimeZoneInfo.FindSystemTimeZoneById(&quot;Central Europe Standard Time&quot;)]" Name="TimeZoneCET" />
+      <Variable x:TypeArguments="s:TimeZoneInfo" Name="TimeZoneCET">
+        <Variable.Default>
+          <mva:VisualBasicValue x:TypeArguments="s:TimeZoneInfo" ExpressionText="TimeZoneInfo.FindSystemTimeZoneById(&quot;W. Europe Standard Time&quot;)" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:String" Name="currentTimeRaw" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>

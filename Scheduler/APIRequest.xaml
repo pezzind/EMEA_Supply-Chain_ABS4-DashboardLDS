@@ -6,7 +6,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1183,1430</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1183,1110</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>APITest_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="30">
@@ -101,7 +101,7 @@
         <OutArgument x:TypeArguments="x:String">[json]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["{""Name"": ""DLDS-" + in_cronText + """,""InputArguments"": ""{}"",""Enabled"": true,""UseCalendar"": false,""StartProcessCronDetails"": ""{\""type\"":5,\""minutely\"":{},\""hourly\"":{},\""daily\"":{},\""weekly\"":{\""weekdays\"":[]},\""monthly\"":{\""weekdays\"":[]},\""advancedCronExpression\"":\""" + in_cronText + "\""}"",""StartProcessCron"": """ + in_cronText + """,""ExecutorRobots"": [],""StopProcessExpression"": """ + timeoutTrigger.ToString + """,""StopStrategy"":""Kill"",""ReleaseId"": 2372,""ReleaseName"": ""ABS4-DashboardLDS"",""TimeZoneId"": ""W. Europe Standard Time"",""StartStrategy"": 1,""StopProcessDate"": null,""ExternalJobKey"": """",""JobPriority"": null,""RuntimeType"": ""NonProduction"",""MachineRobots"": [{""RobotId"": 1782,""MachineId"": 3847}],""ResumeOnSameContext"": false}"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["{""Name"": ""DLDS-" + in_cronText + """,""InputArguments"": ""{}"",""Enabled"": true,""UseCalendar"": false,""StartProcessCronDetails"": ""{\""type\"":5,\""minutely\"":{},\""hourly\"":{},\""daily\"":{},\""weekly\"":{\""weekdays\"":[]},\""monthly\"":{\""weekdays\"":[]},\""advancedCronExpression\"":\""" + in_cronText + "\""}"",""StartProcessCron"": """ + in_cronText + """,""ExecutorRobots"": [],""StopProcessExpression"": """ + timeoutTrigger.ToString + """,""StopStrategy"":""Kill"",""ReleaseId"": 2372,""ReleaseName"": ""ABS4-DashboardLDS"",""TimeZoneId"": ""W. Europe Standard Time"",""StartStrategy"": 1,""StopProcessDate"": null,""ExternalJobKey"": """",""JobPriority"": null,""RuntimeType"": ""Unattended"",""MachineRobots"": [{""RobotId"": 1782,""MachineId"": 3847}],""ResumeOnSameContext"": false}"]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Template Good Answer" sap:VirtualizedContainerService.HintSize="1126,60" sap2010:WorkflowViewState.IdRef="Assign_7">
