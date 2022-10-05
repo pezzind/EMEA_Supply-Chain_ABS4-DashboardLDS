@@ -43,7 +43,7 @@
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference" Capacity="30">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="60">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -73,6 +73,7 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
       <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
@@ -109,7 +110,7 @@
         <OutArgument x:TypeArguments="x:String">[goodAnswerTemplate]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["""Enabled"":true,""Name"":""DLDS-" + in_cronText + """,""ReleaseId"":2372,""ReleaseKey"":""00000000-0000-0000-0000-000000000000"",""ReleaseName"":null,""PackageName"":null,""EnvironmentName"":null,"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["""Enabled"":true,""Name"":""DLDS-" + in_cronText + """,""ReleaseId"":2372,""ReleaseKey"":""3a31f721-a898-4281-acca-9b42fa70c317"",""ReleaseName"":""ABS4-DashboardLDS"",""PackageName"":""ABS4-DashboardLDS"",""EnvironmentName"":null,"]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="1126,22" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[resp]" />
