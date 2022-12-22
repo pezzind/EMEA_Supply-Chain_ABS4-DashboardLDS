@@ -4,19 +4,19 @@
   "main": "Main.xaml",
   "dependencies": {
     "ConvertDateTimeToSpecificTimezone.Activities": "1.0.0",
-    "UiPath": "21.10.34.30369",
-    "UiPath.Excel.Activities": "[2.11.4]",
-    "UiPath.Mail.Activities": "[1.12.3]",
-    "UiPath.MicrosoftOffice365.Activities": "[1.14.1]",
-    "UiPath.System.Activities": "[21.10.4]",
-    "UiPath.UIAutomation.Activities": "[21.10.5]",
-    "UiPath.WebAPI.Activities": "1.9.2"
+    "UiPath": "22.10.49.23",
+    "UiPath.Excel.Activities": "[2.16.0]",
+    "UiPath.Mail.Activities": "[1.18.2]",
+    "UiPath.MicrosoftOffice365.Activities": "[1.16.1-preview]",
+    "UiPath.System.Activities": "[22.10.4]",
+    "UiPath.UIAutomation.Activities": "[22.10.4]",
+    "UiPath.WebAPI.Activities": "1.13.3"
   },
   "webServices": [],
   "entitiesStores": [],
   "schemaVersion": "4.0",
   "studioVersion": "21.4.4.0",
-  "projectVersion": "2.4.1",
+  "projectVersion": "2.4.3",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
