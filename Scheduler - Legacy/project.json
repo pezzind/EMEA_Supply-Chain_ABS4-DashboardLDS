@@ -1,19 +1,20 @@
 {
-  "name": "demo send mail",
+  "name": "RobotScheduler",
   "description": "Blank Process",
-  "main": "Send_Mail.xaml",
+  "main": "Main.xaml",
   "dependencies": {
-    "UiPath.Excel.Activities": "[2.12.3]",
-    "UiPath.Mail.Activities": "[1.15.2]",
+    "UiPath.Excel.Activities": "[2.11.4]",
+    "UiPath.Mail.Activities": "[1.12.3]",
     "UiPath.MicrosoftOffice365.Activities": "[1.14.1]",
-    "UiPath.System.Activities": "[22.4.1]",
-    "UiPath.UIAutomation.Activities": "[22.4.5]"
+    "UiPath.System.Activities": "[21.10.4]",
+    "UiPath.UIAutomation.Activities": "[21.10.5]",
+    "UiPath.WebAPI.Activities": "[1.9.2]"
   },
   "webServices": [],
   "entitiesStores": [],
   "schemaVersion": "4.0",
-  "studioVersion": "22.4.3.0",
-  "projectVersion": "1.0.0",
+  "studioVersion": "21.4.4.0",
+  "projectVersion": "2.3.3",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -28,7 +29,7 @@
     "executionType": "Workflow",
     "readyForPiP": false,
     "startsInPiP": false,
-    "mustRestoreAllDependencies": true
+    "mustRestoreAllDependencies": false
   },
   "designOptions": {
     "projectProfile": "Developement",
@@ -46,8 +47,8 @@
   "expressionLanguage": "VisualBasic",
   "entryPoints": [
     {
-      "filePath": "Send_Mail.xaml",
-      "uniqueId": "5582658d-8ef1-4631-80ed-d573f7220c88",
+      "filePath": "Main.xaml",
+      "uniqueId": "ec4ef757-1b23-4bb9-8eda-9645e71f200e",
       "input": [],
       "output": []
     }
