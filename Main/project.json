@@ -1,5 +1,5 @@
 {
-  "name": "ABS4-DashboardLDS",
+  "name": "ABS4-DashboardLDS_Windows",
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
@@ -7,7 +7,7 @@
     "UiPath": "22.10.49.23",
     "UiPath.Excel.Activities": "[2.16.0]",
     "UiPath.Mail.Activities": "[1.18.2]",
-    "UiPath.MicrosoftOffice365.Activities": "[1.16.1-preview]",
+    "UiPath.MicrosoftOffice365.Activities": "[2.0.1]",
     "UiPath.System.Activities": "[22.10.4]",
     "UiPath.UIAutomation.Activities": "[22.10.4]",
     "UiPath.WebAPI.Activities": "1.13.3"
@@ -16,7 +16,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.0",
   "studioVersion": "21.4.4.0",
-  "projectVersion": "2.4.4",
+  "projectVersion": "3.0.0",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -31,7 +31,8 @@
     "executionType": "Workflow",
     "readyForPiP": false,
     "startsInPiP": false,
-    "mustRestoreAllDependencies": false
+    "mustRestoreAllDependencies": false,
+    "pipType": "ChildSession"
   },
   "designOptions": {
     "projectProfile": "Developement",
@@ -62,5 +63,5 @@
   "isTemplate": false,
   "templateProjectData": {},
   "publishData": {},
-  "targetFramework": "Legacy"
+  "targetFramework": "Windows"
 }
