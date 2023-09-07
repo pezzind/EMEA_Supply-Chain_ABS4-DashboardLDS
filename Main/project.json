@@ -3,7 +3,6 @@
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
-    "ConvertDateTimeToSpecificTimezone.Activities": "1.0.0",
     "UiPath": "22.10.49.23",
     "UiPath.Excel.Activities": "[2.16.0]",
     "UiPath.Mail.Activities": "[1.18.2]",
@@ -24,6 +23,7 @@
     "isAttended": false,
     "requiresUserInteraction": true,
     "supportsPersistence": false,
+    "workflowSerialization": "DataContract",
     "excludedLoggedData": [
       "Private:*",
       "*password*"
