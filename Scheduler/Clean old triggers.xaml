@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Clean_old_triggers" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1178,4943" sap2010:WorkflowViewState.IdRef="Clean_old_triggers_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mg="clr-namespace:Microsoft.Graph;assembly=Microsoft.Graph" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uma="clr-namespace:UiPath.MicrosoftOffice365.Activities;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Clean_old_triggers" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1178,4209" sap2010:WorkflowViewState.IdRef="Clean_old_triggers_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mg="clr-namespace:Microsoft.Graph;assembly=Microsoft.Graph" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uma="clr-namespace:UiPath.MicrosoftOffice365.Activities;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <scg:List x:TypeArguments="x:String" Capacity="74">
       <x:String>Microsoft.VisualBasic</x:String>
@@ -104,16 +104,12 @@
       <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="cleanOldTriggers" sap:VirtualizedContainerService.HintSize="776,4878" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="cleanOldTriggers" sap:VirtualizedContainerService.HintSize="776,4144" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="json" />
       <Variable x:TypeArguments="njl:JObject" Name="data" />
       <Variable x:TypeArguments="x:String" Name="answer" />
-      <Variable x:TypeArguments="x:Int32" Name="count">
-        <Variable.Default>
-          <Literal x:TypeArguments="x:Int32" Value="1" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="count" />
       <Variable x:TypeArguments="x:Boolean" Name="correctAnswer" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -121,26 +117,26 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:InterruptibleWhile DisplayName="While" sap:VirtualizedContainerService.HintSize="714,4767" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+    <ui:InterruptibleWhile Condition="[count &lt;= 3 And correctAnswer = False]" DisplayName="While" sap:VirtualizedContainerService.HintSize="714,2517" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="680,4631" sap2010:WorkflowViewState.IdRef="Sequence_18">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="680,2381" sap2010:WorkflowViewState.IdRef="Sequence_18">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:OrchestratorHttpRequest JSONPayload="{x:Null}" ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="638,39" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_1" Method="GET" RelativeEndpoint="odata/ProcessSchedules?$top=10&amp;$orderby=Name%20asc" Result="[json]" />
+          <ui:OrchestratorHttpRequest JSONPayload="{x:Null}" ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="638,39" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_5" Method="GET" RelativeEndpoint="odata/ProcessSchedules?$top=10&amp;$orderby=Name%20asc" Result="[json]" />
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="638,141" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[json]" />
           <ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="638,90" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_10" JsonObject="[data]" JsonString="[json]" />
-          <If Condition="[data(&quot;value&quot;) IsNot Nothing]" sap:VirtualizedContainerService.HintSize="638,1905" sap2010:WorkflowViewState.IdRef="If_4">
+          <If Condition="[data(&quot;value&quot;) IsNot Nothing]" sap:VirtualizedContainerService.HintSize="638,1903" sap2010:WorkflowViewState.IdRef="If_4">
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="604,1553" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <Sequence sap:VirtualizedContainerService.HintSize="604,1552" sap2010:WorkflowViewState.IdRef="Sequence_19">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign DisplayName="Set correctAnswer value" sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign DisplayName="Set correctAnswer value" sap:VirtualizedContainerService.HintSize="562,81" sap2010:WorkflowViewState.IdRef="Assign_3">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Boolean">[correctAnswer]</OutArgument>
                   </Assign.To>
@@ -213,13 +209,13 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence sap:VirtualizedContainerService.HintSize="476,170" sap2010:WorkflowViewState.IdRef="Sequence_20">
+              <Sequence sap:VirtualizedContainerService.HintSize="476,169" sap2010:WorkflowViewState.IdRef="Sequence_20">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_2">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Int32">[count]</OutArgument>
                   </Assign.To>
@@ -230,93 +226,67 @@
               </Sequence>
             </If.Else>
           </If>
-          <If Condition="[count &gt; 4]" sap:VirtualizedContainerService.HintSize="638,2208" sap2010:WorkflowViewState.IdRef="If_5">
-            <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="572,2026" sap2010:WorkflowViewState.IdRef="Sequence_22">
-                <Sequence.Variables>
-                  <Variable x:TypeArguments="s:String[]" Name="ToMail" />
-                  <Variable x:TypeArguments="x:String" Name="SubjectMail" />
-                  <Variable x:TypeArguments="x:String" Name="TextMail" />
-                  <Variable x:TypeArguments="x:String" Name="emailAddress" />
-                  <Variable x:TypeArguments="x:String" Name="outlookTenant" />
-                  <Variable x:TypeArguments="x:String" Name="outlookApplicationID" />
-                  <Variable x:TypeArguments="ss:SecureString" Name="outlookScretKey" />
-                </Sequence.Variables>
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <Assign DisplayName="Assign Mail Addressee" sap:VirtualizedContainerService.HintSize="530,82" sap2010:WorkflowViewState.IdRef="Assign_4">
-                  <Assign.To>
-                    <OutArgument x:TypeArguments="s:String[]">[ToMail]</OutArgument>
-                  </Assign.To>
-                  <Assign.Value>
-                    <InArgument x:TypeArguments="s:String[]">[in_configMap("abs4.dlds.xc.mail.recipientsTo").Split(";"c)]</InArgument>
-                  </Assign.Value>
-                </Assign>
-                <ui:LogMessage DisplayName="Log Address" sap:VirtualizedContainerService.HintSize="530,141" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;To &quot; + in_configMap(&quot;abs4.dlds.xc.mail.recipientsTo&quot;)]" />
-                <Assign DisplayName="Assign Mail Subject" sap:VirtualizedContainerService.HintSize="530,82" sap2010:WorkflowViewState.IdRef="Assign_5">
-                  <Assign.To>
-                    <OutArgument x:TypeArguments="x:String">[SubjectMail]</OutArgument>
-                  </Assign.To>
-                  <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.subject")]</InArgument>
-                  </Assign.Value>
-                </Assign>
-                <ui:LogMessage DisplayName="Log Subject" sap:VirtualizedContainerService.HintSize="530,141" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Subject: &quot; + SubjectMail]" />
-                <Assign DisplayName="Assign Mail Text" sap:VirtualizedContainerService.HintSize="530,82" sap2010:WorkflowViewState.IdRef="Assign_6">
-                  <Assign.To>
-                    <OutArgument x:TypeArguments="x:String">[TextMail]</OutArgument>
-                  </Assign.To>
-                  <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.xc.mail.body") + "&lt;br&gt;" + "An error has been generated " + in_exceptionMessage + " at " + in_exceptionSource]</InArgument>
-                  </Assign.Value>
-                </Assign>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="530,141" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Text: &quot; + TextMail]" />
-                <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="office365.mail.account" DisplayName="Get sender e-mail address" sap:VirtualizedContainerService.HintSize="530,138" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
-                  <ui:GetRobotAsset.Value>
-                    <OutArgument x:TypeArguments="x:String">[emailAddress]</OutArgument>
-                  </ui:GetRobotAsset.Value>
-                </ui:GetRobotAsset>
-                <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="office365.tenant" DisplayName="Get email tenant" sap:VirtualizedContainerService.HintSize="530,138" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
-                  <ui:GetRobotAsset.Value>
-                    <OutArgument x:TypeArguments="x:String">[outlookTenant]</OutArgument>
-                  </ui:GetRobotAsset.Value>
-                </ui:GetRobotAsset>
-                <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="office365.mail.credentials" DisplayName="Get Application ID and Secret Key" sap:VirtualizedContainerService.HintSize="530,80" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[outlookScretKey]" Username="[outlookApplicationID]" />
-                <uma:Office365ApplicationScope ApplicationSecret="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ContinueOnError="{x:Null}" Password="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" ApplicationId="[outlookApplicationID]" AuthenticationType="ApplicationIdAndSecret" DisplayName="Microsoft Office 365 Scope" Environment="Global" sap:VirtualizedContainerService.HintSize="530,553" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_1" OAuthApplication="Custom" SecureApplicationSecret="[outlookScretKey]" Services="Mail" Tenant="[outlookTenant]">
-                  <uma:Office365ApplicationScope.Body>
-                    <ActivityAction x:TypeArguments="mg:GraphServiceClient">
-                      <ActivityAction.Argument>
-                        <DelegateInArgument x:TypeArguments="mg:GraphServiceClient" Name="ParentScope" />
-                      </ActivityAction.Argument>
-                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="496,466" sap2010:WorkflowViewState.IdRef="Sequence_23">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <umam:SendMail AttachmentsCollection="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ReplyTo="{x:Null}" Account="[emailAddress]" Body="[TextMail]" DisplayName="Send Mail" From="[emailAddress]" sap:VirtualizedContainerService.HintSize="434,355" sap2010:WorkflowViewState.IdRef="SendMail_1" Importance="Normal" IsBodyHTML="True" IsDraft="False" Subject="[SubjectMail]" To="[ToMail]">
-                          <umam:SendMail.Attachments>
-                            <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
-                          </umam:SendMail.Attachments>
-                        </umam:SendMail>
-                      </Sequence>
-                    </ActivityAction>
-                  </uma:Office365ApplicationScope.Body>
-                </uma:Office365ApplicationScope>
-              </Sequence>
-            </If.Then>
-            <If.Else>
-              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_24" />
-            </If.Else>
-          </If>
         </Sequence>
       </ui:InterruptibleWhile.Body>
-      <ui:InterruptibleWhile.Condition>
-        <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="count &lt;= 3 And correctAnswer = False" />
-      </ui:InterruptibleWhile.Condition>
     </ui:InterruptibleWhile>
+    <If Condition="[count &gt; 3]" sap:VirtualizedContainerService.HintSize="714,1476" sap2010:WorkflowViewState.IdRef="If_6">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="572,1294" sap2010:WorkflowViewState.IdRef="Sequence_26">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="emailAddress" />
+            <Variable x:TypeArguments="x:String" Name="outlookTenant" />
+            <Variable x:TypeArguments="x:String" Name="outlookApplicationID" />
+            <Variable x:TypeArguments="ss:SecureString" Name="outlookScretKey" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="office365.mail.account" DisplayName="Get sender e-mail address" sap:VirtualizedContainerService.HintSize="530,138" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+            <ui:GetRobotAsset.Value>
+              <OutArgument x:TypeArguments="x:String">[emailAddress]</OutArgument>
+            </ui:GetRobotAsset.Value>
+          </ui:GetRobotAsset>
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="office365.tenant" DisplayName="Get email tenant" sap:VirtualizedContainerService.HintSize="530,138" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
+            <ui:GetRobotAsset.Value>
+              <OutArgument x:TypeArguments="x:String">[outlookTenant]</OutArgument>
+            </ui:GetRobotAsset.Value>
+          </ui:GetRobotAsset>
+          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="office365.mail.credentials" DisplayName="Get Application ID and Secret Key" sap:VirtualizedContainerService.HintSize="530,80" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2" Password="[outlookScretKey]" Username="[outlookApplicationID]" />
+          <uma:Office365ApplicationScope ApplicationSecret="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ContinueOnError="{x:Null}" Password="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" ApplicationId="[outlookApplicationID]" AuthenticationType="ApplicationIdAndSecret" DisplayName="Microsoft Office 365 Scope" Environment="Global" sap:VirtualizedContainerService.HintSize="530,549" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_2" OAuthApplication="Custom" SecureApplicationSecret="[outlookScretKey]" Services="Mail" Tenant="[outlookTenant]">
+            <uma:Office365ApplicationScope.Body>
+              <ActivityAction x:TypeArguments="mg:GraphServiceClient">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="mg:GraphServiceClient" Name="ParentScope" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="496,462" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <umam:SendMail AttachmentsCollection="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ReplyTo="{x:Null}" Account="[emailAddress]" Body="[&quot;During trigger removal process, when we rquested the list of the assets now on Orchestrator, we got an unexpected answer.&lt;br&gt;&lt;br&gt;The response that we got is:&lt;br&gt;&lt;br&gt;&quot; + json + &quot;&lt;br&gt;&lt;br&gt;Thanks.&quot;]" DisplayName="Send Mail" From="[emailAddress]" sap:VirtualizedContainerService.HintSize="434,351" sap2010:WorkflowViewState.IdRef="SendMail_2" Importance="Normal" IsBodyHTML="True" IsDraft="False" Subject="Orchestrator API gave an unexpected error - DashboardLDS Scheduler" To="[{&quot;helpdesk-rpa@abstract.it&quot;}]">
+                    <umam:SendMail.Attachments>
+                      <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                    </umam:SendMail.Attachments>
+                  </umam:SendMail>
+                </Sequence>
+              </ActivityAction>
+            </uma:Office365ApplicationScope.Body>
+          </uma:Office365ApplicationScope>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="530,141" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;Alert e-mail sent&quot;]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_28">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
   </Sequence>
 </Activity>
