@@ -1,5 +1,6 @@
 {
   "name": "ABS4_DLDS-RobotScheduler",
+  "projectId": "6440f6d9-a04b-456a-9749-88766027a886",
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
@@ -44,7 +45,8 @@
       "ignoredFiles": []
     },
     "fileInfoCollection": [],
-    "modernBehavior": false
+    "modernBehavior": false,
+    "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
   "entryPoints": [

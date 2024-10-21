@@ -1,5 +1,6 @@
 {
   "name": "ABS4-DashboardLDS",
+  "projectId": "193c0937-1d5d-4114-bffb-bbf2d7dd1b3c",
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
@@ -45,7 +46,8 @@
       "ignoredFiles": []
     },
     "fileInfoCollection": [],
-    "modernBehavior": false
+    "modernBehavior": false,
+    "saveToCloud": false
   },
   "arguments": {
     "input": [],
