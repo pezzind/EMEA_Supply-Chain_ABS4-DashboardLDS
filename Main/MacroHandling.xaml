@@ -49,10 +49,11 @@
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference" Capacity="60">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="120">
       <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -102,13 +103,24 @@
       <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="MacroHandling" sap:VirtualizedContainerService.HintSize="940,21256" sap2010:WorkflowViewState.IdRef="Sequence_3">
+  <Sequence DisplayName="MacroHandling" sap:VirtualizedContainerService.HintSize="1224,20402" sap2010:WorkflowViewState.IdRef="Sequence_3">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="excelCompletePath" />
       <Variable x:TypeArguments="sd:DataTable" Name="macroDT" />
-      <Variable x:TypeArguments="x:String" Name="MacroNameExcelFile" />
+      <Variable x:TypeArguments="x:String" Name="excelFileNameNoExtension" />
       <Variable x:TypeArguments="x:String" Name="excelSheet" />
       <Variable x:TypeArguments="x:Boolean" Name="excelDirectoryExist" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))" Name="MacroDictionary" />
@@ -116,13 +128,14 @@
       <Variable x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))" Name="timeoutMacroDictionary" />
       <Variable x:TypeArguments="x:Boolean" Name="success" />
       <Variable x:TypeArguments="x:Boolean" Name="AlreadyExistMessage" />
+      <Variable x:TypeArguments="x:String" Name="excelFileNameWithExtension" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Get Excel File Path" sap:VirtualizedContainerService.HintSize="878,82" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Get Excel File Path" sap:VirtualizedContainerService.HintSize="878,114" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[excelCompletePath]</OutArgument>
       </Assign.To>
@@ -130,7 +143,7 @@
         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.excelDirectory")]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Get excel sheet" sap:VirtualizedContainerService.HintSize="878,82" sap2010:WorkflowViewState.IdRef="Assign_9">
+    <Assign DisplayName="Get excel sheet" sap:VirtualizedContainerService.HintSize="878,114" sap2010:WorkflowViewState.IdRef="Assign_9">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[excelSheet]</OutArgument>
       </Assign.To>
@@ -138,10 +151,10 @@
         <InArgument x:TypeArguments="x:String">[in_configMap("abs4.dlds.macroExcelSheet")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[excelDirectoryExist]" sap:VirtualizedContainerService.HintSize="878,90" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[excelCompletePath]" PathType="File" />
-    <If Condition="[excelDirectoryExist]" DisplayName="If the excel path exist" sap:VirtualizedContainerService.HintSize="878,262" sap2010:WorkflowViewState.IdRef="If_6">
+    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[excelDirectoryExist]" sap:VirtualizedContainerService.HintSize="878,122" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[excelCompletePath]" PathType="File" />
+    <If Condition="[excelDirectoryExist]" DisplayName="If the excel path exist" sap:VirtualizedContainerService.HintSize="878,371" sap2010:WorkflowViewState.IdRef="If_6">
       <If.Then>
-        <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_46">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_46">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -150,11 +163,11 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Throw DisplayName="Throw an error" Exception="[New ApplicationException(&quot;Sorry, we're not able to find the excel workbook where we can get the list of all the macros to execute (&quot; + excelCompletePath + &quot;). Please check and try again.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_2" />
+        <Throw DisplayName="Throw an error" Exception="[New ApplicationException(&quot;Sorry, we're not able to find the excel workbook where we can get the list of all the macros to execute (&quot; + excelCompletePath + &quot;). Please check and try again.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_2" />
       </If.Else>
     </If>
-    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[macroDT]" DisplayName="Get Excel file" sap:VirtualizedContainerService.HintSize="878,88" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[excelSheet]" WorkbookPath="[excelCompletePath]" />
-    <Assign DisplayName="Initialize MacroDictionary" sap:VirtualizedContainerService.HintSize="878,82" sap2010:WorkflowViewState.IdRef="Assign_10">
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[macroDT]" DisplayName="Get Excel file" sap:VirtualizedContainerService.HintSize="878,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[excelSheet]" WorkbookPath="[excelCompletePath]" />
+    <Assign DisplayName="Initialize MacroDictionary" sap:VirtualizedContainerService.HintSize="878,114" sap2010:WorkflowViewState.IdRef="Assign_10">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))">[MacroDictionary]</OutArgument>
       </Assign.To>
@@ -162,7 +175,7 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))">[New Dictionary(of String, List(of String))]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Initialize TimeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="878,82" sap2010:WorkflowViewState.IdRef="Assign_14">
+    <Assign DisplayName="Initialize TimeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="878,114" sap2010:WorkflowViewState.IdRef="Assign_14">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))">[TimeoutMacroDictionary]</OutArgument>
       </Assign.To>
@@ -170,13 +183,13 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, scg:List(x:String))">[New Dictionary(of String, List(of String))]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[macroDT]" DisplayName="For Each Row in macroDT" sap:VirtualizedContainerService.HintSize="878,2246" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[macroDT]" DisplayName="For Each Row in macroDT" sap:VirtualizedContainerService.HintSize="878,2171" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence sap:VirtualizedContainerService.HintSize="572,2129" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence sap:VirtualizedContainerService.HintSize="544,2022" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="macroName" />
               <Variable x:TypeArguments="x:String" Name="timeoutMacro" />
@@ -187,17 +200,17 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="510,92" sap2010:WorkflowViewState.IdRef="LogMessage_21" Message="[&quot;Checking if &quot; + row(&quot;Percorso&quot;).ToString + row(&quot;macro&quot;).ToString + &quot; is planned to be executed now.&quot;]" />
-            <If Condition="[in_runAll = True]" sap:VirtualizedContainerService.HintSize="510,484" sap2010:WorkflowViewState.IdRef="If_21">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="510,124" sap2010:WorkflowViewState.IdRef="LogMessage_21" Message="[&quot;Checking if &quot; + row(&quot;Percorso&quot;).ToString + row(&quot;macro&quot;).ToString + &quot; is planned to be executed now.&quot;]" />
+            <If Condition="[in_runAll = True]" sap:VirtualizedContainerService.HintSize="510,663" sap2010:WorkflowViewState.IdRef="If_21">
               <If.Then>
-                <Sequence sap:VirtualizedContainerService.HintSize="476,302" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,289" sap2010:WorkflowViewState.IdRef="Sequence_27">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,92" sap2010:WorkflowViewState.IdRef="LogMessage_22" Message="[&quot;abs4.dlds.runAll is true, so we're executing it without checking the time.&quot;]" />
-                  <Assign DisplayName="Let this item to run" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_25">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,124" sap2010:WorkflowViewState.IdRef="LogMessage_22" Message="[&quot;abs4.dlds.runAll is true, so we're executing it without checking the time.&quot;]" />
+                  <Assign DisplayName="Let this item to run" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_25">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Boolean">[runNow]</OutArgument>
                     </Assign.To>
@@ -208,7 +221,7 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence sap:VirtualizedContainerService.HintSize="376,204" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="376,204" sap2010:WorkflowViewState.IdRef="Sequence_28">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -293,9 +306,9 @@
                 <InArgument x:TypeArguments="x:String">[row("Tempo massimo di esecuzione").ToString]</InArgument>
               </Assign.Value>
             </Assign>
-            <If Condition="[TimeoutMacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the timeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="510,262" sap2010:WorkflowViewState.IdRef="If_10">
+            <If Condition="[TimeoutMacroDictionary.ContainsKey(FileMacroDirectory)]" DisplayName="If the macro file Path is already in the timeoutMacroDictionary" sap:VirtualizedContainerService.HintSize="510,332" sap2010:WorkflowViewState.IdRef="If_10">
               <If.Then>
-                <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_49">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -314,18 +327,18 @@
                 </Assign>
               </If.Else>
             </If>
-            <AddToCollection x:TypeArguments="x:String" Collection="[TimeoutMacroDictionary(FileMacroDirectory)]" DisplayName="Add timeout time to List" sap:VirtualizedContainerService.HintSize="510,25" sap2010:WorkflowViewState.IdRef="AddToCollection`1_2" Item="[timeoutMacro]" />
+            <AddToCollection x:TypeArguments="x:String" Collection="[TimeoutMacroDictionary(FileMacroDirectory)]" DisplayName="Add timeout time to List" sap:VirtualizedContainerService.HintSize="510,48" sap2010:WorkflowViewState.IdRef="AddToCollection`1_2" Item="[timeoutMacro]" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" CurrentIndex="{x:Null}" DisplayName="For Each macro File in MacroDictionary" sap:VirtualizedContainerService.HintSize="878,17167" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[MacroDictionary]">
+    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" CurrentIndex="{x:Null}" DisplayName="For Each macro File in MacroDictionary" sap:VirtualizedContainerService.HintSize="878,16535" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[MacroDictionary]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" Name="item" />
           </ActivityAction.Argument>
-          <Sequence sap:VirtualizedContainerService.HintSize="842,17041" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <Sequence sap:VirtualizedContainerService.HintSize="814,16377" sap2010:WorkflowViewState.IdRef="Sequence_8">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Boolean" Name="FileExist" />
               <Variable x:TypeArguments="x:Boolean" Name="NoLinkUpdatePossible" />
@@ -334,32 +347,42 @@
               <Variable x:TypeArguments="scg:List(x:String)" Name="currentTimeoutMacroList" />
               <Variable x:TypeArguments="x:Boolean" Name="DoNotSave" />
               <Variable x:TypeArguments="x:Boolean" Name="excelIsOpen" />
-              <Variable x:TypeArguments="x:Int32" Default="1" Name="excelAttempts" />
+              <Variable x:TypeArguments="x:Int32" Name="excelAttempts">
+                <Variable.Default>
+                  <Literal x:TypeArguments="x:Int32" Value="1" />
+                </Variable.Default>
+              </Variable>
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="780,92" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Working on macro file &quot; + item.Key]" />
-            <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[FileExist]" sap:VirtualizedContainerService.HintSize="780,90" sap2010:WorkflowViewState.IdRef="PathExists_2" Path="[item.Key]" PathType="File" />
-            <If Condition="[FileExist = False]" DisplayName="If  file doesn't exist" sap:VirtualizedContainerService.HintSize="780,427" sap2010:WorkflowViewState.IdRef="If_8">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="780,124" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Working on macro file &quot; + item.Key]" />
+            <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[FileExist]" sap:VirtualizedContainerService.HintSize="780,122" sap2010:WorkflowViewState.IdRef="PathExists_2" Path="[item.Key]" PathType="File" />
+            <If Condition="[FileExist = False]" DisplayName="If  file doesn't exist" sap:VirtualizedContainerService.HintSize="780,491" sap2010:WorkflowViewState.IdRef="If_8">
               <If.Then>
-                <Sequence sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,232" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[item.Key + &quot; doesn't exist&quot;]" />
-                  <ui:Continue sap:VirtualizedContainerService.HintSize="334,25" sap2010:WorkflowViewState.IdRef="Continue_1" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[item.Key + &quot; doesn't exist&quot;]" />
+                  <ui:Continue sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Continue_1" />
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_50" />
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
               </If.Else>
             </If>
-            <Assign DisplayName="Assign the list of macros to execute in this file" sap:VirtualizedContainerService.HintSize="780,82" sap2010:WorkflowViewState.IdRef="Assign_16">
+            <Assign DisplayName="Assign the list of macros to execute in this file" sap:VirtualizedContainerService.HintSize="780,114" sap2010:WorkflowViewState.IdRef="Assign_16">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:List(x:String)">[currentMacroList]</OutArgument>
               </Assign.To>
@@ -367,15 +390,23 @@
                 <InArgument x:TypeArguments="scg:List(x:String)">[MacroDictionary(item.Key)]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign DisplayName="Get the expected excel window name" sap:VirtualizedContainerService.HintSize="780,82" sap2010:WorkflowViewState.IdRef="Assign_23">
+            <Assign DisplayName="Get excel file name" sap:VirtualizedContainerService.HintSize="780,114" sap2010:WorkflowViewState.IdRef="Assign_30">
               <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[MacroNameExcelFile]</OutArgument>
+                <OutArgument x:TypeArguments="x:String">[excelFIleNameWithExtension]</OutArgument>
               </Assign.To>
               <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[item.Key.ToString.Split("\"c).Last.Split("."c)(0)]</InArgument>
+                <InArgument x:TypeArguments="x:String">[item.Key.ToString.Split("\"c).Last]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign DisplayName="Assign the list of timeout for macros in this file" sap:VirtualizedContainerService.HintSize="780,82" sap2010:WorkflowViewState.IdRef="Assign_17">
+            <Assign DisplayName="Get the expected excel window name" sap:VirtualizedContainerService.HintSize="780,114" sap2010:WorkflowViewState.IdRef="Assign_23">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[excelFIleNameNoExtension]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[excelFileNameWithExtension.Split("."c)(0)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign the list of timeout for macros in this file" sap:VirtualizedContainerService.HintSize="780,114" sap2010:WorkflowViewState.IdRef="Assign_17">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:List(x:String)">[currentTimeoutMacroList]</OutArgument>
               </Assign.To>
@@ -383,9 +414,9 @@
                 <InArgument x:TypeArguments="scg:List(x:String)">[timeoutMacroDictionary(item.Key)]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[excelAttempts &lt;= cint(in_configMap(&quot;abs4.dlds.maxExcelAttempts&quot;)) And excelIsOpen = False]" DisplayName="While" sap:VirtualizedContainerService.HintSize="780,7501" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[excelAttempts &lt;= cint(in_configMap(&quot;abs4.dlds.maxExcelAttempts&quot;)) And excelIsOpen = False]" DisplayName="While" sap:VirtualizedContainerService.HintSize="780,6910" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
               <ui:InterruptibleWhile.Body>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="626,7335" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="590,6712" sap2010:WorkflowViewState.IdRef="Sequence_30">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="toolbarAppeared" />
                   </Sequence.Variables>
@@ -394,13 +425,13 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="564,92" sap2010:WorkflowViewState.IdRef="LogMessage_26" Message="[&quot;Opening Excel attempt number &quot; + excelAttempts.ToString]" />
-                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke OpenExcel workflow" sap:VirtualizedContainerService.HintSize="564,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="OpenExcel.xaml">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="556,124" sap2010:WorkflowViewState.IdRef="LogMessage_26" Message="[&quot;Opening Excel attempt number &quot; + excelAttempts.ToString]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke OpenExcel workflow" sap:VirtualizedContainerService.HintSize="556,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="OpenExcel.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <InArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" x:Key="item">[item]</InArgument>
                     </ui:InvokeWorkflowFile.Arguments>
                   </ui:InvokeWorkflowFile>
-                  <ui:UiElementExists DisplayName="Toolbar exist" Exists="[toolbarAppeared]" sap:VirtualizedContainerService.HintSize="564,107" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
+                  <ui:UiElementExists DisplayName="Toolbar exist" Exists="[toolbarAppeared]" sap:VirtualizedContainerService.HintSize="556,139" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
                     <ui:UiElementExists.Target>
                       <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1c3c1508-eda7-403e-b713-38a47da97b5d" InformativeScreenshot="594d148fa43233bd36914cf8c338cd84" Selector="&lt;wnd app='excel.exe' cls='XLMAIN' title='*Excel' /&gt;&lt;uia cls='MsoCommandBar' helpText='Barra degli strumenti Ribbon' /&gt;&lt;uia cls='NetUInetpane' name='Ribbon' /&gt;" TimeoutMS="[cint(in_configMap(&quot;abs4.dlds.timeoutOpenExcel&quot;))]">
                         <ui:Target.WaitForReady>
@@ -409,10 +440,10 @@
                       </ui:Target>
                     </ui:UiElementExists.Target>
                   </ui:UiElementExists>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="564,92" sap2010:WorkflowViewState.IdRef="LogMessage_45" Message="[&quot;Checked if toolbar exists&quot;]" />
-                  <If Condition="[toolbarAppeared]" sap:VirtualizedContainerService.HintSize="564,3203" sap2010:WorkflowViewState.IdRef="If_24">
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="556,124" sap2010:WorkflowViewState.IdRef="LogMessage_45" Message="[&quot;Checked if toolbar exists&quot;]" />
+                  <If Condition="[toolbarAppeared]" sap:VirtualizedContainerService.HintSize="556,2987" sap2010:WorkflowViewState.IdRef="If_24">
                     <If.Then>
-                      <Sequence sap:VirtualizedContainerService.HintSize="452,1878" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,1747" sap2010:WorkflowViewState.IdRef="Sequence_38">
                         <Sequence.Variables>
                           <Variable x:TypeArguments="x:Boolean" Name="scopriButton" />
                         </Sequence.Variables>
@@ -421,8 +452,8 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="410,92" sap2010:WorkflowViewState.IdRef="LogMessage_46" Message="[&quot;We have a toolbar&quot;]" />
-                        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Visualizza'" sap:VirtualizedContainerService.HintSize="410,107" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT">
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="LogMessage_46" Message="[&quot;We have a toolbar&quot;]" />
+                        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Visualizza'" sap:VirtualizedContainerService.HintSize="450,139" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT">
                           <ui:Click.CursorPosition>
                             <ui:CursorPosition Position="Center">
                               <ui:CursorPosition.OffsetX>
@@ -444,8 +475,8 @@
                             </ui:Target>
                           </ui:Click.Target>
                         </ui:Click>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="410,92" sap2010:WorkflowViewState.IdRef="LogMessage_47" Message="[&quot;&quot;&quot;Visualizza&quot;&quot; clicked&quot;]" />
-                        <ui:UiElementExists DisplayName="Check if Scopri is clickable" Exists="[scopriButton]" sap:VirtualizedContainerService.HintSize="410,107" sap2010:WorkflowViewState.IdRef="UiElementExists_6">
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="LogMessage_47" Message="[&quot;&quot;&quot;Visualizza&quot;&quot; clicked&quot;]" />
+                        <ui:UiElementExists DisplayName="Check if Scopri is clickable" Exists="[scopriButton]" sap:VirtualizedContainerService.HintSize="450,139" sap2010:WorkflowViewState.IdRef="UiElementExists_6">
                           <ui:UiElementExists.Target>
                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="97fa0dd5-bc56-404d-85ee-ca68e0efac10" InformativeScreenshot="067bd1f4f3565dab2af3f8eb2ac6aa7d" Selector="&lt;wnd app='excel.exe' cls='XLMAIN' title='Excel' /&gt;&lt;uia cls='MsoCommandBar' helpText='Barra degli strumenti Ribbon' /&gt;&lt;uia cls='NetUIOrderedGroup' name='Visualizza' /&gt;&lt;uia cls='NetUIChunk' name='Finestra' /&gt;&lt;uia cls='NetUIRibbonButton' name='Scopri...' /&gt;" TimeoutMS="1000">
                               <ui:Target.WaitForReady>
@@ -454,17 +485,17 @@
                             </ui:Target>
                           </ui:UiElementExists.Target>
                         </ui:UiElementExists>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="410,92" sap2010:WorkflowViewState.IdRef="LogMessage_48" Message="[&quot;Checked if &quot;&quot;Scopri&quot;&quot; button exists&quot;]" />
-                        <If Condition="[scopriButton]" sap:VirtualizedContainerService.HintSize="410,1100" sap2010:WorkflowViewState.IdRef="If_25">
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="LogMessage_48" Message="[&quot;Checked if &quot;&quot;Scopri&quot;&quot; button exists&quot;]" />
+                        <If Condition="[scopriButton]" sap:VirtualizedContainerService.HintSize="450,1037" sap2010:WorkflowViewState.IdRef="If_25">
                           <If.Then>
-                            <Sequence sap:VirtualizedContainerService.HintSize="376,738" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,701" sap2010:WorkflowViewState.IdRef="Sequence_40">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_39" Message="[&quot;the document is hidden&quot;]" />
-                              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Pulsante  Scopri...'" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT">
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_39" Message="[&quot;the document is hidden&quot;]" />
+                              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Pulsante  Scopri...'" sap:VirtualizedContainerService.HintSize="382,139" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT">
                                 <ui:Click.CursorPosition>
                                   <ui:CursorPosition Position="Center">
                                     <ui:CursorPosition.OffsetX>
@@ -486,8 +517,8 @@
                                   </ui:Target>
                                 </ui:Click.Target>
                               </ui:Click>
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_40" Message="[&quot;Scopri button clicked&quot;]" />
-                              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'push button  OK'" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="Click_8" KeyModifiers="None" MouseButton="BTN_LEFT">
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_40" Message="[&quot;Scopri button clicked&quot;]" />
+                              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'push button  OK'" sap:VirtualizedContainerService.HintSize="382,139" sap2010:WorkflowViewState.IdRef="Click_8" KeyModifiers="None" MouseButton="BTN_LEFT">
                                 <ui:Click.CursorPosition>
                                   <ui:CursorPosition Position="Center">
                                     <ui:CursorPosition.OffsetX>
@@ -509,24 +540,24 @@
                                   </ui:Target>
                                 </ui:Click.Target>
                               </ui:Click>
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_41" Message="[&quot;OK button clicked&quot;]" />
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_41" Message="[&quot;OK button clicked&quot;]" />
                             </Sequence>
                           </If.Then>
                           <If.Else>
-                            <Sequence sap:VirtualizedContainerService.HintSize="376,180" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Sequence_41">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_49" Message="[&quot;Document is not hidden.&quot;]" />
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_49" Message="[&quot;Document is not hidden.&quot;]" />
                             </Sequence>
                           </If.Else>
                         </If>
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence sap:VirtualizedContainerService.HintSize="530,1143" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="488,1070" sap2010:WorkflowViewState.IdRef="Sequence_43">
                         <Sequence.Variables>
                           <Variable x:TypeArguments="x:Boolean" Name="oleErrorAppeared" />
                         </Sequence.Variables>
@@ -535,21 +566,21 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="LogMessage_54" Message="[&quot;Excel is still closed.&quot;]" />
-                        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,604" sap2010:WorkflowViewState.IdRef="TryCatch_7">
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="454,124" sap2010:WorkflowViewState.IdRef="LogMessage_54" Message="[&quot;Excel is still closed.&quot;]" />
+                        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="454,600" sap2010:WorkflowViewState.IdRef="TryCatch_7">
                           <TryCatch.Try>
-                            <Sequence sap:VirtualizedContainerService.HintSize="450,376" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                            <Sequence sap:VirtualizedContainerService.HintSize="416,340" sap2010:WorkflowViewState.IdRef="Sequence_64">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Excel" sap:VirtualizedContainerService.HintSize="388,133" sap2010:WorkflowViewState.IdRef="KillProcess_7" ProcessName="EXCEL" />
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_55" Message="[&quot;Excel was killed&quot;]" />
+                              <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Excel" sap:VirtualizedContainerService.HintSize="382,165" sap2010:WorkflowViewState.IdRef="KillProcess_7" ProcessName="EXCEL" />
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_55" Message="[&quot;Excel was killed&quot;]" />
                             </Sequence>
                           </TryCatch.Try>
                           <TryCatch.Catches>
-                            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="454,21" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+                            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="420,22" sap2010:WorkflowViewState.IdRef="Catch`1_7">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -565,7 +596,7 @@
                             </Catch>
                           </TryCatch.Catches>
                         </TryCatch>
-                        <Assign sap:VirtualizedContainerService.HintSize="488,82" sap2010:WorkflowViewState.IdRef="Assign_29">
+                        <Assign sap:VirtualizedContainerService.HintSize="454,114" sap2010:WorkflowViewState.IdRef="Assign_29">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:Int32">[excelAttempts]</OutArgument>
                           </Assign.To>
@@ -573,12 +604,12 @@
                             <InArgument x:TypeArguments="x:Int32">[excelAttempts + 1]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="LogMessage_57" Message="[&quot;excel attempts variable updated. Now it's: &quot; + excelAttempts.ToString + &quot;. Skipping...&quot;]" />
-                        <ui:Continue DisplayName="Skip" sap:VirtualizedContainerService.HintSize="488,25" sap2010:WorkflowViewState.IdRef="Continue_4" />
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="454,124" sap2010:WorkflowViewState.IdRef="LogMessage_57" Message="[&quot;excel attempts variable updated. Now it's: &quot; + excelAttempts.ToString + &quot;. Skipping...&quot;]" />
+                        <ui:Continue DisplayName="Skip" sap:VirtualizedContainerService.HintSize="454,48" sap2010:WorkflowViewState.IdRef="Continue_4" />
                       </Sequence>
                     </If.Else>
                   </If>
-                  <Sequence sap:VirtualizedContainerService.HintSize="564,1878" sap2010:WorkflowViewState.IdRef="Sequence_63">
+                  <Sequence sap:VirtualizedContainerService.HintSize="556,1726" sap2010:WorkflowViewState.IdRef="Sequence_63">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:Boolean" Name="oleErrorAppeared" />
                     </Sequence.Variables>
@@ -587,8 +618,8 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="410,90" sap2010:WorkflowViewState.IdRef="Delay_1" />
-                    <ui:UiElementExists DisplayName="OLE action error exists (VB Popup)" Exists="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="410,87" sap2010:WorkflowViewState.IdRef="UiElementExists_9">
+                    <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="450,122" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                    <ui:UiElementExists DisplayName="OLE action error exists (VB Popup)" Exists="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="450,119" sap2010:WorkflowViewState.IdRef="UiElementExists_9">
                       <ui:UiElementExists.Target>
                         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f094c0db-9c01-405a-a14f-f8419f05e72c" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;&lt;wnd ctrlid='65535' title='Attendere. Un&amp;apos;altra applicazione sta completando un&amp;apos;azione OLE.' /&gt;">
                           <ui:Target.TimeoutMS>
@@ -600,26 +631,26 @@
                         </ui:Target>
                       </ui:UiElementExists.Target>
                     </ui:UiElementExists>
-                    <If Condition="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="410,669" sap2010:WorkflowViewState.IdRef="If_28">
+                    <If Condition="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="450,639" sap2010:WorkflowViewState.IdRef="If_28">
                       <If.Then>
-                        <Sequence sap:VirtualizedContainerService.HintSize="376,180" sap2010:WorkflowViewState.IdRef="Sequence_65">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Sequence_65">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_58" Message="[&quot;OLE Error VB appeared&quot;]" />
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_58" Message="[&quot;OLE Error VB appeared&quot;]" />
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence sap:VirtualizedContainerService.HintSize="376,307" sap2010:WorkflowViewState.IdRef="Sequence_66">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,294" sap2010:WorkflowViewState.IdRef="Sequence_66">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_59" Message="[&quot;OLE Error VB not appeared. Checking for Excel native&quot;]" />
-                          <ui:UiElementExists DisplayName="OLE action error exists (Excel Popup)" Exists="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="UiElementExists_10">
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_59" Message="[&quot;OLE Error VB not appeared. Checking for Excel native&quot;]" />
+                          <ui:UiElementExists DisplayName="OLE action error exists (Excel Popup)" Exists="[oleErrorAppeared]" sap:VirtualizedContainerService.HintSize="382,110" sap2010:WorkflowViewState.IdRef="UiElementExists_10">
                             <ui:UiElementExists.Target>
                               <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f094c0db-9c01-405a-a14f-f8419f05e72c" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;&lt;wnd ctrlid='4001' title='Attendere. Un&amp;apos;altra applicazione sta completando un&amp;apos;azione OLE.' /&gt;">
                                 <ui:Target.TimeoutMS>
@@ -634,16 +665,16 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <If Condition="[oleErrorAppeared]" DisplayName="If OLE appeared" sap:VirtualizedContainerService.HintSize="410,801" sap2010:WorkflowViewState.IdRef="If_29">
+                    <If Condition="[oleErrorAppeared]" DisplayName="If OLE appeared" sap:VirtualizedContainerService.HintSize="450,754" sap2010:WorkflowViewState.IdRef="If_29">
                       <If.Then>
-                        <Sequence sap:VirtualizedContainerService.HintSize="376,439" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,418" sap2010:WorkflowViewState.IdRef="Sequence_67">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_60" Message="[&quot;OLE error appeared.&quot;]" />
-                          <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Click OK" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="Click_10" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_60" Message="[&quot;OLE error appeared.&quot;]" />
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Click OK" sap:VirtualizedContainerService.HintSize="382,119" sap2010:WorkflowViewState.IdRef="Click_10" KeyModifiers="None" MouseButton="BTN_LEFT">
                             <ui:Click.CursorPosition>
                               <ui:CursorPosition Position="Center">
                                 <ui:CursorPosition.OffsetX>
@@ -665,43 +696,43 @@
                               </ui:Target>
                             </ui:Click.Target>
                           </ui:Click>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_61" Message="[&quot;OK button clicked&quot;]" />
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_61" Message="[&quot;OK button clicked&quot;]" />
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence sap:VirtualizedContainerService.HintSize="376,180" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Sequence_68">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_62" Message="[&quot;OLE Message not appeared&quot;]" />
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_62" Message="[&quot;OLE Message not appeared&quot;]" />
                         </Sequence>
                       </If.Else>
                     </If>
                   </Sequence>
-                  <ui:UiElementExists DisplayName="Excel is open?" Exists="[excelIsOpen]" sap:VirtualizedContainerService.HintSize="564,107" sap2010:WorkflowViewState.IdRef="UiElementExists_4">
+                  <ui:UiElementExists DisplayName="Excel is open?" Exists="[excelIsOpen]" sap:VirtualizedContainerService.HintSize="556,139" sap2010:WorkflowViewState.IdRef="UiElementExists_4">
                     <ui:UiElementExists.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3c23ecd5-e177-44aa-9d8e-19084daf2c5f" InformativeScreenshot="2c213cb5dde093bc51a7e7567e87bd90" Selector="&lt;wnd app='excel.exe' cls='XLMAIN' title='* - Excel' /&gt;&lt;uia automationid='*.xlsm' cls='ExcelGrid' name='*' /&gt;" TimeoutMS="30000">
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3c23ecd5-e177-44aa-9d8e-19084daf2c5f" InformativeScreenshot="2c213cb5dde093bc51a7e7567e87bd90" Selector="[string.Format(&quot;&lt;wnd app='excel.exe' cls='XLMAIN' title='* - Excel' /&gt;&lt;uia automationid='{0}' cls='ExcelGrid' name='{1}' /&gt;&quot;, excelFileNameWithExtension, excelFileNameNoExtension)]" TimeoutMS="30000">
                         <ui:Target.WaitForReady>
                           <InArgument x:TypeArguments="ui:WaitForReady" />
                         </ui:Target.WaitForReady>
                       </ui:Target>
                     </ui:UiElementExists.Target>
                   </ui:UiElementExists>
-                  <If Condition="[excelIsOpen]" DisplayName="If excel is open" sap:VirtualizedContainerService.HintSize="564,1352" sap2010:WorkflowViewState.IdRef="If_22">
+                  <If Condition="[excelIsOpen]" DisplayName="If excel is open" sap:VirtualizedContainerService.HintSize="556,1268" sap2010:WorkflowViewState.IdRef="If_22">
                     <If.Then>
                       <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_27" Message="[&quot;Excel is now open.&quot;]" />
                     </If.Then>
                     <If.Else>
-                      <Sequence sap:VirtualizedContainerService.HintSize="530,1078" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,993" sap2010:WorkflowViewState.IdRef="Sequence_45">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="LogMessage_36" Message="[&quot;Excel is still closed.&quot;]" />
-                        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,604" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="488,124" sap2010:WorkflowViewState.IdRef="LogMessage_36" Message="[&quot;Excel is still closed.&quot;]" />
+                        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,635" sap2010:WorkflowViewState.IdRef="TryCatch_5">
                           <TryCatch.Try>
                             <Sequence sap:VirtualizedContainerService.HintSize="450,376" sap2010:WorkflowViewState.IdRef="Sequence_44">
                               <sap:WorkflowViewStateService.ViewState>
@@ -1089,7 +1120,7 @@
                                   </If>
                                   <AddToCollection x:TypeArguments="x:String" Collection="[out_tooLongMacroList]" DisplayName="Add To tooLongMacro list" sap:VirtualizedContainerService.HintSize="510,25" sap2010:WorkflowViewState.IdRef="AddToCollection`1_3" Item="[item.Key + &quot; - &quot; + element]" />
                                   <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Excel" sap:VirtualizedContainerService.HintSize="510,133" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="EXCEL" />
-                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="510,92" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Macro took more time than expected. It exceeded the timeout of &quot; + currentTimeoutMacroList(indexMacro) + &quot; minutes. Macro name '&quot; + MacroNameExcelFile + &quot;' is added to the TooLongList and Excel is killed.&quot;]" />
+                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="510,92" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Macro took more time than expected. It exceeded the timeout of &quot; + currentTimeoutMacroList(indexMacro) + &quot; minutes. Macro name '&quot; + excelFIleNameNoExtension + &quot;' is added to the TooLongList and Excel is killed.&quot;]" />
                                   <ui:Break sap:VirtualizedContainerService.HintSize="510,25" sap2010:WorkflowViewState.IdRef="Break_1" />
                                 </Sequence>
                               </If.Else>
@@ -1125,7 +1156,7 @@
                     <If.Then>
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke CloseExcel File" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="CloseExcel.xaml">
                         <ui:InvokeWorkflowFile.Arguments>
-                          <InArgument x:TypeArguments="x:String" x:Key="in_NameFile">[MacroNameExcelFile]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_NameFile">[excelFIleNameNoExtension]</InArgument>
                           <InArgument x:TypeArguments="x:Boolean" x:Key="in_DoNotSave">[DoNotSave]</InArgument>
                         </ui:InvokeWorkflowFile.Arguments>
                       </ui:InvokeWorkflowFile>
