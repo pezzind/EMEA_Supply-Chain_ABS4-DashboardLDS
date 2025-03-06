@@ -41,6 +41,7 @@
       <x:String>UiPath.Core.Activities.Orchestrator</x:String>
       <x:String>UiPath.Web</x:String>
       <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -87,9 +88,16 @@
       <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="865,1400" sap2010:WorkflowViewState.IdRef="Sequence_4">
+  <Sequence sap:VirtualizedContainerService.HintSize="1226,1425" sap2010:WorkflowViewState.IdRef="Sequence_4">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="resp" />
       <Variable x:TypeArguments="x:String" Name="json" />
@@ -101,7 +109,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign sap:VirtualizedContainerService.HintSize="803,61" sap2010:WorkflowViewState.IdRef="Assign_8">
+    <Assign sap:VirtualizedContainerService.HintSize="518,114" sap2010:WorkflowViewState.IdRef="Assign_8">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[timeoutTrigger]</OutArgument>
       </Assign.To>
@@ -109,7 +117,7 @@
         <InArgument x:TypeArguments="x:Int32">[in_timeoutTrigger * 3600]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Create JSON payload" sap:VirtualizedContainerService.HintSize="803,61" sap2010:WorkflowViewState.IdRef="Assign_6">
+    <Assign DisplayName="Create JSON payload" sap:VirtualizedContainerService.HintSize="518,114" sap2010:WorkflowViewState.IdRef="Assign_6">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[json]</OutArgument>
       </Assign.To>
@@ -117,52 +125,52 @@
         <InArgument x:TypeArguments="x:String">["{""Name"": ""DLDS-" + in_cronText + """,""InputArguments"": ""{}"",""Enabled"": true,""UseCalendar"": false,""StartProcessCronDetails"": ""{\""type\"":5,\""minutely\"":{},\""hourly\"":{},\""daily\"":{},\""weekly\"":{\""weekdays\"":[]},\""monthly\"":{\""weekdays\"":[]},\""advancedCronExpression\"":\""" + in_cronText + "\""}"",""StartProcessCron"": """ + in_cronText + """,""ExecutorRobots"": [],""StopProcessExpression"": """ + timeoutTrigger.ToString + """,""StopStrategy"":""Kill"",""ReleaseId"": 2372,""ReleaseName"": ""ABS4-DashboardLDS"",""TimeZoneId"": ""W. Europe Standard Time"",""StartStrategy"": 1,""StopProcessDate"": null,""ExternalJobKey"": """",""JobPriority"": null,""RuntimeType"": ""Unattended"",""MachineRobots"": [{""RobotId"": 1782,""MachineId"": 39844, SessionId: 731266}],""ResumeOnSameContext"": false}"]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Template Good Answer" sap:VirtualizedContainerService.HintSize="803,61" sap2010:WorkflowViewState.IdRef="Assign_7">
+    <Assign DisplayName="Template Good Answer" sap:VirtualizedContainerService.HintSize="518,114" sap2010:WorkflowViewState.IdRef="Assign_7">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[goodAnswerTemplate]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["""Enabled"":true,""Name"":""DLDS-" + in_cronText + """,""ReleaseId"":2372,""ReleaseKey"":""3a31f721-a898-4281-acca-9b42fa70c317"",""ReleaseName"":""ABS4-DashboardLDS"",""PackageName"":""ABS4-DashboardLDS"",""EnvironmentName"":null,"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["""Enabled"":true,""Name"":""DLDS-" + in_cronText + """,""ReleaseId"":2372,""ReleaseKey"":""3a31f721-a898-4281-acca-9b42fa70c317"",""ReleaseName"":""ABS4-DashboardLDS"",""EntryPointPath"":null,""PackageName"":""ABS4-DashboardLDS"",""EnvironmentName"":null,"]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="803,66" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[resp]" />
-    <If Condition="[resp.Contains(goodAnswerTemplate)]" DisplayName="If we receive the answer that confirm the correct creation of the trigger" sap:VirtualizedContainerService.HintSize="803,880" sap2010:WorkflowViewState.IdRef="If_1">
+    <ui:OrchestratorHttpRequest ResponseHeaders="{x:Null}" StatusCode="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Orchestrator HTTP Request" sap:VirtualizedContainerService.HintSize="518,57" sap2010:WorkflowViewState.IdRef="OrchestratorHttpRequest_2" JSONPayload="[json]" Method="POST" RelativeEndpoint="odata/ProcessSchedules" Result="[resp]" />
+    <If Condition="[resp.Contains(goodAnswerTemplate)]" DisplayName="If we receive the answer that confirm the correct creation of the trigger" sap:VirtualizedContainerService.HintSize="518,1003" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="400,252" sap2010:WorkflowViewState.IdRef="Sequence_6">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,224" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;DLDS-&quot; + in_cronText + &quot; scheduled successfully&quot;]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,164" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;DLDS-&quot; + in_cronText + &quot; scheduled successfully&quot;]" />
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="725,452" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,618" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[resp.Contains(&quot;Trigger will not run based on the current schedule.&quot;)]" DisplayName="If we get an error that says that the timestamp is already passed" sap:VirtualizedContainerService.HintSize="663,341" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[resp.Contains(&quot;Trigger will not run based on the current schedule.&quot;)]" DisplayName="If we get an error that says that the timestamp is already passed" sap:VirtualizedContainerService.HintSize="450,558" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="376,183" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,224" sap2010:WorkflowViewState.IdRef="Sequence_8">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The time indicated is passed. It's not possible to schedule for the past.&quot;]" />
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,164" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The time indicated is passed. It's not possible to schedule for the past.&quot;]" />
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,173" sap2010:WorkflowViewState.IdRef="Sequence_9">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Throw DisplayName="Throw the error" Exception="[New ApplicationException(&quot;Something went wrong. Error details: &quot; + resp)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                <Throw DisplayName="Throw the error" Exception="[New ApplicationException(&quot;Something went wrong. Error details: &quot; + resp)]" sap:VirtualizedContainerService.HintSize="382,113" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Else>
           </If>
