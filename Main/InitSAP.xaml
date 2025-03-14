@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_ConfigMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
   </x:Members>
@@ -48,6 +48,9 @@
       <x:String>UiPath.UIAutomationNext.Enums</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -61,6 +64,7 @@
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
       <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.Core</AssemblyReference>
       <AssemblyReference>System.Data</AssemblyReference>
       <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
@@ -68,6 +72,7 @@
       <AssemblyReference>System.Linq</AssemblyReference>
       <AssemblyReference>System.Management.Automation</AssemblyReference>
       <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.Private.CoreLib</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
       <AssemblyReference>System.ServiceModel</AssemblyReference>
@@ -83,6 +88,7 @@
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
@@ -91,10 +97,25 @@
       <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
-      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Description: Open and initialize application as needed.&#xA;&#xA;Pre Condition: Applications closed&#xA;Post Condtion: Applications opened" DisplayName="Initialization Sequence" sap:VirtualizedContainerService.HintSize="546,3910" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Description: Open and initialize application as needed.&#xA;&#xA;Pre Condition: Applications closed&#xA;Post Condtion: Applications opened" DisplayName="Initialization Sequence" sap:VirtualizedContainerService.HintSize="1226,9073" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="SAPUser" />
       <Variable x:TypeArguments="ss:SecureString" Name="SAPPwd" />
@@ -104,6 +125,7 @@
       <Variable x:TypeArguments="x:Boolean" Name="StillOnLoginPage" />
       <Variable x:TypeArguments="x:Boolean" Name="nextPageAppear" />
       <Variable x:TypeArguments="x:Boolean" Name="loginPageAppeared" />
+      <Variable x:TypeArguments="x:Boolean" Name="copyrightExist" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -111,7 +133,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Get excel directory" sap:VirtualizedContainerService.HintSize="484,82" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Get excel directory" sap:VirtualizedContainerService.HintSize="988,114" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="ui:GenericValue">[excelDirectory]</OutArgument>
       </Assign.To>
@@ -119,7 +141,7 @@
         <InArgument x:TypeArguments="ui:GenericValue">[in_configMap("abs4.dlds.excelDirectory")]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Get excel sheet" sap:VirtualizedContainerService.HintSize="484,82" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Get excel sheet" sap:VirtualizedContainerService.HintSize="988,114" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="ui:GenericValue">[excelSheet]</OutArgument>
       </Assign.To>
@@ -127,10 +149,10 @@
         <InArgument x:TypeArguments="ui:GenericValue">[in_configMap("abs4.dlds.jobExcelSheet")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[excelDirectoryExist]" sap:VirtualizedContainerService.HintSize="484,90" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[excelDirectory]" PathType="File" />
-    <If Condition="[excelDirectoryExist]" DisplayName="If path exist" sap:VirtualizedContainerService.HintSize="484,262" sap2010:WorkflowViewState.IdRef="If_1">
+    <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[excelDirectoryExist]" sap:VirtualizedContainerService.HintSize="988,122" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[excelDirectory]" PathType="File" />
+    <If Condition="[excelDirectoryExist]" DisplayName="If path exist" sap:VirtualizedContainerService.HintSize="988,371" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_23">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_23">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -139,14 +161,14 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Throw Exception="[New ApplicationException(&quot;Sorry, we're not able to find the excel workbook where we can get the list of the jobs to execute (&quot; + excelDirectory + &quot;). Please check and try again.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        <Throw Exception="[New ApplicationException(&quot;Sorry, we're not able to find the excel workbook where we can get the list of the jobs to execute (&quot; + excelDirectory + &quot;). Please check and try again.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;input excel file for this run is &quot; + excelDirectory]" />
-    <ui:LogMessage DisplayName="Log App Initialization message" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Opening SAP...&quot;]" />
-    <ucas:Logon Window="{x:Null}" ConnectionName="[in_configMap(&quot;abs4.dlds.sapgui.system&quot;)]" DelayBetweenRetries="10000" DisplayName="SAP Logon" sap:VirtualizedContainerService.HintSize="484,138" sap2010:WorkflowViewState.IdRef="Logon_1" Retries="50" SAPLogonPath="[in_ConfigMap(&quot;abs4.dlds.sapgui.path&quot;)]" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="LogMessage_16" Message="[&quot;SAP opened&quot;]" />
-    <ui:UiElementExists DisplayName="Check if login page appeared" Exists="[loginPageAppeared]" sap:VirtualizedContainerService.HintSize="484,107" sap2010:WorkflowViewState.IdRef="UiElementExists_4">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="988,124" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;input excel file for this run is &quot; + excelDirectory]" />
+    <ui:LogMessage DisplayName="Log App Initialization message" sap:VirtualizedContainerService.HintSize="988,124" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Opening SAP...&quot;]" />
+    <ucas:Logon Window="{x:Null}" ConnectionName="[in_configMap(&quot;abs4.dlds.sapgui.system&quot;)]" DelayBetweenRetries="10000" DisplayName="SAP Logon" sap:VirtualizedContainerService.HintSize="988,170" sap2010:WorkflowViewState.IdRef="Logon_1" Retries="50" SAPLogonPath="[in_ConfigMap(&quot;abs4.dlds.sapgui.path&quot;)]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="988,124" sap2010:WorkflowViewState.IdRef="LogMessage_16" Message="[&quot;SAP opened&quot;]" />
+    <ui:UiElementExists DisplayName="Check if login page appeared" Exists="[loginPageAppeared]" sap:VirtualizedContainerService.HintSize="988,139" sap2010:WorkflowViewState.IdRef="UiElementExists_4">
       <ui:UiElementExists.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5c8fff2e-382c-4795-93e4-8efe8cd043f4" InformativeScreenshot="bc1750abf6b0d78b4c50aafea1bd6ef5" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='usr/txtRSYST-BNAME' /&gt;" TimeoutMS="300000">
           <ui:Target.WaitForReady>
@@ -155,19 +177,19 @@
         </ui:Target>
       </ui:UiElementExists.Target>
     </ui:UiElementExists>
-    <If Condition="[loginPageAppeared]" sap:VirtualizedContainerService.HintSize="484,362" sap2010:WorkflowViewState.IdRef="If_7">
+    <If Condition="[loginPageAppeared]" sap:VirtualizedContainerService.HintSize="988,1562" sap2010:WorkflowViewState.IdRef="If_7">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="376,180" sap2010:WorkflowViewState.IdRef="Sequence_18">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Sequence_18">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_14" Message="[&quot;login page appeared&quot;]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_14" Message="[&quot;login page appeared&quot;]" />
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="839,918" sap2010:WorkflowViewState.IdRef="Sequence_19">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,1217" sap2010:WorkflowViewState.IdRef="Sequence_19">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:Boolean" Name="errorAppears" />
           </Sequence.Variables>
@@ -176,8 +198,8 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="797,91" sap2010:WorkflowViewState.IdRef="LogMessage_15" Message="[&quot;login page not appeared&quot;]" />
-          <ui:UiElementExists DisplayName="Check if error appears" Exists="[errorAppears]" sap:VirtualizedContainerService.HintSize="797,106" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="LogMessage_15" Message="[&quot;login page not appeared&quot;]" />
+          <ui:UiElementExists DisplayName="Check if error appears" Exists="[errorAppears]" sap:VirtualizedContainerService.HintSize="450,139" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
             <ui:UiElementExists.Target>
               <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e3722322-ad3d-4d69-8d9a-9d5a85a91538" InformativeScreenshot="ce71845c65c5cd7945936ffa73230113" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP GUI for Windows 770' /&gt;">
                 <ui:Target.TimeoutMS>
@@ -189,9 +211,9 @@
               </ui:Target>
             </ui:UiElementExists.Target>
           </ui:UiElementExists>
-          <If Condition="[errorAppears]" sap:VirtualizedContainerService.HintSize="797,549" sap2010:WorkflowViewState.IdRef="If_8">
+          <If Condition="[errorAppears]" sap:VirtualizedContainerService.HintSize="450,894" sap2010:WorkflowViewState.IdRef="If_8">
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="376,391" sap2010:WorkflowViewState.IdRef="Sequence_21">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,436" sap2010:WorkflowViewState.IdRef="Sequence_21">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="SAPErrorText" />
                 </Sequence.Variables>
@@ -200,8 +222,8 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_17" Message="[&quot;An error appeared&quot;]" />
-                <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'Static'" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="GetValue_2">
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_17" Message="[&quot;An error appeared&quot;]" />
+                <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'Static'" sap:VirtualizedContainerService.HintSize="382,139" sap2010:WorkflowViewState.IdRef="GetValue_2">
                   <ui:GetValue.Target>
                     <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="dc7510e4-49e0-4090-a6e3-205dab6c205b" InformativeScreenshot="7023b6fd99f7f2245af9725169730679" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP GUI for Windows 770' /&gt;&lt;wnd ctrlid='65535' title='*' /&gt;">
                       <ui:Target.TimeoutMS>
@@ -216,27 +238,27 @@
                     <OutArgument x:TypeArguments="x:String">[SAPerrorText]</OutArgument>
                   </ui:GetValue.Value>
                 </ui:GetValue>
-                <Throw Exception="[New ApplicationException(&quot;SAP error: &quot; + SAPErrorText)]" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Throw_7" />
+                <Throw Exception="[New ApplicationException(&quot;SAP error: &quot; + SAPErrorText)]" sap:VirtualizedContainerService.HintSize="382,113" sap2010:WorkflowViewState.IdRef="Throw_7" />
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_22">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,297" sap2010:WorkflowViewState.IdRef="Sequence_22">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_18" Message="[&quot;No error appeared&quot;]" />
-                <Throw Exception="[New ApplicationException(&quot;SAP login page not appeared.&quot;)]" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Throw_6" />
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_18" Message="[&quot;No error appeared&quot;]" />
+                <Throw Exception="[New ApplicationException(&quot;SAP login page not appeared.&quot;)]" sap:VirtualizedContainerService.HintSize="382,113" sap2010:WorkflowViewState.IdRef="Throw_6" />
               </Sequence>
             </If.Else>
           </If>
         </Sequence>
       </If.Else>
     </If>
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs4.dlds.SAPCredentials" CacheStrategy="None" DisplayName="Get SAP credentials" sap:VirtualizedContainerService.HintSize="484,141" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[SAPPwd]" Username="[SAPUser]" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="LogMessage_19" Message="[&quot;We got SAP credentials&quot;]" />
-    <ucas:Login Password="{x:Null}" Window="{x:Null}" Client="400" DisplayName="SAP Login 'saplogon.exe  SAP'" sap:VirtualizedContainerService.HintSize="484,365" sap2010:WorkflowViewState.IdRef="Login_1" IsSecure="True" Language="en" MultiLogonOptionToChoose="Multiple" SecurePassword="[SAPPwd]" Timeout="5000" Username="[SAPUser]">
+    <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="abs4.dlds.SAPCredentials" CacheStrategy="None" DisplayName="Get SAP credentials" sap:VirtualizedContainerService.HintSize="988,173" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[SAPPwd]" Username="[SAPUser]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="988,124" sap2010:WorkflowViewState.IdRef="LogMessage_19" Message="[&quot;We got SAP credentials&quot;]" />
+    <ucas:Login Password="{x:Null}" Window="{x:Null}" Client="400" DisplayName="SAP Login 'saplogon.exe  SAP'" sap:VirtualizedContainerService.HintSize="988,397" sap2010:WorkflowViewState.IdRef="Login_1" IsSecure="True" Language="en" MultiLogonOptionToChoose="Multiple" SecurePassword="[SAPPwd]" Timeout="5000" Username="[SAPUser]">
       <ucas:Login.Target>
         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2d319757-92af-4f14-b4f3-41546451c161" InformativeScreenshot="8241d73bc0388a0310da36df23c1b993" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;">
           <ui:Target.TimeoutMS>
@@ -248,8 +270,8 @@
         </ui:Target>
       </ucas:Login.Target>
     </ucas:Login>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;Logged in successfully!&quot;]" />
-    <ui:CommentOut DisplayName="login via selectors" sap:VirtualizedContainerService.HintSize="484,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="988,124" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;Logged in successfully!&quot;]" />
+    <ui:CommentOut DisplayName="login via selectors" sap:VirtualizedContainerService.HintSize="988,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,698" sap2010:WorkflowViewState.IdRef="Sequence_20">
           <sap:WorkflowViewStateService.ViewState>
@@ -294,28 +316,121 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:UiElementExists DisplayName="&quot;SAP Easy Access&quot; appear as title of the page" Exists="[nextPageAppear]" sap:VirtualizedContainerService.HintSize="484,107" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+    <uix:NCheckState DisplayName="Check if number of failed attempt banner appear" sap:VirtualizedContainerService.HintSize="988,995" sap2010:WorkflowViewState.IdRef="NCheckState_3" Timeout="300" Version="V3">
+      <uix:NCheckState.IfExists>
+        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="484,746" sap2010:WorkflowViewState.IdRef="Sequence_28">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="LogMessage_21" Message="[&quot;Number of failed attempt message appeared&quot;]" />
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Application: SAP" sap:VirtualizedContainerService.HintSize="450,560" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="e116803b-527f-4b97-be6a-5d54c16ea8cb" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,244" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ClickType="Single" DisplayName="Click Continue button" sap:VirtualizedContainerService.HintSize="382,182" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="e116803b-527f-4b97-be6a-5d54c16ea8cb" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="383, 135, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Button Continue (Enter)'" FullSelectorArgument="&lt;sap tooltip='Continue   (Enter)' /&gt;" FuzzySelectorArgument="&lt;sap tooltip='Continue   (Enter)' /&gt;" Guid="3fbcab3f-c6a5-437e-a783-b4c4b540e165" InformativeScreenshot="11e340495ee3a9aa961e378204f68d39.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Information' idx='*' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="87, 436, 432, 162" FilePath="[in_ConfigMap(&quot;abs4.dlds.sapgui.path&quot;)]" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE8SURBVFhHYxgFo2AUjIJBAxxrVls61ay5T2dcC7Ue7AAnoMB/emHHmjWz7KtXMkGtp68DgJbPsCtfzQi1GgLo5QCg5dMcy1cgLH//5UcECG89fa+5dsnR/5Ti0nkH/ztWrcJuefWaKXYVq1B9/v7Lz//Uwk/ffP6f3LX2v335cmyWT7KqQPI5DGAziBwMsjy+ddl/m6IFQMtWo1s+wbZ4CablIIDNMFLxk9ef/se1LMVuec2aPrMStGBHBtgMJAWDLI8FWV6M1fIeqDW4AdCQxSB89f7LfWsPXfm/9uBlknBsCzDYsVlevboLagVxwKZovotd6ZL/diWLScL25cuwWL6mA2os8QBoCFXKAWCwt0GNJA1QqSBqhhpHOqDUAUCfN0KNIg8AHaAJNGg+mTgXaswoGAWjYBSQCBgYAMLf0dVJBbU9AAAAAElFTkSuQmCC" InformativeScreenshot="bd9fef6dbd6ad209bd894c793c2929c4.png" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Information' idx='*' /&gt;" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </uix:NCheckState.IfExists>
+      <uix:NCheckState.IfNotExists>
+        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Sequence_29">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </uix:NCheckState.IfNotExists>
+      <uix:NCheckState.Target>
+        <uix:TargetAnchorable DesignTimeRectangle="38, 32, 356, 20" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'Number of'" FullSelectorArgument="&lt;sap text='Number of failed password logon attempts:*' /&gt;" FuzzySelectorArgument="&lt;sap text='Number of failed password logon attempts:*' check:text='Number of failed password logon attempts: 1 (see' /&gt;" Guid="d86ca317-456c-411c-a906-8b499a43cc72" InformativeScreenshot="3198d8059ed24ded2054372a57173bc8.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='#32770' title='Information' idx='*' /&gt;" SearchSteps="Selector" Version="V1" Visibility="Interactive" />
+      </uix:NCheckState.Target>
+    </uix:NCheckState>
+    <ui:UiElementExists DisplayName="Copyright banner Exists" Exists="[copyrightExist]" sap:VirtualizedContainerService.HintSize="988,119" sap2010:WorkflowViewState.IdRef="UiElementExists_6">
       <ui:UiElementExists.Target>
-        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a57519fe-6f7e-49b9-bf1a-778b3900fb5b" InformativeScreenshot="3c4db9f420c248fa2f89aef1a978bb96" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access' /&gt;" TimeoutMS="300000">
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c6725f87-da7c-439e-b209-4e9b35e5fb89" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' /&gt;" TimeoutMS="120000">
           <ui:Target.WaitForReady>
             <InArgument x:TypeArguments="ui:WaitForReady" />
           </ui:Target.WaitForReady>
         </ui:Target>
       </ui:UiElementExists.Target>
     </ui:UiElementExists>
-    <If Condition="[nextPageAppear]" sap:VirtualizedContainerService.HintSize="484,274" sap2010:WorkflowViewState.IdRef="If_5">
+    <If Condition="[copyrightExist]" sap:VirtualizedContainerService.HintSize="988,595" sap2010:WorkflowViewState.IdRef="If_9">
       <If.Then>
-        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;SAP Easy Access appeared&quot;]" />
-      </If.Then>
-      <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="1563,2195" sap2010:WorkflowViewState.IdRef="Sequence_15">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,314" sap2010:WorkflowViewState.IdRef="Sequence_30">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1521,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;SAP Easy Access not appeared&quot;]" />
-          <ui:UiElementExists DisplayName="&quot;SAP&quot; still appear as title of the page" Exists="[StillOnLoginPage]" sap:VirtualizedContainerService.HintSize="1521,106" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,124" sap2010:WorkflowViewState.IdRef="LogMessage_22" Level="Info" Message="[&quot;Copyright banner appeared&quot;]" />
+          <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click Continue Button" sap:VirtualizedContainerService.HintSize="382,130" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="20236afc-bd1b-436f-9ec7-d8fc9d06d186" InformativeScreenshot="b9e6afde0e20a8b303959cb9ab5172ba" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' /&gt;&lt;sap id='tbar[0]/btn[0]' /&gt;" TimeoutMS="5000" WaitForReady="INTERACTIVE" />
+            </ui:Click.Target>
+          </ui:Click>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_31">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:UiElementExists DisplayName="&quot;SAP Easy Access&quot; appear as title of the page" Exists="[nextPageAppear]" sap:VirtualizedContainerService.HintSize="988,139" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+      <ui:UiElementExists.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a57519fe-6f7e-49b9-bf1a-778b3900fb5b" InformativeScreenshot="3c4db9f420c248fa2f89aef1a978bb96" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access' /&gt;" TimeoutMS="60000">
+          <ui:Target.WaitForReady>
+            <InArgument x:TypeArguments="ui:WaitForReady" />
+          </ui:Target.WaitForReady>
+        </ui:Target>
+      </ui:UiElementExists.Target>
+    </ui:UiElementExists>
+    <If Condition="[nextPageAppear]" sap:VirtualizedContainerService.HintSize="988,2779" sap2010:WorkflowViewState.IdRef="If_5">
+      <If.Then>
+        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;SAP Easy Access appeared&quot;]" />
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="604,2495" sap2010:WorkflowViewState.IdRef="Sequence_15">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="570,124" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;SAP Easy Access not appeared&quot;]" />
+          <ui:UiElementExists DisplayName="&quot;SAP&quot; still appear as title of the page" Exists="[StillOnLoginPage]" sap:VirtualizedContainerService.HintSize="570,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
             <ui:UiElementExists.Target>
               <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a57519fe-6f7e-49b9-bf1a-778b3900fb5b" InformativeScreenshot="d769c4143531368420686d24bde25e33" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='titl' /&gt;" TimeoutMS="120000">
                 <ui:Target.WaitForReady>
@@ -324,9 +439,9 @@
               </ui:Target>
             </ui:UiElementExists.Target>
           </ui:UiElementExists>
-          <If Condition="[StillOnLoginPage]" DisplayName="If we're still on the login page" sap:VirtualizedContainerService.HintSize="1521,1826" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[StillOnLoginPage]" DisplayName="If we're still on the login page" sap:VirtualizedContainerService.HintSize="570,2172" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="1276,1668" sap2010:WorkflowViewState.IdRef="Sequence_13">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,1899" sap2010:WorkflowViewState.IdRef="Sequence_13">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="ErrorText" />
                 </Sequence.Variables>
@@ -335,8 +450,8 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1234,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;We're still on the login page.&quot;]" />
-                <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get status bar text" sap:VirtualizedContainerService.HintSize="1234,106" sap2010:WorkflowViewState.IdRef="GetValue_1">
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="502,124" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;We're still on the login page.&quot;]" />
+                <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get status bar text" sap:VirtualizedContainerService.HintSize="502,139" sap2010:WorkflowViewState.IdRef="GetValue_1">
                   <ui:GetValue.Target>
                     <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="37963da1-3a3e-48cd-b547-e9019f779713" InformativeScreenshot="e05dc56f6efce9068fff826e21c96609" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;&lt;sap id='sbar' /&gt;" TimeoutMS="120000">
                       <ui:Target.WaitForReady>
@@ -348,16 +463,16 @@
                     <OutArgument x:TypeArguments="x:String">[ErrorText]</OutArgument>
                   </ui:GetValue.Value>
                 </ui:GetValue>
-                <If Condition="[ErrorText IsNot &quot;&quot;]" DisplayName="If status bar text is not blank" sap:VirtualizedContainerService.HintSize="1234,1299" sap2010:WorkflowViewState.IdRef="If_4">
+                <If Condition="[ErrorText IsNot &quot;&quot;]" DisplayName="If status bar text is not blank" sap:VirtualizedContainerService.HintSize="502,1576" sap2010:WorkflowViewState.IdRef="If_4">
                   <If.Then>
-                    <Sequence sap:VirtualizedContainerService.HintSize="526,1141" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,1242" sap2010:WorkflowViewState.IdRef="Sequence_14">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,91" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;There is nothing in the error text&quot;]" />
-                      <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click back button" sap:VirtualizedContainerService.HintSize="484,106" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,124" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;There is nothing in the error text&quot;]" />
+                      <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click back button" sap:VirtualizedContainerService.HintSize="434,139" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT">
                         <ui:Click.CursorPosition>
                           <ui:CursorPosition Position="Center">
                             <ui:CursorPosition.OffsetX>
@@ -376,14 +491,14 @@
                           </ui:Target>
                         </ui:Click.Target>
                       </ui:Click>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,91" sap2010:WorkflowViewState.IdRef="LogMessage_12" Message="[&quot;Back button clicked. CLosing SAP...&quot;]" />
-                      <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe SAP'" sap:VirtualizedContainerService.HintSize="484,252" sap2010:WorkflowViewState.IdRef="WindowScope_2" InformativeScreenshot="71ac45b6a33f1a9cc6b7ef27a17e0114" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 760' /&gt;">
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,124" sap2010:WorkflowViewState.IdRef="LogMessage_12" Message="[&quot;Back button clicked. Closing SAP...&quot;]" />
+                      <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window 'saplogon.exe SAP'" sap:VirtualizedContainerService.HintSize="434,286" sap2010:WorkflowViewState.IdRef="WindowScope_2" InformativeScreenshot="71ac45b6a33f1a9cc6b7ef27a17e0114" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='SAP Logon 760' /&gt;">
                         <ui:WindowScope.Body>
                           <ActivityAction x:TypeArguments="x:Object">
                             <ActivityAction.Argument>
                               <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
                             </ActivityAction.Argument>
-                            <ui:CloseApplication DisplayName="Close Application 'saplogon.exe SAP'" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="CloseApplication_1">
+                            <ui:CloseApplication DisplayName="Close Application 'saplogon.exe SAP'" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="CloseApplication_1">
                               <ui:CloseApplication.Target>
                                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="b8ad3e72-3522-4205-81e7-e0498fc676c5" InformativeScreenshot="1cd441666b95644eaaafd94fd80977cc" TimeoutMS="180000">
                                   <ui:Target.WaitForReady>
@@ -395,91 +510,50 @@
                           </ActivityAction>
                         </ui:WindowScope.Body>
                       </ui:WindowScope>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="484,91" sap2010:WorkflowViewState.IdRef="LogMessage_13" Message="[&quot;SAP is now closed&quot;]" />
-                      <If Condition="[ErrorText.Equals(&quot;Name or password is incorrect (repeat logon)&quot;)]" DisplayName="If the text is the same of the username/password wrong" sap:VirtualizedContainerService.HintSize="484,218" sap2010:WorkflowViewState.IdRef="If_3">
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,124" sap2010:WorkflowViewState.IdRef="LogMessage_13" Message="[&quot;SAP is now closed&quot;]" />
+                      <If Condition="[ErrorText.Equals(&quot;Name or password is incorrect (repeat logon)&quot;)]" DisplayName="If the text is the same of the username/password wrong" sap:VirtualizedContainerService.HintSize="434,385" sap2010:WorkflowViewState.IdRef="If_3">
                         <If.Then>
-                          <Throw DisplayName="Throw username/password wrong error" Exception="[New Exception(&quot;Sorry, username and/or password are not correct. Please try again.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                          <Throw DisplayName="Throw username/password wrong error" Exception="[New Exception(&quot;Sorry, username and/or password are not correct. Please try again.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_2" />
                         </If.Then>
                         <If.Else>
-                          <Throw DisplayName="Print the content of the statu bar as an error" Exception="[New Exception(ErrorText)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                          <Throw DisplayName="Print the content of the statu bar as an error" Exception="[New Exception(ErrorText)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_3" />
                         </If.Else>
                       </If>
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence sap:VirtualizedContainerService.HintSize="663,687" sap2010:WorkflowViewState.IdRef="Sequence_17">
-                      <Sequence.Variables>
-                        <Variable x:TypeArguments="x:Boolean" Name="copyrightExist" />
-                      </Sequence.Variables>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,173" sap2010:WorkflowViewState.IdRef="Sequence_17">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:UiElementExists DisplayName="Copyright banner Exists" Exists="[copyrightExist]" sap:VirtualizedContainerService.HintSize="621,68" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
-                        <ui:UiElementExists.Target>
-                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c6725f87-da7c-439e-b209-4e9b35e5fb89" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' /&gt;" TimeoutMS="120000">
-                            <ui:Target.WaitForReady>
-                              <InArgument x:TypeArguments="ui:WaitForReady" />
-                            </ui:Target.WaitForReady>
-                          </ui:Target>
-                        </ui:UiElementExists.Target>
-                      </ui:UiElementExists>
-                      <If Condition="[copyrightExist]" sap:VirtualizedContainerService.HintSize="621,487" sap2010:WorkflowViewState.IdRef="If_6">
-                        <If.Then>
-                          <Sequence sap:VirtualizedContainerService.HintSize="376,329" sap2010:WorkflowViewState.IdRef="Sequence_16">
-                            <sap:WorkflowViewStateService.ViewState>
-                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                              </scg:Dictionary>
-                            </sap:WorkflowViewStateService.ViewState>
-                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Copyright banner appeared&quot;]" />
-                            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click Continue Button" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT">
-                              <ui:Click.CursorPosition>
-                                <ui:CursorPosition Position="Center">
-                                  <ui:CursorPosition.OffsetX>
-                                    <InArgument x:TypeArguments="x:Int32" />
-                                  </ui:CursorPosition.OffsetX>
-                                  <ui:CursorPosition.OffsetY>
-                                    <InArgument x:TypeArguments="x:Int32" />
-                                  </ui:CursorPosition.OffsetY>
-                                </ui:CursorPosition>
-                              </ui:Click.CursorPosition>
-                              <ui:Click.Target>
-                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="20236afc-bd1b-436f-9ec7-d8fc9d06d186" InformativeScreenshot="b9e6afde0e20a8b303959cb9ab5172ba" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Copyright' /&gt;&lt;sap id='tbar[0]/btn[0]' /&gt;" TimeoutMS="5000" WaitForReady="INTERACTIVE" />
-                              </ui:Click.Target>
-                            </ui:Click>
-                          </Sequence>
-                        </If.Then>
-                        <If.Else>
-                          <Throw DisplayName="Throw an error" Exception="[New Exception(&quot;An unknown error occurred while logging in: still on the login page withouit any error appeared in the status bar&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_4" />
-                        </If.Else>
-                      </If>
+                      <Throw DisplayName="Throw an error" Exception="[New Exception(&quot;An unknown error occurred while logging in: still on the login page without any error appeared in the status bar&quot;)]" sap:VirtualizedContainerService.HintSize="382,113" sap2010:WorkflowViewState.IdRef="Throw_9" />
                     </Sequence>
                   </If.Else>
                 </If>
               </Sequence>
             </If.Then>
             <If.Else>
-              <Throw DisplayName="Throw a generic error" Exception="[New Exception(&quot;An unknown error occurred while logging in. We're not on the SAP Easy Access page, nor in the login page.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_5" />
+              <Throw DisplayName="Throw a generic error" Exception="[New Exception(&quot;An unknown error occurred while logging in. We're not on the SAP Easy Access page, nor in the login page.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_5" />
             </If.Else>
           </If>
         </Sequence>
       </If.Else>
     </If>
-    <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Working on SAP Easy Access" sap:VirtualizedContainerService.HintSize="484,525" sap2010:WorkflowViewState.IdRef="WindowScope_1" InformativeScreenshot="157695303d0f74583d6c23e9f95252ac" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access' /&gt;">
+    <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Working on SAP Easy Access" sap:VirtualizedContainerService.HintSize="988,512" sap2010:WorkflowViewState.IdRef="WindowScope_1" InformativeScreenshot="157695303d0f74583d6c23e9f95252ac" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access' /&gt;">
       <ui:WindowScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,378" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,342" sap2010:WorkflowViewState.IdRef="Sequence_11">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type transaction code" sap:VirtualizedContainerService.HintSize="388,135" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="SM37[k(enter)]">
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type transaction code" sap:VirtualizedContainerService.HintSize="382,167" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="SM37[k(enter)]">
               <ui:TypeInto.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3f208008-c289-4212-a1a2-1495e01e8ff0" InformativeScreenshot="1d526249faff967cf8b838fb0f672f89" Selector="&lt;sap id='tbar[0]/okcd' /&gt;" TimeoutMS="120000">
                   <ui:Target.WaitForReady>
@@ -488,7 +562,7 @@
                 </ui:Target>
               </ui:TypeInto.Target>
             </ui:TypeInto>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;SM37 inserted&quot;]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;SM37 inserted&quot;]" />
           </Sequence>
         </ActivityAction>
       </ui:WindowScope.Body>
