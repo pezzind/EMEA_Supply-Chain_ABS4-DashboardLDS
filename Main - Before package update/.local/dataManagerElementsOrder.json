@@ -1,0 +1,402 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "OpenExcel.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "BeforeStartTimestamp&Sequence_3",
+        "globalTimeout&Sequence_3",
+        "excelAttempts&Sequence_1",
+        "excelIsOpen&Sequence_1",
+        "toolbarAppeared&Sequence_3",
+        "selectorFileIsOpen&Sequence_3",
+        "scopriButton&Sequence_4",
+        "oleErrorAppeared&Sequence_5",
+        "oleErrorAppeared&Sequence_6"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_excelFIleNameNoExtension",
+        "in_excelFIleNameWithExtension",
+        "in_configMap",
+        "item"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "MacroHandling.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "excelFIleNameNoExtension&Sequence_8",
+        "excelFIleNameWithExtension&Sequence_8",
+        "FileExist&Sequence_8",
+        "currentMacroList&Sequence_8",
+        "indexMacro&Sequence_8",
+        "currentTimeoutMacroList&Sequence_8",
+        "DoNotSave&Sequence_8",
+        "globalTimeout&Sequence_5",
+        "breakFileLoop&Sequence_5",
+        "macroName&Sequence_4",
+        "timeoutMacro&Sequence_4",
+        "runNow&Sequence_4",
+        "excelCompletePath&Sequence_3",
+        "macroDT&Sequence_3",
+        "excelSheet&Sequence_3",
+        "excelDirectoryExist&Sequence_3",
+        "MacroDictionary&Sequence_3",
+        "FileMacroDirectory&Sequence_3",
+        "timeoutMacroDictionary&Sequence_3",
+        "success&Sequence_3",
+        "AlreadyExistMessage&Sequence_3"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_configMap",
+        "out_tooLongMacroList",
+        "out_alreadyExistMessageList",
+        "in_CurrentTime",
+        "in_runAll"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "tooLongMacro&Sequence_7",
+        "alreadyExistMessageList&Sequence_7",
+        "configMap&Sequence_1",
+        "blankJobList&Sequence_1",
+        "BlankJobListString&Sequence_1",
+        "TimeoutMacroString&Sequence_1",
+        "CurrentTime&Sequence_1",
+        "alreadyExistString&Sequence_1",
+        "runAll&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_runDate"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "RetrieveConfigMap.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "testFlag&Sequence_1",
+        "configAssetName&Sequence_1",
+        "jsonConfig&Sequence_1",
+        "jsonParts&Sequence_1",
+        "counter&Sequence_1",
+        "partialDict&Sequence_1",
+        "partialDict&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "out_configMap",
+        "in_testFlagAssetName",
+        "in_configAssetName"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "InitSAP.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "errorAppears&Sequence_19",
+        "SAPErrorText&Sequence_21",
+        "copyrightExist&Sequence_9",
+        "SAPUser&Sequence_9",
+        "SAPPwd&Sequence_9",
+        "excelDirectory&Sequence_9",
+        "excelSheet&Sequence_9",
+        "excelDirectoryExist&Sequence_9",
+        "nextPageAppear&Sequence_9",
+        "loginPageAppeared&Sequence_9"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ConfigMap"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "DetectPopups.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "BeforeStartTimestamp&Sequence_1",
+        "globalTimeout&Sequence_1",
+        "CurrentTimestamp&Sequence_1",
+        "breakWk&Sequence_1",
+        "IntersitialMessage&While_1",
+        "errorMessage&While_1",
+        "successMessage&Sequence_4",
+        "IntersitialMessage2&Sequence_4",
+        "timeoutRemains&Sequence_8",
+        "milliTimeoutRemains&Sequence_8",
+        "out_excelIsKilled&Sequence_8",
+        "timeoutRemains&Sequence_9",
+        "milliTimeoutRemains&Sequence_9",
+        "UpdateLinksPopupAppeared&Sequence_26",
+        "timeoutRemains&Sequence_26",
+        "milliTimeoutRemains&Sequence_26",
+        "timeoutRemains&Sequence_25",
+        "milliTimeoutRemains&Sequence_25",
+        "timeoutRemains&Sequence_5",
+        "milliTimeoutRemains&Sequence_5",
+        "timeoutRemains&Sequence_7",
+        "milliTimeoutRemains&Sequence_7"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_globalTimeout",
+        "out_success",
+        "out_break",
+        "out_DoNotSave",
+        "out_AlreadyExistMessage"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "HandlePopups/intersitialMessage.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "errorMessage&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "out_success",
+        "io_globalTimeout"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "HandlePopups/errorMessage.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "TakeScreenshotExcelTimeout.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "screenshotExcelTimeout&Sequence_2",
+        "screenshotDirectory&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "ProcessSAPLoop.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "FromFilterHour&Sequence_5",
+        "ToFilterHour&Sequence_5",
+        "SimpleJobSelection&Sequence_7",
+        "errorStatus&Sequence_7",
+        "folderMonthWord&Sequence_3",
+        "folder&Sequence_3",
+        "folderMonth&Sequence_3",
+        "ElementSavedCheck1&Sequence_3",
+        "SpoolRequestsAppear&Sequence_3",
+        "errorStatus1&Sequence_3",
+        "countBanner&Sequence_3",
+        "SavePopupAppear&DoWhile_2",
+        "SpoolDT&Sequence_2",
+        "DateToCheck&Sequence_2",
+        "excelDirectory&Sequence_2",
+        "excelSheet&Sequence_2",
+        "excelDirectoryExist&Sequence_2",
+        "filterHour&Sequence_1",
+        "SaveDate&Sequence_1",
+        "jobOverviewOpen&Sequence_1",
+        "jobName&Sequence_1",
+        "DateToCheckString&Sequence_1",
+        "jobOwnerName&Sequence_1",
+        "runNow&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_configMap",
+        "out_blankJobList",
+        "in_CurrentTime",
+        "in_runAll"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "CloseExcel.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "PopupPersonalDataAppears&Sequence_1",
+        "ExcelStillOpen&Sequence_1",
+        "SaveChangesPopupAppear&Sequence_1",
+        "TimeBeforeClosing&Sequence_1",
+        "timeoutClosingExcel&Sequence_1",
+        "ExcelTimePassed&Sequence_1",
+        "IsThereDocumentCacheMessage&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_NameFile",
+        "in_DoNotSave"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "CloseSAP.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Send_Mail.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "emailAddress&Sequence_6",
+        "outlookTenant&Sequence_6",
+        "outlookScretKey&Sequence_6",
+        "outlookApplicationID&Sequence_6",
+        "ToMail&Sequence_7",
+        "SubjectMail&Sequence_7",
+        "TextMail&Sequence_7",
+        "CCMail&Sequence_7",
+        "outlookPassword&Sequence_7",
+        "outlookUsername&Sequence_7",
+        "ToMail&Sequence_8",
+        "SubjectMail&Sequence_8",
+        "TextMail&Sequence_8",
+        "CCMail&Sequence_8",
+        "outlookPassword&Sequence_8",
+        "outlookUsername&Sequence_8"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_configMap",
+        "in_mailContext",
+        "in_exceptionMessage",
+        "in_exceptionSource",
+        "in_blankJobsList",
+        "in_TimeoutMacroList",
+        "in_AlreadyExistMessageList"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "PrepareTimeoutMacroList.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_configMap",
+        "in_timeoutMacroList",
+        "out_timeoutMacroList"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "checkIfScheduled.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "count&Sequence_1",
+        "DaysRaw&Sequence_24",
+        "HoursRaw&Sequence_24",
+        "Days&Sequence_24",
+        "foundDay&Sequence_24",
+        "Hours&Sequence_24",
+        "fromDate&Sequence_19",
+        "toDate&Sequence_19",
+        "todayDate&Sequence_19",
+        "hourNotValid&Sequence_23",
+        "scheduleTime&Sequence_23",
+        "scheduleTimeRaw&Sequence_23",
+        "scheduleTimeMax&Sequence_23"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_row",
+        "in_inputDT",
+        "in_currentTime",
+        "out_runNow",
+        "in_graceMinutes"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "updateLinkBannerHandler.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "UpdateLinksPopupAppeared&Sequence_70",
+        "NoLinkUpdatePossible&Sequence_70"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "ClearO365TokenFile.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "fileExists&Sequence_3"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_tokenFile",
+        "in_doDelete"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "CloseStartMenu.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "startMenuOpen&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "GetItalianTimeOS.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "TimeZoneCET&Sequence_1",
+        "currentTimeRaw&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "out_CurrentTime",
+        "in_runDate",
+        "io_runAll"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "handlingSAPInitIssues.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "nextPageAppear&Sequence_33",
+        "StillOnLoginPage&Sequence_33",
+        "ErrorText&Sequence_33"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_pathSapGUI"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    }
+  ]
+}

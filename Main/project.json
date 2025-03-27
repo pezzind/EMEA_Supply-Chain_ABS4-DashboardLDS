@@ -4,12 +4,12 @@
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
-    "UiPath": "22.10.49.23",
-    "UiPath.Excel.Activities": "[2.16.0]",
+    "UiPath": "24.10.120.29399",
+    "UiPath.Excel.Activities": "[2.24.4]",
     "UiPath.Mail.Activities": "[1.18.2]",
     "UiPath.MicrosoftOffice365.Activities": "[2.0.1]",
-    "UiPath.System.Activities": "[22.10.4]",
-    "UiPath.UIAutomation.Activities": "[22.10.4]",
+    "UiPath.System.Activities": "[25.2.3]",
+    "UiPath.UIAutomation.Activities": "[24.10.11]",
     "UiPath.WebAPI.Activities": "1.13.3"
   },
   "webServices": [],
