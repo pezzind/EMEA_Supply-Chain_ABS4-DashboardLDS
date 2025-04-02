@@ -123,7 +123,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="1264,12436" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap:VirtualizedContainerService.HintSize="1264,12478" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="excelAttempts" />
       <Variable x:TypeArguments="x:Boolean" Name="excelIsOpen" />
@@ -163,9 +163,9 @@
         </Catch>
       </TryCatch.Catches>
     </TryCatch>
-    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[excelAttempts &lt;= cint(in_configMap(&quot;abs4.dlds.maxExcelAttempts&quot;)) And excelIsOpen = False]" DisplayName="While" sap:VirtualizedContainerService.HintSize="1264,11341" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[excelAttempts &lt;= cint(in_configMap(&quot;abs4.dlds.maxExcelAttempts&quot;)) And excelIsOpen = False]" DisplayName="While" sap:VirtualizedContainerService.HintSize="1264,11383" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1230,11195" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1230,11237" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:String" Name="selectorFileIsOpen" />
             <Variable x:TypeArguments="x:Int32" Name="globalTimeout" />
@@ -177,7 +177,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1124,173" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Opening Excel attempt number &quot; + excelAttempts.ToString]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1196,173" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Opening Excel attempt number &quot; + excelAttempts.ToString]" />
           <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1196,422" sap2010:WorkflowViewState.IdRef="TryCatch_7">
             <TryCatch.Try>
               <ui:OpenApplication ApplicationWindow="{x:Null}" TimeoutMS="{x:Null}" WorkingDirectory="{x:Null}" Arguments="[&quot;&quot;&quot;&quot; + item.Key + &quot;&quot;&quot;&quot;]" ContinueOnError="False" DisplayName="Open Excel" FileName="[in_configMap(&quot;abs4.dlds.excel.path&quot;)]" sap:VirtualizedContainerService.HintSize="434,162" sap2010:WorkflowViewState.IdRef="OpenApplication_2" InformativeScreenshot="580e356f70b5363ac96f70e5d9a49a0c" Selector="&lt;wnd app='*' /&gt;">
@@ -262,7 +262,7 @@
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                           </ActivityAction.Argument>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_36" Level="Warn" Message="[&quot;Tried to kill Excel, but seems no Excel process was started.&quot;]" />
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_36" Level="Warn" Message="[&quot;Tried to kill Excel, but seems no Excel process was started.&quot;]" />
                         </ActivityAction>
                       </Catch>
                     </TryCatch.Catches>
@@ -301,9 +301,9 @@
             </Assign.Value>
           </Assign>
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1196,173" sap2010:WorkflowViewState.IdRef="LogMessage_38" Level="Info" Message="[&quot;BeforeStartTimestamp is &quot; + BeforeStartTimestamp.ToString]" />
-          <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[globalTimeout &gt; 0 And excelIsOpen = False]" DisplayName="While timeout is not over and excel is closed" sap:VirtualizedContainerService.HintSize="1196,6915" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3">
+          <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[globalTimeout &gt; 0 And excelIsOpen = False]" DisplayName="While timeout is not over and excel is closed" sap:VirtualizedContainerService.HintSize="1196,6957" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_3">
             <ui:InterruptibleWhile.Body>
-              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1162,6769" sap2010:WorkflowViewState.IdRef="Sequence_40">
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1162,6811" sap2010:WorkflowViewState.IdRef="Sequence_40">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -407,15 +407,15 @@
                     </Sequence>
                   </If.Else>
                 </If>
-                <If Condition="[excelIsOpen = False]" DisplayName="If Excel is not open" sap:VirtualizedContainerService.HintSize="1128,1503" sap2010:WorkflowViewState.IdRef="If_8">
+                <If Condition="[excelIsOpen = False]" DisplayName="If Excel is not open" sap:VirtualizedContainerService.HintSize="1128,1543" sap2010:WorkflowViewState.IdRef="If_8">
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1022,1308" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1022,1348" sap2010:WorkflowViewState.IdRef="Sequence_35">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <uix:NCheckState DisplayName="Check if OLE error appear" sap:VirtualizedContainerService.HintSize="988,1248" sap2010:WorkflowViewState.IdRef="NCheckState_3" Timeout="10" Version="V3">
+                      <uix:NCheckState DisplayName="Check if OLE error appear" sap:VirtualizedContainerService.HintSize="988,1288" sap2010:WorkflowViewState.IdRef="NCheckState_3" Timeout="10" Version="V3">
                         <uix:NCheckState.IfExists>
                           <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="484,1008" sap2010:WorkflowViewState.IdRef="Sequence_34">
                             <sap:WorkflowViewStateService.ViewState>
@@ -438,12 +438,12 @@
                                     </sap:WorkflowViewStateService.ViewState>
                                     <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" sap:VirtualizedContainerService.HintSize="382,218" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="40b27f2c-10b5-44b4-b5be-b0cd357d8c86" Version="V3">
                                       <uix:NClick.Target>
-                                        <uix:TargetAnchorable CVScreenId="d3759e15-22ce-4457-a055-5819b8fbd7f5" CvElementArea="170, 85, 67, 22" CvTextArea="194, 91, 17, 11" CvTextArgument="OK" CvType="Button" DesignTimeRectangle="169, 85, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd title='OK' cls='Button' /&gt;" FuzzySelectorArgument="&lt;wnd title='OK' cls='Button' check:text='unchecked' /&gt;" Guid="01e69e33-43f6-46aa-a794-bb52e252e982" InformativeScreenshot="d0602db2c6c9d6075036474c717dedd8.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                        <uix:TargetAnchorable CVScreenId="d3759e15-22ce-4457-a055-5819b8fbd7f5" CvElementArea="170, 85, 67, 22" CvTextArea="194, 91, 17, 11" CvTextArgument="OK" CvType="Button" DesignTimeRectangle="169, 85, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='OK' /&gt;" FuzzySelectorArgument="&lt;wnd title='OK' cls='Button' check:text='unchecked' /&gt;" Guid="01e69e33-43f6-46aa-a794-bb52e252e982" InformativeScreenshot="d0602db2c6c9d6075036474c717dedd8.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
                                       </uix:NClick.Target>
                                       <uix:NClick.VerifyOptions>
                                         <uix:VerifyExecutionOptions DisplayName="OLE error" Mode="Disappears" Retry="True">
                                           <uix:VerifyExecutionOptions.Target>
-                                            <uix:TargetAnchorable CVScreenId="a9590948-2d59-44b6-aada-da90d8a71eec" CvTextArea="72, 55, 395, 11" CvTextArgument="Microsoft Excel is waiting for another application to complete an OLE action." CvType="Text" DesignTimeRectangle="73, 54, 396, 15" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Microsoft Excel is waiting for another application to complete an OLE action.' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Microsoft Excel is waiting for another application to complete an OLE action.' check:text='Microsoft Excel is waiting for another application to complete an OLE action.' /&gt;" Guid="44f81f00-0642-42a8-a6db-25c16d38df23" InformativeScreenshot="c5a75ea857effd212d85c1b6f185efed.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                            <uix:TargetAnchorable CVScreenId="a9590948-2d59-44b6-aada-da90d8a71eec" DesignTimeRectangle="73, 54, 396, 15" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='4001' title='Attendere. Un&amp;apos;altra applicazione sta completando un&amp;apos;azione OLE.' /&gt;" Guid="44f81f00-0642-42a8-a6db-25c16d38df23" ImageBase64="" InformativeScreenshot="c5a75ea857effd212d85c1b6f185efed.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
                                           </uix:VerifyExecutionOptions.Target>
                                           <uix:VerifyExecutionOptions.Timeout>
                                             <InArgument x:TypeArguments="x:Double" />
@@ -485,7 +485,7 @@
                           </Sequence>
                         </uix:NCheckState.IfNotExists>
                         <uix:NCheckState.Target>
-                          <uix:TargetAnchorable CVScreenId="dea601ba-35f2-4498-95b3-dacd80860dd1" CvTextArea="72, 55, 395, 11" CvTextArgument="Microsoft Excel is waiting for another application to complete an OLE action." CvType="Text" DesignTimeRectangle="73, 54, 396, 15" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='4001' aaname='Microsoft Excel is waiting for another application to complete an OLE action.' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='4001' aaname='Microsoft Excel is waiting for another application to complete an OLE action.' check:text='Microsoft Excel is waiting for another application to complete an OLE action.' /&gt;" Guid="fd267ed4-a8b7-4b6b-8eb7-8ca5a33d3bdc" InformativeScreenshot="0cfe4a137968bfff3b3ca6450536c1a9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                          <uix:TargetAnchorable CVScreenId="dea601ba-35f2-4498-95b3-dacd80860dd1" CvTextArea="72, 55, 395, 11" CvTextArgument="Microsoft Excel is waiting for another application to complete an OLE action." CvType="Text" DesignTimeRectangle="73, 54, 396, 15" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='4001' title='Attendere. Un&amp;apos;altra applicazione sta completando un&amp;apos;azione OLE.' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='4001' aaname='Microsoft Excel is waiting for another application to complete an OLE action.' check:text='Microsoft Excel is waiting for another application to complete an OLE action.' /&gt;" Guid="fd267ed4-a8b7-4b6b-8eb7-8ca5a33d3bdc" InformativeScreenshot="0cfe4a137968bfff3b3ca6450536c1a9.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
                         </uix:NCheckState.Target>
                       </uix:NCheckState>
                     </Sequence>
@@ -501,9 +501,9 @@
                     </Sequence>
                   </If.Else>
                 </If>
-                <If Condition="[excelIsOpen = False And showButtonDone = False]" sap:VirtualizedContainerService.HintSize="1128,2633" sap2010:WorkflowViewState.IdRef="If_11">
+                <If Condition="[excelIsOpen = False And showButtonDone = False]" sap:VirtualizedContainerService.HintSize="1128,2635" sap2010:WorkflowViewState.IdRef="If_11">
                   <If.Then>
-                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1094,2374" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1094,2376" sap2010:WorkflowViewState.IdRef="Sequence_42">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="x:Boolean" Name="scopriButton" />
                       </Sequence.Variables>
@@ -512,15 +512,15 @@
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1060,2314" sap2010:WorkflowViewState.IdRef="TryCatch_9">
+                      <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1060,2316" sap2010:WorkflowViewState.IdRef="TryCatch_9">
                         <TryCatch.Try>
-                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Macro_Extrakit_RPA_Prova - Excel" sap:VirtualizedContainerService.HintSize="1022,2063" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V2">
+                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Macro_Extrakit_RPA_Prova - Excel" sap:VirtualizedContainerService.HintSize="1022,2065" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V2">
                             <uix:NApplicationCard.Body>
                               <ActivityAction x:TypeArguments="x:Object">
                                 <ActivityAction.Argument>
                                   <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                                 </ActivityAction.Argument>
-                                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="988,1772" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="988,1774" sap2010:WorkflowViewState.IdRef="Sequence_50">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -542,9 +542,9 @@
                                     </uix:NClick.VerifyOptions>
                                   </uix:NClick>
                                   <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="954,175" sap2010:WorkflowViewState.IdRef="LogMessage_47" Message="[&quot;&quot;&quot;Visualizza&quot;&quot; clicked&quot;]" />
-                                  <uix:NCheckState DisplayName="Check if Scopri is clickable" sap:VirtualizedContainerService.HintSize="954,1203" sap2010:WorkflowViewState.IdRef="NCheckState_6" ScopeIdentifier="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Timeout="1" Version="V4">
+                                  <uix:NCheckState DisplayName="Check if Scopri is clickable" sap:VirtualizedContainerService.HintSize="954,1205" sap2010:WorkflowViewState.IdRef="NCheckState_6" ScopeIdentifier="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Timeout="1" Version="V4">
                                     <uix:NCheckState.IfExists>
-                                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,954" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,956" sap2010:WorkflowViewState.IdRef="Sequence_53">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
