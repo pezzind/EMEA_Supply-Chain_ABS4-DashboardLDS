@@ -12,15 +12,17 @@
       "Path": "OpenExcel.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "timeoutRemains&Sequence_45",
+        "milliTimeoutRemains&Sequence_45",
         "timeoutRemains&Sequence_41",
         "milliTimeoutRemains&Sequence_41",
+        "timeoutRemains&Sequence_34",
+        "milliTimeoutRemains&Sequence_34",
         "timeoutRemains&Sequence_31",
         "milliTimeoutRemains&Sequence_31",
         "scopriButton&Sequence_42",
-        "timeoutRemains&Sequence_52",
-        "milliTimeoutRemains&Sequence_52",
-        "timeoutRemains&Sequence_56",
-        "milliTimeoutRemains&Sequence_56",
+        "timeoutRemains&Sequence_42",
+        "milliTimeoutRemains&Sequence_42",
         "oleErrorAppeared&Sequence_43",
         "timeoutRemains&Sequence_32",
         "milliTimeoutRemains&Sequence_32",
@@ -53,19 +55,7 @@
         "FileMacroDirectory&Sequence_3",
         "timeoutMacroDictionary&Sequence_3",
         "success&Sequence_3",
-        "AlreadyExistMessage&Sequence_3",
-        "macroName&Sequence_4",
-        "timeoutMacro&Sequence_4",
-        "runNow&Sequence_4",
-        "FileExist&Sequence_8",
-        "currentMacroList&Sequence_8",
-        "indexMacro&Sequence_8",
-        "currentTimeoutMacroList&Sequence_8",
-        "DoNotSave&Sequence_8",
-        "excelFIleNameWithExtension&Sequence_8",
-        "excelFIleNameNoExtension&Sequence_8",
-        "globalTimeout&Sequence_5",
-        "breakFileLoop&Sequence_5"
+        "AlreadyExistMessage&Sequence_3"
       ],
       "ArgumentsSectionElementsOrder": [
         "in_configMap",
@@ -148,21 +138,7 @@
         "IntersitialMessage&While_1",
         "errorMessage&While_1",
         "successMessage&Sequence_4",
-        "IntersitialMessage2&Sequence_4",
-        "timeoutRemains&Sequence_8",
-        "milliTimeoutRemains&Sequence_8",
-        "out_excelIsKilled&Sequence_8",
-        "timeoutRemains&Sequence_9",
-        "milliTimeoutRemains&Sequence_9",
-        "UpdateLinksPopupAppeared&Sequence_26",
-        "timeoutRemains&Sequence_26",
-        "milliTimeoutRemains&Sequence_26",
-        "timeoutRemains&Sequence_25",
-        "milliTimeoutRemains&Sequence_25",
-        "timeoutRemains&Sequence_5",
-        "milliTimeoutRemains&Sequence_5",
-        "timeoutRemains&Sequence_7",
-        "milliTimeoutRemains&Sequence_7"
+        "IntersitialMessage2&Sequence_4"
       ],
       "ArgumentsSectionElementsOrder": [
         "in_globalTimeout",
@@ -406,6 +382,17 @@
         "io_BeforeStartTimestamp",
         "io_globalTimeout",
         "io_milliTimeoutRemains"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "makeTheDocumentVisible.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "out_showButtonDone",
+        "in_excelFilePath"
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
