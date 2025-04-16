@@ -12,6 +12,10 @@
       "Path": "OpenExcel.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "timeoutRemains&Sequence_60",
+        "milliTimeoutRemains&Sequence_60",
+        "timeoutRemains&Sequence_61",
+        "milliTimeoutRemains&Sequence_61",
         "timeoutRemains&Sequence_45",
         "milliTimeoutRemains&Sequence_45",
         "timeoutRemains&Sequence_41",
@@ -71,8 +75,6 @@
       "Path": "Main.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "tooLongMacro&Sequence_7",
-        "alreadyExistMessageList&Sequence_7",
         "configMap&Sequence_1",
         "blankJobList&Sequence_1",
         "BlankJobListString&Sequence_1",
@@ -394,6 +396,14 @@
         "out_showButtonDone",
         "in_excelFilePath"
       ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "HandlePopups/successMessage.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
     }
