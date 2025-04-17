@@ -75,6 +75,8 @@
       "Path": "Main.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "tooLongMacro&Sequence_7",
+        "alreadyExistMessageList&Sequence_7",
         "configMap&Sequence_1",
         "blankJobList&Sequence_1",
         "BlankJobListString&Sequence_1",
