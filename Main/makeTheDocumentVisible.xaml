@@ -109,19 +109,19 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap:VirtualizedContainerService.HintSize="1226,2377" sap2010:WorkflowViewState.IdRef="Sequence_56">
+  <Sequence sap:VirtualizedContainerService.HintSize="1226,2381" sap2010:WorkflowViewState.IdRef="Sequence_56">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Macro_Extrakit_RPA_Prova - Excel" sap:VirtualizedContainerService.HintSize="1022,2354" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Macro_Extrakit_RPA_Prova - Excel" sap:VirtualizedContainerService.HintSize="1022,2358" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="makeTheDocumentVisible" sap:VirtualizedContainerService.HintSize="988,2040" sap2010:WorkflowViewState.IdRef="Sequence_50">
+          <Sequence DisplayName="makeTheDocumentVisible" sap:VirtualizedContainerService.HintSize="988,2044" sap2010:WorkflowViewState.IdRef="Sequence_50">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -132,9 +132,9 @@
                 <uix:TargetAnchorable CVScreenId="8c576fd2-b4fd-4ed8-85d9-4fe8bff6896c" DesignTimeRectangle="630, 45, 83, 25" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;uia cls='MsoCommandBar' helpText='Barra degli strumenti Ribbon' /&gt;&lt;uia cls='NetUIPanViewer' name='Schede della barra multifunzione' /&gt;&lt;uia cls='NetUIRibbonTab' name='Visualizza' /&gt;" Guid="88cce151-41da-4de7-a211-f4a43f7f5931" InformativeScreenshot="f02336e84797b04dbf190990dfd67846.png" ScopeSelectorArgument="&lt;wnd app='excel.exe' cls='XLMAIN' title='*Excel' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NCheckState DisplayName="Check if Visualizza button was clicked" sap:VirtualizedContainerService.HintSize="954,477" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V4">
+            <uix:NCheckState DisplayName="Check if Visualizza button was clicked" sap:VirtualizedContainerService.HintSize="954,479" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="bd6dffd3-e1ab-441a-a299-7087ed4d6c8c" Version="V4">
               <uix:NCheckState.IfExists>
-                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_57">
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,230" sap2010:WorkflowViewState.IdRef="Sequence_57">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -144,7 +144,7 @@
                 </Sequence>
               </uix:NCheckState.IfExists>
               <uix:NCheckState.IfNotExists>
-                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Sequence_58">
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="Sequence_58">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>

@@ -82,7 +82,7 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetItalianTimeOS" sap:VirtualizedContainerService.HintSize="767,733" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetItalianTimeOS" sap:VirtualizedContainerService.HintSize="1226,870" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="s:TimeZoneInfo" Default="[TimeZoneInfo.FindSystemTimeZoneById(&quot;W. Europe Standard Time&quot;)]" Name="TimeZoneCET" />
       <Variable x:TypeArguments="x:String" Name="currentTimeRaw" />
@@ -92,15 +92,15 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[in_runDate = &quot;&quot;]" DisplayName="If no run date was indicated" sap:VirtualizedContainerService.HintSize="725,541" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[in_runDate = &quot;&quot;]" DisplayName="If no run date was indicated" sap:VirtualizedContainerService.HintSize="725,787" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="304,152" sap2010:WorkflowViewState.IdRef="Sequence_14">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,165" sap2010:WorkflowViewState.IdRef="Sequence_14">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Get current time and output to String without seconds" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign DisplayName="Get current time and output to String without seconds" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[currentTimeRaw]</OutArgument>
             </Assign.To>
@@ -111,13 +111,13 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="376,383" sap2010:WorkflowViewState.IdRef="Sequence_15">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,452" sap2010:WorkflowViewState.IdRef="Sequence_15">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Enter it to CurrentTimeRaw" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign DisplayName="Enter it to CurrentTimeRaw" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[currentTimeRaw]</OutArgument>
             </Assign.To>
@@ -125,7 +125,7 @@
               <InArgument x:TypeArguments="x:String">[in_runDate + " 05:03"]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Make runAll as True" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_4">
+          <Assign DisplayName="Make runAll as True" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_4">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Boolean">[io_runAll]</OutArgument>
             </Assign.To>
@@ -133,7 +133,7 @@
               <InArgument x:TypeArguments="x:Boolean">True</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;A run date was indicated. It's &quot; + in_runDate + &quot;, so all the items are being executed ignoring the schedules.&quot;]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;A run date was indicated. It's &quot; + in_runDate + &quot;, so all the items are being executed ignoring the schedules.&quot;]" />
         </Sequence>
       </If.Else>
     </If>

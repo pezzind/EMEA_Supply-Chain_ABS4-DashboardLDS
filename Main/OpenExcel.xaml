@@ -1,19 +1,19 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="OpenExcel" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="item" Type="InArgument(scg:KeyValuePair(x:String, scg:List(x:String)))" />
     <x:Property Name="in_configMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_excelFIleNameWithExtension" Type="InArgument(x:String)" />
     <x:Property Name="in_excelFIleNameNoExtension" Type="InArgument(x:String)" />
+    <x:Property Name="in_item" Type="InArgument(scg:KeyValuePair(x:String, scg:List(x:String)))" />
   </x:Members>
-  <this:OpenExcel.item>
-    <InArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" />
-  </this:OpenExcel.item>
   <this:OpenExcel.in_excelFIleNameWithExtension>
     <InArgument x:TypeArguments="x:String" />
   </this:OpenExcel.in_excelFIleNameWithExtension>
   <this:OpenExcel.in_excelFIleNameNoExtension>
     <InArgument x:TypeArguments="x:String" />
   </this:OpenExcel.in_excelFIleNameNoExtension>
+  <this:OpenExcel.in_item>
+    <InArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:List(x:String))" />
+  </this:OpenExcel.in_item>
   <sap:VirtualizedContainerService.HintSize>1178,1136</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -180,7 +180,7 @@
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1278,173" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Opening Excel attempt number &quot; + excelAttempts.ToString]" />
           <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="1278,422" sap2010:WorkflowViewState.IdRef="TryCatch_7">
             <TryCatch.Try>
-              <ui:OpenApplication ApplicationWindow="{x:Null}" TimeoutMS="{x:Null}" WorkingDirectory="{x:Null}" Arguments="[&quot;&quot;&quot;&quot; + item.Key + &quot;&quot;&quot;&quot;]" ContinueOnError="False" DisplayName="Open Excel" FileName="[in_configMap(&quot;abs4.dlds.excel.path&quot;)]" sap:VirtualizedContainerService.HintSize="434,162" sap2010:WorkflowViewState.IdRef="OpenApplication_2" InformativeScreenshot="580e356f70b5363ac96f70e5d9a49a0c" Selector="&lt;wnd app='*' /&gt;">
+              <ui:OpenApplication ApplicationWindow="{x:Null}" TimeoutMS="{x:Null}" WorkingDirectory="{x:Null}" Arguments="[&quot;&quot;&quot;&quot; + in_item.Key + &quot;&quot;&quot;&quot;]" ContinueOnError="False" DisplayName="Open Excel" FileName="[in_configMap(&quot;abs4.dlds.excel.path&quot;)]" sap:VirtualizedContainerService.HintSize="434,162" sap2010:WorkflowViewState.IdRef="OpenApplication_2" InformativeScreenshot="580e356f70b5363ac96f70e5d9a49a0c" Selector="&lt;wnd app='*' /&gt;">
                 <ui:OpenApplication.Body>
                   <ActivityAction x:TypeArguments="x:Object">
                     <ActivityAction.Argument>
