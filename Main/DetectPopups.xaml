@@ -81,7 +81,7 @@
       <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="DetectPopups" sap:VirtualizedContainerService.HintSize="1363,7050" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="DetectPopups" sap:VirtualizedContainerService.HintSize="1226,7983" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="s:DateTime" Name="BeforeStartTimestamp" />
       <Variable x:TypeArguments="x:Int32" Default="[in_globalTimeout]" Name="globalTimeout" />
@@ -93,7 +93,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Assign the current time to &quot;BeforeStartTimestamp&quot;" sap:VirtualizedContainerService.HintSize="1363,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Assign the current time to &quot;BeforeStartTimestamp&quot;" sap:VirtualizedContainerService.HintSize="650,114" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="s:DateTime">[BeforeStartTimestamp]</OutArgument>
       </Assign.To>
@@ -101,14 +101,14 @@
         <InArgument x:TypeArguments="s:DateTime">[DateTime.Now]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1363,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;BeforeStartTimestamp is &quot; + BeforeStartTimestamp.ToString]" />
-    <While DisplayName="While global timeout is more than 0 and we don't have to break the loop" sap:VirtualizedContainerService.HintSize="1363,6005" sap2010:WorkflowViewState.IdRef="While_1">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="650,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;BeforeStartTimestamp is &quot; + BeforeStartTimestamp.ToString]" />
+    <While DisplayName="While global timeout is more than 0 and we don't have to break the loop" sap:VirtualizedContainerService.HintSize="650,6851" sap2010:WorkflowViewState.IdRef="While_1">
       <While.Variables>
         <Variable x:TypeArguments="x:Boolean" Name="IntersitialMessage" />
         <Variable x:TypeArguments="x:Boolean" Name="errorMessage" />
       </While.Variables>
       <While.Condition>[globalTimeout &gt; 0 And breakWk = False]</While.Condition>
-      <Sequence sap:VirtualizedContainerService.HintSize="1317,5813" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <Sequence sap:VirtualizedContainerService.HintSize="604,6659" sap2010:WorkflowViewState.IdRef="Sequence_4">
         <Sequence.Variables>
           <Variable x:TypeArguments="x:Boolean" Name="successMessage" />
           <Variable x:TypeArguments="x:Boolean" Name="IntersitialMessage2" />
@@ -118,24 +118,24 @@
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <ui:UiElementExists DisplayName="Check for intersitial message" Exists="[IntersitialMessage]" sap:VirtualizedContainerService.HintSize="1283,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+        <ui:UiElementExists DisplayName="Check for intersitial message" Exists="[IntersitialMessage]" sap:VirtualizedContainerService.HintSize="570,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
           <ui:UiElementExists.Target>
             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcbec414-4cbc-44fb-a77b-aa6296272574" InformativeScreenshot="2b1baa6c111f720614197cdcd5a28343" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <ui:UiElementExists DisplayName="Check for already exist message" Exists="[out_AlreadyExistMessage]" sap:VirtualizedContainerService.HintSize="1283,106" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
+        <ui:UiElementExists DisplayName="Check for already exist message" Exists="[out_AlreadyExistMessage]" sap:VirtualizedContainerService.HintSize="570,139" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
           <ui:UiElementExists.Target>
             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fd0ed535-07e4-4cf3-bffd-0f2b60fcfc18" InformativeScreenshot="6f7da92330cfbfde8d8bd8e881e8e020" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;&lt;wnd ctrlid='4001' aaname='Esiste già un file denominato * in questa posizione. Sostituire il file esistente?' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <ui:UiElementExists DisplayName="Check if there is OK button" Exists="[IntersitialMessage2]" sap:VirtualizedContainerService.HintSize="1283,68" sap2010:WorkflowViewState.IdRef="UiElementExists_6">
+        <ui:UiElementExists DisplayName="Check if there is OK button" Exists="[IntersitialMessage2]" sap:VirtualizedContainerService.HintSize="570,119" sap2010:WorkflowViewState.IdRef="UiElementExists_6">
           <ui:UiElementExists.Target>
             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4c420f13-c90b-4eb5-8a02-5711d3585d74" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Excel' /&gt;&lt;wnd title='OK' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
           </ui:UiElementExists.Target>
         </ui:UiElementExists>
-        <If Condition="[IntersitialMessage = True And IntersitialMessage2 = True]" DisplayName="If intersitial mesage appears" sap:VirtualizedContainerService.HintSize="1283,2185" sap2010:WorkflowViewState.IdRef="If_1">
+        <If Condition="[IntersitialMessage = True And IntersitialMessage2 = True]" DisplayName="If intersitial mesage appears" sap:VirtualizedContainerService.HintSize="570,2320" sap2010:WorkflowViewState.IdRef="If_1">
           <If.Then>
-            <Sequence DisplayName="Yes, it appears" sap:VirtualizedContainerService.HintSize="336,910" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Sequence DisplayName="Yes, it appears" sap:VirtualizedContainerService.HintSize="468,977" sap2010:WorkflowViewState.IdRef="Sequence_8">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:TimeSpan" Name="timeoutRemains" />
                 <Variable x:TypeArguments="x:Int32" Name="milliTimeoutRemains" />
@@ -146,8 +146,8 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Intersitial message appeared&quot;]" />
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Intersitial message appeared&quot;]" />
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InOutArgument x:TypeArguments="x:TimeSpan" x:Key="io_timeoutRemains">[timeoutRemains]</InOutArgument>
                   <InOutArgument x:TypeArguments="s:DateTime" x:Key="io_CurrentTimestamp">[CurrentTimestamp]</InOutArgument>
@@ -156,13 +156,13 @@
                   <InOutArgument x:TypeArguments="x:Int32" x:Key="io_milliTimeoutRemains">[milliTimeoutRemains]</InOutArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Intersitial workflow" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\intersitialMessage.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Intersitial workflow" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\intersitialMessage.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <OutArgument x:TypeArguments="x:Boolean" x:Key="out_success">[out_success]</OutArgument>
                   <InOutArgument x:TypeArguments="x:Int32" x:Key="io_globalTimeout">[globalTimeout]</InOutArgument>
                 </ui:InvokeWorkflowFile.Arguments>
               </ui:InvokeWorkflowFile>
-              <Assign sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_29">
+              <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_29">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:Boolean">[out_DoNotSave]</OutArgument>
                 </Assign.To>
@@ -170,7 +170,7 @@
                   <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                 </Assign.Value>
               </Assign>
-              <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_24">
+              <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_24">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:Boolean">[breakWk]</OutArgument>
                 </Assign.To>
@@ -178,7 +178,7 @@
                   <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                 </Assign.Value>
               </Assign>
-              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="CommentOut_4">
                 <ui:CommentOut.Body>
                   <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="336,215" sap2010:WorkflowViewState.IdRef="Sequence_18">
                     <sap:WorkflowViewStateService.ViewState>
@@ -196,7 +196,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:CommentOut>
-              <Assign sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_27">
+              <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_27">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:Boolean">[out_break]</OutArgument>
                 </Assign.To>
@@ -207,7 +207,7 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="No, it's not" sap:VirtualizedContainerService.HintSize="536,1105" sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Sequence DisplayName="No, it's not" sap:VirtualizedContainerService.HintSize="536,1173" sap2010:WorkflowViewState.IdRef="Sequence_9">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:TimeSpan" Name="timeoutRemains" />
                 <Variable x:TypeArguments="x:Int32" Name="milliTimeoutRemains" />
@@ -217,7 +217,7 @@
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <If Condition="[out_AlreadyExistMessage]" DisplayName="If already exist message appears" sap:VirtualizedContainerService.HintSize="502,1045" sap2010:WorkflowViewState.IdRef="If_9">
+              <If Condition="[out_AlreadyExistMessage]" DisplayName="If already exist message appears" sap:VirtualizedContainerService.HintSize="502,1113" sap2010:WorkflowViewState.IdRef="If_9">
                 <If.Then>
                   <Sequence DisplayName="Yes, it's appeared" sap:VirtualizedContainerService.HintSize="468,513" sap2010:WorkflowViewState.IdRef="Sequence_23">
                     <sap:WorkflowViewStateService.ViewState>
@@ -267,9 +267,9 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <If Condition="[IntersitialMessage = True And IntersitialMessage2 = False]" DisplayName="If an unknown message appeared" sap:VirtualizedContainerService.HintSize="368,349" sap2010:WorkflowViewState.IdRef="If_10">
+                  <If Condition="[IntersitialMessage = True And IntersitialMessage2 = False]" DisplayName="If an unknown message appeared" sap:VirtualizedContainerService.HintSize="368,417" sap2010:WorkflowViewState.IdRef="If_10">
                     <If.Then>
-                      <Throw DisplayName="Throw generic error" Exception="[New ApplicationException(&quot;Unknown pop-up appeared. Please check screenshots.&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                      <Throw DisplayName="Throw generic error" Exception="[New ApplicationException(&quot;Unknown pop-up appeared. Please check screenshots.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
                     </If.Then>
                     <If.Else>
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="334,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
@@ -288,9 +288,9 @@
             </Sequence>
           </If.Else>
         </If>
-        <If Condition="[breakWk = False]" DisplayName="If the automation should stop" sap:VirtualizedContainerService.HintSize="1283,1069" sap2010:WorkflowViewState.IdRef="If_12">
+        <If Condition="[breakWk = False]" DisplayName="If the automation should stop" sap:VirtualizedContainerService.HintSize="570,1171" sap2010:WorkflowViewState.IdRef="If_12">
           <If.Then>
-            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,879" sap2010:WorkflowViewState.IdRef="Sequence_26">
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,912" sap2010:WorkflowViewState.IdRef="Sequence_26">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:Boolean" Name="UpdateLinksPopupAppeared" />
                 <Variable x:TypeArguments="x:TimeSpan" Name="timeoutRemains" />
@@ -310,7 +310,7 @@
                   </ui:Target>
                 </ui:UiElementExists.Target>
               </ui:UiElementExists>
-              <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links message appears" sap:VirtualizedContainerService.HintSize="450,700" sap2010:WorkflowViewState.IdRef="If_11">
+              <If Condition="[UpdateLinksPopupAppeared]" DisplayName="If update links message appears" sap:VirtualizedContainerService.HintSize="450,733" sap2010:WorkflowViewState.IdRef="If_11">
                 <If.Then>
                   <Sequence DisplayName="Yes, there is" sap:VirtualizedContainerService.HintSize="416,405" sap2010:WorkflowViewState.IdRef="Sequence_25">
                     <Sequence.Variables>
@@ -339,7 +339,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="334,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <InOutArgument x:TypeArguments="x:TimeSpan" x:Key="io_timeoutRemains">[timeoutRemains]</InOutArgument>
                       <InOutArgument x:TypeArguments="s:DateTime" x:Key="io_CurrentTimestamp">[CurrentTimestamp]</InOutArgument>
@@ -353,36 +353,42 @@
             </Sequence>
           </If.Then>
           <If.Else>
-            <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_27" />
-          </If.Else>
-        </If>
-        <If Condition="[breakWk = False]" DisplayName="If the automation shouldn't stop" sap:VirtualizedContainerService.HintSize="1283,1193" sap2010:WorkflowViewState.IdRef="If_7">
-          <If.Then>
-            <Sequence sap:VirtualizedContainerService.HintSize="719,1045" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_27">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:UiElementExists DisplayName="Check for error message" Exists="[errorMessage]" sap:VirtualizedContainerService.HintSize="697,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+            </Sequence>
+          </If.Else>
+        </If>
+        <If Condition="[breakWk = False]" DisplayName="If the automation shouldn't stop" sap:VirtualizedContainerService.HintSize="570,1474" sap2010:WorkflowViewState.IdRef="If_7">
+          <If.Then>
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,1215" sap2010:WorkflowViewState.IdRef="Sequence_16">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:UiElementExists DisplayName="Check for error message" Exists="[errorMessage]" sap:VirtualizedContainerService.HintSize="502,139" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                 <ui:UiElementExists.Target>
                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="526d8fb2-23ea-4c40-84be-d3fc256e9c34" InformativeScreenshot="eb8d43099d7fab1563c7f1ad5707d3dd" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Microsoft Visual Basic' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                 </ui:UiElementExists.Target>
               </ui:UiElementExists>
-              <If Condition="[errorMessage]" DisplayName="If error message appears" sap:VirtualizedContainerService.HintSize="697,775" sap2010:WorkflowViewState.IdRef="If_2">
+              <If Condition="[errorMessage]" DisplayName="If error message appears" sap:VirtualizedContainerService.HintSize="502,1016" sap2010:WorkflowViewState.IdRef="If_2">
                 <If.Then>
-                  <Sequence DisplayName="Yes, it appears." sap:VirtualizedContainerService.HintSize="336,627" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence DisplayName="Yes, it appears." sap:VirtualizedContainerService.HintSize="468,627" sap2010:WorkflowViewState.IdRef="Sequence_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke errorMessage" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\errorMessage.xaml">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke errorMessage" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\errorMessage.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
                         <scg:Dictionary x:TypeArguments="x:String, Argument" />
                       </ui:InvokeWorkflowFile.Arguments>
                     </ui:InvokeWorkflowFile>
-                    <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_7">
+                    <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_7">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[breakWk]</OutArgument>
                       </Assign.To>
@@ -390,7 +396,7 @@
                         <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="CommentOut_5">
                       <ui:CommentOut.Body>
                         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="336,215" sap2010:WorkflowViewState.IdRef="Sequence_19">
                           <sap:WorkflowViewStateService.ViewState>
@@ -408,7 +414,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:CommentOut>
-                    <Assign DisplayName="Add &quot;True&quot; to out_break to let the automation break" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_28">
+                    <Assign DisplayName="Add &quot;True&quot; to out_break to let the automation break" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_28">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[out_break]</OutArgument>
                       </Assign.To>
@@ -416,7 +422,7 @@
                         <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign DisplayName="Make sure that system do not save the content" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_30">
+                    <Assign DisplayName="Make sure that system do not save the content" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_30">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[out_DoNotSave]</OutArgument>
                       </Assign.To>
@@ -427,7 +433,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="No, it does not appeared." sap:VirtualizedContainerService.HintSize="336,236" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <Sequence DisplayName="No, it does not appeared." sap:VirtualizedContainerService.HintSize="416,228" sap2010:WorkflowViewState.IdRef="Sequence_5">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:TimeSpan" Name="timeoutRemains" />
                       <Variable x:TypeArguments="x:Int32" Name="milliTimeoutRemains" />
@@ -437,7 +443,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
                         <InOutArgument x:TypeArguments="x:TimeSpan" x:Key="io_timeoutRemains">[timeoutRemains]</InOutArgument>
                         <InOutArgument x:TypeArguments="s:DateTime" x:Key="io_CurrentTimestamp">[CurrentTimestamp]</InOutArgument>
@@ -451,34 +457,43 @@
               </If>
             </Sequence>
           </If.Then>
-        </If>
-        <If Condition="[breakWk = False]" DisplayName="If the automation shouldn't stop" sap:VirtualizedContainerService.HintSize="1283,993" sap2010:WorkflowViewState.IdRef="If_8">
-          <If.Then>
-            <Sequence sap:VirtualizedContainerService.HintSize="719,845" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <If.Else>
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_28">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:UiElementExists DisplayName="Check for final message" Exists="[successMessage]" sap:VirtualizedContainerService.HintSize="697,106" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+            </Sequence>
+          </If.Else>
+        </If>
+        <If Condition="[breakWk = False]" DisplayName="If the automation shouldn't stop" sap:VirtualizedContainerService.HintSize="570,1237" sap2010:WorkflowViewState.IdRef="If_8">
+          <If.Then>
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,987" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:UiElementExists DisplayName="Check for final message" Exists="[successMessage]" sap:VirtualizedContainerService.HintSize="502,139" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
                 <ui:UiElementExists.Target>
                   <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a13048aa-925a-4735-98a7-d87e407be54c" InformativeScreenshot="68514678baf9740074837f1dc60afd87" Selector="&lt;wnd app='excel.exe' cls='#32770' title='Fine' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                 </ui:UiElementExists.Target>
               </ui:UiElementExists>
-              <If Condition="[successMessage]" DisplayName="If final message appears" sap:VirtualizedContainerService.HintSize="697,575" sap2010:WorkflowViewState.IdRef="If_3">
+              <If Condition="[successMessage]" DisplayName="If final message appears" sap:VirtualizedContainerService.HintSize="502,788" sap2010:WorkflowViewState.IdRef="If_3">
                 <If.Then>
-                  <Sequence DisplayName="Yes, it does" sap:VirtualizedContainerService.HintSize="336,427" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <Sequence DisplayName="Yes, it does" sap:VirtualizedContainerService.HintSize="468,399" sap2010:WorkflowViewState.IdRef="Sequence_6">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke successMessage" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\successMessage.xaml">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke successMessage" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="HandlePopups\successMessage.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
                         <scg:Dictionary x:TypeArguments="x:String, Argument" />
                       </ui:InvokeWorkflowFile.Arguments>
                     </ui:InvokeWorkflowFile>
-                    <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_13">
+                    <Assign DisplayName="Make the workflow to break" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_13">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[breakWk]</OutArgument>
                       </Assign.To>
@@ -486,7 +501,7 @@
                         <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="314,51" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,48" sap2010:WorkflowViewState.IdRef="CommentOut_6">
                       <ui:CommentOut.Body>
                         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="336,215" sap2010:WorkflowViewState.IdRef="Sequence_20">
                           <sap:WorkflowViewStateService.ViewState>
@@ -507,7 +522,7 @@
                   </Sequence>
                 </If.Then>
                 <If.Else>
-                  <Sequence DisplayName="No, it doesn't" sap:VirtualizedContainerService.HintSize="336,236" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <Sequence DisplayName="No, it doesn't" sap:VirtualizedContainerService.HintSize="416,228" sap2010:WorkflowViewState.IdRef="Sequence_7">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:TimeSpan" Name="timeoutRemains" />
                       <Variable x:TypeArguments="x:Int32" Name="milliTimeoutRemains" />
@@ -517,7 +532,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="314,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke UpdateTime workflow" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="UpdateTime.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
                         <InOutArgument x:TypeArguments="x:TimeSpan" x:Key="io_timeoutRemains">[timeoutRemains]</InOutArgument>
                         <InOutArgument x:TypeArguments="s:DateTime" x:Key="io_CurrentTimestamp">[CurrentTimestamp]</InOutArgument>
@@ -531,26 +546,35 @@
               </If>
             </Sequence>
           </If.Then>
+          <If.Else>
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_29">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Sequence>
+          </If.Else>
         </If>
       </Sequence>
     </While>
-    <If Condition="[out_success = False]" DisplayName="If success is false" sap:VirtualizedContainerService.HintSize="1331,735" sap2010:WorkflowViewState.IdRef="If_5">
+    <If Condition="[out_success = False]" DisplayName="If success is false" sap:VirtualizedContainerService.HintSize="650,822" sap2010:WorkflowViewState.IdRef="If_5">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="625,587" sap2010:WorkflowViewState.IdRef="Sequence_11">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="536,641" sap2010:WorkflowViewState.IdRef="Sequence_11">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[globalTimeout &gt; 0]" DisplayName="Then If globalTimeout is more than 0" sap:VirtualizedContainerService.HintSize="603,463" sap2010:WorkflowViewState.IdRef="If_4">
+          <If Condition="[globalTimeout &gt; 0]" DisplayName="Then If globalTimeout is more than 0" sap:VirtualizedContainerService.HintSize="502,581" sap2010:WorkflowViewState.IdRef="If_4">
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="336,315" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,338" sap2010:WorkflowViewState.IdRef="Sequence_10">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign DisplayName="Assign True to success" sap:VirtualizedContainerService.HintSize="314,60" sap2010:WorkflowViewState.IdRef="Assign_25">
+                <Assign DisplayName="Assign True to success" sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_25">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Boolean">[out_success]</OutArgument>
                   </Assign.To>
@@ -558,7 +582,7 @@
                     <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;globalTimeout is more than 0, so a banner was found&quot;]" />
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;globalTimeout is more than 0, so a banner was found&quot;]" />
               </Sequence>
             </If.Then>
             <If.Else>
@@ -574,6 +598,9 @@
           </If>
         </Sequence>
       </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_30" />
+      </If.Else>
     </If>
   </Sequence>
 </Activity>

@@ -12,6 +12,28 @@
       "Path": "OpenExcel.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "timeoutRemains&Sequence_60",
+        "milliTimeoutRemains&Sequence_60",
+        "timeoutRemains&Sequence_61",
+        "milliTimeoutRemains&Sequence_61",
+        "timeoutRemains&Sequence_45",
+        "milliTimeoutRemains&Sequence_45",
+        "timeoutRemains&Sequence_41",
+        "milliTimeoutRemains&Sequence_41",
+        "timeoutRemains&Sequence_34",
+        "milliTimeoutRemains&Sequence_34",
+        "timeoutRemains&Sequence_31",
+        "milliTimeoutRemains&Sequence_31",
+        "scopriButton&Sequence_42",
+        "timeoutRemains&Sequence_42",
+        "milliTimeoutRemains&Sequence_42",
+        "oleErrorAppeared&Sequence_43",
+        "timeoutRemains&Sequence_32",
+        "milliTimeoutRemains&Sequence_32",
+        "selectorFileIsOpen&Sequence_3",
+        "globalTimeout&Sequence_3",
+        "BeforeStartTimestamp&Sequence_3",
+        "showButtonDone&Sequence_3",
         "excelAttempts&Sequence_1",
         "excelIsOpen&Sequence_1",
         "CurrentTimestamp&Sequence_1"
@@ -29,18 +51,6 @@
       "Path": "MacroHandling.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "macroName&Sequence_4",
-        "timeoutMacro&Sequence_4",
-        "runNow&Sequence_4",
-        "FileExist&Sequence_8",
-        "currentMacroList&Sequence_8",
-        "indexMacro&Sequence_8",
-        "currentTimeoutMacroList&Sequence_8",
-        "DoNotSave&Sequence_8",
-        "excelFIleNameWithExtension&Sequence_8",
-        "excelFIleNameNoExtension&Sequence_8",
-        "globalTimeout&Sequence_5",
-        "breakFileLoop&Sequence_5",
         "excelCompletePath&Sequence_3",
         "macroDT&Sequence_3",
         "excelSheet&Sequence_3",
@@ -52,11 +62,11 @@
         "AlreadyExistMessage&Sequence_3"
       ],
       "ArgumentsSectionElementsOrder": [
-        "in_configMap",
         "out_tooLongMacroList",
         "out_alreadyExistMessageList",
         "in_CurrentTime",
-        "in_runAll"
+        "in_runAll",
+        "in_configMap"
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
@@ -85,8 +95,6 @@
       "Path": "RetrieveConfigMap.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "partialDict&Sequence_2",
-        "partialJsonConfig&Sequence_4",
         "testFlag&Sequence_1",
         "configAssetName&Sequence_1",
         "jsonConfig&Sequence_1",
@@ -106,16 +114,14 @@
       "Path": "InitSAP.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "errorAppears&Sequence_19",
-        "SAPErrorText&Sequence_21",
-        "copyrightExist&Sequence_9",
         "SAPUser&Sequence_9",
         "SAPPwd&Sequence_9",
         "excelDirectory&Sequence_9",
         "excelSheet&Sequence_9",
         "excelDirectoryExist&Sequence_9",
         "nextPageAppear&Sequence_9",
-        "loginPageAppeared&Sequence_9"
+        "loginPageAppeared&Sequence_9",
+        "copyrightExist&Sequence_9"
       ],
       "ArgumentsSectionElementsOrder": [
         "in_ConfigMap"
@@ -127,11 +133,6 @@
       "Path": "DetectPopups.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "timeoutRemains&Sequence_8",
-        "milliTimeoutRemains&Sequence_8",
-        "out_excelIsKilled&Sequence_8",
-        "timeoutRemains&Sequence_9",
-        "milliTimeoutRemains&Sequence_9",
         "UpdateLinksPopupAppeared&Sequence_26",
         "timeoutRemains&Sequence_26",
         "milliTimeoutRemains&Sequence_26",
@@ -141,6 +142,11 @@
         "milliTimeoutRemains&Sequence_5",
         "timeoutRemains&Sequence_7",
         "milliTimeoutRemains&Sequence_7",
+        "timeoutRemains&Sequence_9",
+        "milliTimeoutRemains&Sequence_9",
+        "timeoutRemains&Sequence_8",
+        "milliTimeoutRemains&Sequence_8",
+        "out_excelIsKilled&Sequence_8",
         "BeforeStartTimestamp&Sequence_1",
         "globalTimeout&Sequence_1",
         "CurrentTimestamp&Sequence_1",
@@ -196,6 +202,13 @@
       "Path": "ProcessSAPLoop.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "filterHour&Sequence_1",
+        "SaveDate&Sequence_1",
+        "jobOverviewOpen&Sequence_1",
+        "jobName&Sequence_1",
+        "DateToCheckString&Sequence_1",
+        "jobOwnerName&Sequence_1",
+        "runNow&Sequence_1",
         "SpoolDT&Sequence_2",
         "DateToCheck&Sequence_2",
         "excelDirectory&Sequence_2",
@@ -215,6 +228,7 @@
       "Path": "CloseExcel.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "UpdateLinksPopupAppeared&Sequence_3",
         "PopupPersonalDataAppears&Sequence_1",
         "ExcelStillOpen&Sequence_1",
         "SaveChangesPopupAppear&Sequence_1",
@@ -242,6 +256,18 @@
       "Path": "Send_Mail.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "ToMail&Sequence_7",
+        "SubjectMail&Sequence_7",
+        "TextMail&Sequence_7",
+        "CCMail&Sequence_7",
+        "outlookPassword&Sequence_7",
+        "outlookUsername&Sequence_7",
+        "ToMail&Sequence_8",
+        "SubjectMail&Sequence_8",
+        "TextMail&Sequence_8",
+        "CCMail&Sequence_8",
+        "outlookPassword&Sequence_8",
+        "outlookUsername&Sequence_8",
         "emailAddress&Sequence_6",
         "outlookTenant&Sequence_6",
         "outlookScretKey&Sequence_6",
@@ -475,6 +501,14 @@
         "out_blankJobsList",
         "in_configMap"
       ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "HandlePopups/AlreadyExistMessage.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
     }
